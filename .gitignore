@@ -1,0 +1,14 @@
+docs/build/
+*.tmp.*
+__pycache__/
+examples/c/*
+!examples/c/*.c
+!examples/c/Makefile
+examples/cpp/*
+!examples/cpp/*.cpp
+!examples/cpp/*.hpp
+!examples/cpp/Makefile
+examples/rust/target/
+examples/go/bin/
+examples/nodejs/node_modules/
+examples/nodejs/package-lock.json

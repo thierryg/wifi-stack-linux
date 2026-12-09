@@ -1,0 +1,15 @@
+title: Enterprise 802.1X / EAP authentication (PEAP example)
+participant STA "Supplicant\n(wpa_supplicant)" host
+participant AP "Authenticator\n(AP/hostapd)" ctrl
+participant RAD "RADIUS\nserver" peer
+STA -> AP : 802.11 Assoc (RSN: 802.1X)
+AP -> STA : EAP-Request/Identity
+STA -> AP : EAP-Response/Identity
+AP -> RAD : RADIUS Access-Request (EAP)
+RAD --> AP : EAP-Request (start TLS tunnel)
+note STA : PEAP: TLS tunnel, then MSCHAPv2 inside
+STA -> RAD : EAP inner auth (through AP)
+RAD --> AP : RADIUS Access-Accept (+ PMK/MSK)
+AP --> STA : EAP-Success
+phase : 4-way handshake uses the per-session PMK
+AP -> STA : EAPOL-Key (ANonce) ...

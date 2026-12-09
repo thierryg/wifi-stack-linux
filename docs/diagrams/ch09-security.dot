@@ -1,0 +1,8 @@
+// Figure 9.1: WPA2/WPA3 key hierarchy.
+digraph s { rankdir=TB; graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"]; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.14,0.06"]; edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  cred[label="Credential\nPSK passphrase  ·  802.1X/EAP session  ·  SAE (WPA3)",fillcolor="#fff4e0",color="#b5852b",width=6];
+  pmk[label="PMK (Pairwise Master Key)",fillcolor="#e6f4e6",color="#4a8a4a"];
+  hs[label="4-way handshake\n(ANonce, SNonce, MACs)"];
+  ptk[label="PTK (Pairwise Transient Key)\nper-session unicast"]; gtk[label="GTK (Group Temporal Key)\nbroadcast/multicast"];
+  ciph[label="Data encryption\nAES-CCMP (WPA2) / GCMP-256 (WPA3)",fillcolor="#eef3fb"];
+  cred->pmk->hs; hs->ptk; hs->gtk; ptk->ciph; gtk->ciph; }

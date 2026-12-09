@@ -1,0 +1,12 @@
+title: The 4-way handshake in detail (keys and what an attacker captures)
+participant STA "Station" host
+participant AP "Access Point" ctrl
+note STA : both already hold the PMK (PSK/SAE/EAP)
+AP -> STA : Msg1 EAPOL-Key (ANonce, [PMKID])
+note STA : attacker needs only Msg1 PMKID for offline crack
+STA -> AP : Msg2 EAPOL-Key (SNonce, MIC)
+note AP : derive PTK from ANonce+SNonce+MACs
+AP -> STA : Msg3 EAPOL-Key (install PTK, GTK, MIC)
+STA -> AP : Msg4 EAPOL-Key (ACK, MIC)
+phase : PTK/GTK installed -- CCMP/GCMP from here
+note STA : SAE (WPA3) makes a captured handshake uncrackable offline

@@ -1,0 +1,15 @@
+[package]
+name = "wifi-examples"
+version = "0.1.0"
+edition = "2021"
+description = "Wi-Fi / nl80211 examples for Linux in Rust"
+license = "MIT"
+publish = false
+
+[dependencies]
+# nl80211: synchronous generic-netlink bindings to the Linux Wi-Fi API
+nl80211 = "0.0.2"
+
+[[bin]]
+name = "wifi-info"
+path = "src/bin/wifi-info.rs"

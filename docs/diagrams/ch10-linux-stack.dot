@@ -1,0 +1,12 @@
+// Figure 10.1: the Linux Wi-Fi stack.
+digraph ls { rankdir=TB; graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"]; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.14,0.06"]; edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7]; newrank=true;
+  subgraph cluster_u { label="User space"; style="rounded,dashed"; color="#4a6fa5";
+    apps[label="NetworkManager · systemd-networkd · your tools",fillcolor="#e6f4e6",color="#4a8a4a",width=6];
+    sup[label="wpa_supplicant / iwd (station)        hostapd (AP)\nauth · 4-way handshake · SAE · EAP · roaming",fillcolor="#fff4e0",color="#b5852b",width=6]; }
+  nl[label="nl80211  (generic netlink: commands + events)",width=6.2];
+  subgraph cluster_k { label="Linux kernel"; style="rounded,dashed"; color="#4a6fa5";
+    cfg[label="cfg80211  (config + regulatory core)",width=6];
+    mac[label="mac80211  (soft-MAC: mgmt, aggregation, rate control, crypto glue)",width=6];
+    drv[label="SoftMAC drivers: ath9k/10k/11k/12k · iwlwifi · mt76 · rtw88/89        FullMAC: brcmfmac · mwifiex",width=6.2]; }
+  fw[label="firmware (/lib/firmware)",shape=note,fillcolor="#ffffff"]; radio[label="radio / antennas",fillcolor="#fff4e0",color="#b5852b"];
+  apps->sup->nl->cfg; cfg->mac->drv; cfg->drv[label="FullMAC",style=dashed]; drv->radio; fw->drv[style=dashed,label="request_firmware()"]; }

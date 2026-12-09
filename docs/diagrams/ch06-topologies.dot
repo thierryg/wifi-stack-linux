@@ -1,0 +1,11 @@
+// Figure 6.1: Wi-Fi topologies.
+digraph top { rankdir=TB; graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"]; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.14,0.06"]; edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7]; compound=true;
+  subgraph cluster_bss { label="Infrastructure BSS / ESS"; style="rounded,dashed"; color="#4a8a4a";
+    ap1[label="AP1",fillcolor="#fff4e0",color="#b5852b"]; ap2[label="AP2 (same SSID)",fillcolor="#fff4e0",color="#b5852b"];
+    s1[label="STA"]; s2[label="STA"]; s1->ap1[dir=none]; s2->ap1[dir=none]; ap1->ap2[dir=none,label="DS/roam",style=dashed]; }
+  subgraph cluster_ibss { label="IBSS (ad-hoc)"; style="rounded,dashed"; color="#4a6fa5";
+    i1[label="STA"]; i2[label="STA"]; i3[label="STA"]; i1->i2[dir=none]; i2->i3[dir=none]; i1->i3[dir=none]; }
+  subgraph cluster_mesh { label="Mesh (802.11s)"; style="rounded,dashed"; color="#7a5aa5";
+    m1[label="MP"]; m2[label="MP"]; m3[label="MP"]; m1->m2[dir=none]; m2->m3[dir=none]; m1->m3[dir=none]; }
+  subgraph cluster_p2p { label="Wi-Fi Direct (P2P)"; style="rounded,dashed"; color="#a54a4a";
+    go[label="Group Owner\n(soft-AP)",fillcolor="#fff4e0",color="#b5852b"]; pc[label="P2P client"]; go->pc[dir=none]; } }

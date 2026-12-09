@@ -1,0 +1,17 @@
+// Figure 18.1: Wi-Fi attack classes, observation points and detection path.
+digraph ids { rankdir=LR; graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"]; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.14,0.06"]; edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  subgraph cluster_air { label="Over the air (attacker)"; style="rounded,dashed"; color="#a54a4a";
+    deauth[label="Deauth/disassoc\nflood",fillcolor="#fbe9e7",color="#a4423a"];
+    twin[label="Evil twin /\nrogue AP · KARMA",fillcolor="#fbe9e7",color="#a4423a"];
+    flood[label="Beacon / assoc\nflood",fillcolor="#fbe9e7",color="#a4423a"];
+    hs[label="Handshake/PMKID\ncapture + crack",fillcolor="#fbe9e7",color="#a4423a"];
+    wps[label="WPS PIN\nbrute force",fillcolor="#fbe9e7",color="#a4423a"]; }
+  subgraph cluster_obs { label="Observation on Linux"; style="rounded,dashed"; color="#4a6fa5";
+    mon[label="Monitor mode\n(radiotap capture)",fillcolor="#fff4e0",color="#b5852b"];
+    nl[label="nl80211 events\n(iw event: deauth reason)",fillcolor="#fff4e0",color="#b5852b"];
+    scan[label="scan vs baseline\n(SSID/BSSID/RSN)",fillcolor="#e6f4e6",color="#4a8a4a"]; }
+  idsh[label="wifi-ids.sh\n(monitor signatures)",shape=note,fillcolor="#ffffff"];
+  pym[label="wifi-monitor.py\n(evil-twin/downgrade)",shape=note,fillcolor="#ffffff"];
+  siem[label="logger -> journald / SIEM"];
+  deauth->mon; deauth->nl; twin->scan; twin->mon; flood->mon; hs->mon; wps->mon;
+  mon->idsh; nl->idsh; scan->pym; idsh->siem; pym->siem; }

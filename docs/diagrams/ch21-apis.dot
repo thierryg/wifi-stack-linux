@@ -1,0 +1,8 @@
+// Figure 21.1: choosing a Wi-Fi programming interface.
+digraph api { rankdir=TB; graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"]; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.14,0.06"]; edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  goal[label="What do you need?",fillcolor="#fff4e0",color="#b5852b"];
+  nl[label="nl80211 (netlink)\nconfigure/scan/connect\nC libnl · Go · Rust",fillcolor="#e6f4e6",color="#4a8a4a"];
+  dbus[label="NetworkManager / iwd\nD-Bus\nhigh-level, any language"];
+  sup[label="wpa_supplicant\ncontrol socket\nwpa_cli / your code"];
+  cap[label="monitor + radiotap\ncapture/craft/inject\nScapy · libpcap",fillcolor="#f1eafa",color="#7a5aa5"];
+  goal->nl; goal->dbus; goal->sup; goal->cap; }

@@ -1,0 +1,6 @@
+// Figure 10.2: an nl80211 scan over netlink.
+digraph n { rankdir=LR; graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"]; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.14,0.06"]; edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  app[label="App / iw",fillcolor="#e6f4e6",color="#4a8a4a"]; sock[label="generic netlink\nsocket"];
+  cfg[label="cfg80211"]; drv[label="driver +\nfirmware",fillcolor="#fff4e0",color="#b5852b"];
+  app->sock[label="TRIGGER_SCAN"]; sock->cfg->drv;
+  drv->cfg[label="scan results",dir=back]; cfg->sock[label="NEW_SCAN_RESULTS\n(multicast event)",dir=back]; sock->app[label="GET_SCAN dump",dir=back]; }

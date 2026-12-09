@@ -1,0 +1,7 @@
+// Figure 1.1: 802.11 amendments and Wi-Fi Alliance generations.
+digraph t { rankdir=LR; graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"]; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.14,0.06"]; edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  n97[label="802.11\n1997\n2 Mbit/s"]; b[label="802.11b\n1999\n11 Mbit/s"]; a[label="802.11a\n1999\n5 GHz/54"];
+  g[label="802.11g\n2003\n54 Mbit/s"]; n[label="802.11n\nWi-Fi 4\n2009 MIMO",fillcolor="#e6f4e6",color="#4a8a4a"];
+  ac[label="802.11ac\nWi-Fi 5\n2013",fillcolor="#e6f4e6",color="#4a8a4a"]; ax[label="802.11ax\nWi-Fi 6/6E\n2019-21 OFDMA",fillcolor="#fff4e0",color="#b5852b"];
+  be[label="802.11be\nWi-Fi 7\n2024 MLO/320MHz",fillcolor="#fff4e0",color="#b5852b"]; bn[label="802.11bn\nWi-Fi 8\n~2028 reliability",fillcolor="#f1eafa",color="#7a5aa5"];
+  n97->b->a->g->n->ac->ax->be->bn; }

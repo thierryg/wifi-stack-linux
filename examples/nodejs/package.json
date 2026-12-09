@@ -1,0 +1,10 @@
+{
+  "name": "wifi-examples",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Wi-Fi examples for Linux: list access points through the NetworkManager D-Bus API",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": { "scan": "node wifi-scan.mjs" },
+  "dependencies": { "dbus-next": "^0.10.2" }
+}

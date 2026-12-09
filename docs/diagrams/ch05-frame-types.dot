@@ -1,0 +1,9 @@
+// Figure 5.1: 802.11 frame types and subtypes.
+digraph f { rankdir=TB; graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"]; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.14,0.06"]; edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  root[label="802.11 frame",fillcolor="#fff4e0",color="#b5852b"];
+  mgmt[label="Management (00)",fillcolor="#e6f4e6",color="#4a8a4a"]; ctrl[label="Control (01)"]; data[label="Data (10)"];
+  root->mgmt; root->ctrl; root->data;
+  m1[label="Beacon · Probe Req/Resp\nAuth · (Re)Assoc · Deauth\nDisassoc · Action",shape=note,fillcolor="#ffffff"];
+  c1[label="RTS · CTS · ACK\nBlock Ack (Req)\nPS-Poll · Trigger(HE)",shape=note,fillcolor="#ffffff"];
+  d1[label="Data · QoS Data\nNull (power-save)",shape=note,fillcolor="#ffffff"];
+  mgmt->m1; ctrl->c1; data->d1; }

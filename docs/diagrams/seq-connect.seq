@@ -1,0 +1,19 @@
+title: Scan, authenticate, associate and key exchange (WPA2/WPA3)
+participant STA "Station\n(wpa_supplicant)" host
+participant AP "Access Point\n(hostapd)" ctrl
+phase : 1. Scan
+STA -> AP : Probe Request (SSID?)
+AP --> STA : Probe Response (capabilities, RSN)
+note STA : or passive: hear Beacons (~10/s)
+phase : 2. Authentication (802.11)
+STA -> AP : Authentication (Open, or SAE commit for WPA3)
+AP --> STA : Authentication (success, or SAE confirm)
+phase : 3. Association
+STA -> AP : Association Request (rates, HT/VHT/HE, RSN)
+AP --> STA : Association Response (AID, success)
+phase : 4. 4-way handshake
+AP -> STA : EAPOL-Key (ANonce)
+STA -> AP : EAPOL-Key (SNonce, MIC)
+AP -> STA : EAPOL-Key (install PTK/GTK, MIC)
+STA --> AP : EAPOL-Key (ACK)
+note STA : keys installed; encrypted data flows

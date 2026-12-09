@@ -1,0 +1,7 @@
+// Figure 5.2: the 802.11 MAC frame with its four address fields.
+digraph m { rankdir=LR; node [fontname="DejaVu Sans", fontsize=9, shape=box, style=filled, fillcolor="#eef3fb", color="#4a6fa5"]; graph[bgcolor="transparent"];
+  fc[label="Frame\nControl\n(2)",fillcolor="#fff4e0",color="#b5852b"]; dur[label="Duration\n/ID (2)"];
+  a1[label="Addr1\nRA (6)"]; a2[label="Addr2\nTA (6)"]; a3[label="Addr3\n(6)"]; sc[label="Seq\nCtl (2)"];
+  a4[label="Addr4\nWDS (6)",fillcolor="#f1eafa",color="#7a5aa5"]; qos[label="QoS\nCtl (2)",style="filled,dashed"];
+  body[label="Frame Body\n(0..n)",fillcolor="#e6f4e6",color="#4a8a4a"]; fcs[label="FCS\n(4)"];
+  fc->dur->a1->a2->a3->sc->a4->qos->body->fcs; }

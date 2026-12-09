@@ -1,0 +1,78 @@
+## WPS-PBC: push the (virtual) button on BOTH ends inside the 120 s
+## walk-time window. Device Password ID = PushButton (0x0004); no PIN.
+
+## 1. arm PBC on the AP (registrar):
+$ hostapd_cli -i wlan0 wps_pbc
+OK
+## 2. press the button on the station (enrollee):
+$ wpa_cli -i wlan1 wps_pbc
+OK
+[WPS-PBC: enrollment completed, station associated]
+
+## the EAP-WSC registration protocol on the AP (hostapd -dd):
+## EAP expanded type, vendor WFA (0x00372A), SimpleConfig (0x01); M1..M8:
+$ grep -aE 'WPS: (Received|Building) (M[1-8]|WSC_|Credential)|Enrollee|Registrar|WPS-PBC|WPS-SUCCESS|CTRL-EVENT-EAP|Config Methods|Device Password' /tmp/wifi/hostapd-wps.log | head -28
+WPS:  * Config Methods (210c)
+WPS: Internal Registrar selected (pbc=1)
+WPS:  * Selected Registrar
+WPS:  * Device Password ID (4)
+WPS:  * Selected Registrar Config Methods (238c)
+WPS:  * Selected Registrar
+WPS:  * Device Password ID (4)
+WPS:  * Selected Registrar Config Methods (238c)
+WPS:  * Config Methods (210c)
+wlan0: WPS-PBC-ACTIVE
+wlan0: CTRL-EVENT-EAP-STARTED 02:00:00:00:01:00
+wlan0: CTRL-EVENT-EAP-PROPOSED-METHOD vendor=0 method=1
+     2d 45 6e 72 6f 6c 6c 65 65 2d 31 2d 30            -Enrollee-1-0
+wlan0: CTRL-EVENT-EAP-PROPOSED-METHOD vendor=14122 method=254
+WPS: Received WSC_MSG
+WPS: Received M1
+WPS: Enrollee MAC Address 02:00:00:00:01:00
+WPS: Enrollee Nonce - hexdump(len=16): 77 e1 3f 4f 58 f1 c9 94 b8 e7 a7 d3 ff 9a 4e c6
+WPS: Enrollee Authentication Type flags 0x23
+WPS: Enrollee Encryption Type flags 0xd
+WPS: Enrollee Connection Type flags 0x1
+WPS: Enrollee Config Methods 0x3148 [Display] [NFC] [Keypad]
+WPS: Enrollee Wi-Fi Protected Setup State 1
+WPS: Enrollee RF Bands 0x1
+WPS: Enrollee Association State 0
+WPS: Device Password ID 4
+WPS: Enrollee Configuration Error 0
+WPS: Registrar Nonce - hexdump(len=16): e4 10 4b 60 d2 87 1c 2d ee 57 3d 26 ff 04 00 4a
+
+## the enrollee side (wpa_supplicant -dd): M1..M8 + the credential:
+$ grep -aE 'WPS: (Received|Building|Sending) M[1-8]|WPS: Process|Credential|WPS-SUCCESS|WPS-CRED-RECEIVED|CTRL-EVENT-EAP|CTRL-EVENT-CONNECTED|Network configuration' /tmp/wifi/wpas-wps.log | head -28
+wlan1: CTRL-EVENT-EAP-STARTED EAP authentication started
+wlan1: CTRL-EVENT-EAP-PROPOSED-METHOD vendor=14122 method=1
+wlan1: CTRL-EVENT-EAP-METHOD EAP vendor 14122 method 1 (WSC) selected
+WPS: Processing received message (len=413 op_code=4)
+WPS: Received M2
+WPS: Processing received message (len=192 op_code=4)
+WPS: Received M4
+WPS: Processing decrypted Encrypted Settings attribute
+WPS: Processing received message (len=120 op_code=4)
+WPS: Received M6
+WPS: Processing decrypted Encrypted Settings attribute
+WPS: Processing received message (len=152 op_code=4)
+WPS: Received M8
+WPS: Processing decrypted Encrypted Settings attribute
+WPS: Received Credential
+WPS: Process Credential
+wlan1: WPS-CRED-RECEIVED
+WPS: Received Credential attribute - hexdump(len=56): [REMOVED]
+wlan1: WPS-SUCCESS
+wlan1: CTRL-EVENT-EAP-FAILURE EAP authentication failed
+WPS: Network configuration replaced - try to associate with the received credential (freq=2437)
+wlan1: CTRL-EVENT-CONNECTED - Connection to 02:00:00:00:00:00 completed [id=0 id_str=]
+
+## result: the provisioned network and the negotiated key_mgmt
+$ wpa_cli -i wlan1 status | grep -E 'wpa_state|ssid|key_mgmt|pairwise'
+bssid=02:00:00:00:00:00
+ssid=lab-wps
+pairwise_cipher=CCMP
+key_mgmt=WPA2-PSK
+wpa_state=COMPLETED
+$ wpa_cli -i wlan1 list_networks
+network id / ssid / bssid / flags
+0	lab-wps	any	[CURRENT]

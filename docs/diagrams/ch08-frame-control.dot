@@ -1,0 +1,5 @@
+// Figure 8.1: the 2-octet Frame Control field, bit 0 (LSB) first.
+digraph fc { rankdir=LR; node [fontname="DejaVu Sans", fontsize=8, shape=record,
+  style=filled, fillcolor="#eef3fb", color="#4a6fa5"]; graph[bgcolor="transparent"];
+  r [label="{Protocol\nVersion (2)|Type (2)|Subtype (4)|To\nDS (1)|From\nDS (1)|More\nFrag (1)|Retry (1)|Pwr\nMgmt (1)|More\nData (1)|Protected (1)|+HTC/\nOrder (1)}"];
+}

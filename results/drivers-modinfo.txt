@@ -1,0 +1,36 @@
+$ modinfo mac80211_hwsim
+filename:       /lib/modules/7.3.8/kernel/drivers/net/wireless/virtual/mac80211_hwsim.ko
+license:        GPL
+description:    Software simulator of 802.11 radio(s) for mac80211
+author:         Jouni Malinen
+alias:          virtio:d0000001Dv*
+depends:        mac80211,cfg80211
+intree:         Y
+name:           mac80211_hwsim
+retpoline:      Y
+vermagic:       7.3.8 SMP preempt mod_unload
+parm:           radios:Number of simulated radios (int)
+parm:           channels:Number of concurrent channels (int)
+parm:           paged_rx:Use paged SKBs for RX instead of linear ones (bool)
+parm:           rctbl:Handle rate control table (bool)
+parm:           support_p2p_device:Support P2P-Device interface type (bool)
+parm:           mlo:Support MLO (bool)
+parm:           multi_radio:Support Multiple Radios per wiphy (bool)
+parm:           regtest:The type of regulatory test we want to run (int)
+
+# parameters only:
+$ modinfo -F parm mac80211_hwsim
+radios:Number of simulated radios (int)
+channels:Number of concurrent channels (int)
+paged_rx:Use paged SKBs for RX instead of linear ones (bool)
+rctbl:Handle rate control table (bool)
+support_p2p_device:Support P2P-Device interface type (bool)
+mlo:Support MLO (bool)
+multi_radio:Support Multiple Radios per wiphy (bool)
+regtest:The type of regulatory test we want to run (int)
+
+$ sh -c lsmod | grep -E "mac80211|cfg80211|hwsim"
+mac80211_hwsim        151552  0
+mac80211             1687552  1 mac80211_hwsim
+libarc4                12288  1 mac80211
+cfg80211             1515520  2 mac80211_hwsim,mac80211

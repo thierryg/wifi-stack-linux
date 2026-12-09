@@ -1,0 +1,74 @@
+### iw dev - interfaces on the virtual radio
+$ iw dev
+phy#0
+	Interface wlan0
+		ifindex 2
+		wdev 0x1
+		addr 02:00:00:00:00:00
+		type managed
+		txpower 20.00 dBm
+		multicast TXQ:
+			qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+			0	0	0	0	0	0	0	0		0
+
+### supported interface modes (nl80211 iftypes this driver advertises)
+$ iw phy phy0 info | grep -A 30 "Supported interface modes"
+	Supported interface modes:
+		 * IBSS
+		 * managed
+		 * AP
+		 * AP/VLAN
+		 * monitor
+		 * mesh point
+		 * P2P-client
+		 * P2P-GO
+		 * P2P-device
+		 * outside context of a BSS
+	Band 1:
+		Capabilities: 0x13fe
+			HT20/HT40
+			SM Power Save disabled
+			RX Greenfield
+			RX HT20 SGI
+			RX HT40 SGI
+			TX STBC
+			RX STBC 3-streams
+			Max AMSDU length: 3839 bytes
+			DSSS/CCK HT40
+		Maximum RX AMPDU length 65535 bytes (exponent: 0x003)
+		Minimum RX AMPDU time spacing: 8 usec (0x06)
+		HT TX/RX MCS rate indexes supported: 0-15
+		HE Iftypes: managed, P2P-client
+			HE MAC Capabilities (0x78011ac80040):
+				+HTC HE Supported
+				Trigger Frame MAC Padding Duration: 2
+				Multi-TID Aggregation Support: 7
+				BSR
+
+### valid interface combinations (how many VIFs of each type at once)
+$ iw phy phy0 info | grep -A 12 "valid interface combinations"
+	valid interface combinations:
+		 * #{ IBSS } <= 1, #{ managed, AP, mesh point, P2P-client, P2P-GO } <= 2048, #{ P2P-device } <= 1,
+		   total <= 2050, #channels <= 1, radar detect widths: { 20 MHz (no HT), 20 MHz, 40 MHz, 80 MHz, 160 MHz, 5 MHz, 10 MHz }
+
+	HT Capability overrides:
+		 * MCS: ff ff ff ff ff ff ff ff ff ff
+		 * maximum A-MSDU length
+		 * supported channel width
+		 * short GI for 40 MHz
+		 * max A-MPDU length exponent
+		 * min MPDU start spacing
+	Device supports TX status socket option.
+	Device supports HT-IBSS.
+
+### software / self-managed iftypes and extra capabilities
+$ iw phy phy0 info | grep -A 8 "software interface modes"
+	software interface modes (can always be added):
+		 * AP/VLAN
+		 * monitor
+	valid interface combinations:
+		 * #{ IBSS } <= 1, #{ managed, AP, mesh point, P2P-client, P2P-GO } <= 2048, #{ P2P-device } <= 1,
+		   total <= 2050, #channels <= 1, radar detect widths: { 20 MHz (no HT), 20 MHz, 40 MHz, 80 MHz, 160 MHz, 5 MHz, 10 MHz }
+
+	HT Capability overrides:
+		 * MCS: ff ff ff ff ff ff ff ff ff ff

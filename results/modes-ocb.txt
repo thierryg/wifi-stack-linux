@@ -1,0 +1,42 @@
+### OCB / 802.11p V2X (NL80211_IFTYPE_OCB): outside the context of a BSS
+$ iw reg get
+global
+country 00: DFS-UNSET
+	(755 - 928 @ 2), (N/A, 20), (N/A), PASSIVE-SCAN
+	(2402 - 2472 @ 40), (N/A, 20), (N/A)
+	(2457 - 2482 @ 20), (N/A, 20), (N/A), AUTO-BW, PASSIVE-SCAN
+	(2474 - 2494 @ 20), (N/A, 20), (N/A), NO-OFDM, PASSIVE-SCAN
+	(5170 - 5250 @ 80), (N/A, 20), (N/A), AUTO-BW, PASSIVE-SCAN
+	(5250 - 5330 @ 80), (N/A, 20), (0 ms), DFS, AUTO-BW, PASSIVE-SCAN
+	(5490 - 5730 @ 160), (N/A, 20), (0 ms), DFS, PASSIVE-SCAN
+	(5735 - 5835 @ 80), (N/A, 20), (N/A), PASSIVE-SCAN
+	(57240 - 63720 @ 2160), (N/A, 0), (N/A)
+
+$ iw dev wlan0 set type ocb
+$ iw dev wlan0 ocb join 5900 10MHz
+kernel reports: invalid channel definition
+command failed: Invalid argument (-22)
+[exit status 234]
+$ iw dev wlan1 set type ocb
+$ iw dev wlan1 ocb join 5900 10MHz
+kernel reports: invalid channel definition
+command failed: Invalid argument (-22)
+[exit status 234]
+$ iw dev wlan0 info
+Interface wlan0
+	ifindex 2
+	wdev 0x1
+	addr 02:00:00:00:00:00
+	type outside context of a BSS
+	wiphy 0
+	txpower 20.00 dBm
+	multicast TXQ:
+		qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+		0	0	0	0	0	0	0	0		0
+$ iw dev wlan0 station dump
+$ iw dev wlan0 ocb leave
+command failed: Transport endpoint is not connected (-107)
+[exit status 149]
+$ iw dev wlan1 ocb leave
+command failed: Transport endpoint is not connected (-107)
+[exit status 149]

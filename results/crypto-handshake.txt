@@ -1,0 +1,41 @@
+## lab-only passphrase labpass123; no real session key is printed.
+
+============== wpa2 debug (wpa_supplicant -dd) ==============
+-- EAPOL-Key 4-way handshake (crypto lines) --
+key_mgmt=0x1ff0f enc=0xfef auth=0x7 flags=0xe5000d31fb5bfbe0 rrm_flags=0x10 probe_resp_offloads=0x0 max_stations=0 max_remain_on_chan=5000 max_scan_ssids=4
+RSN: flushing PMKID list in the driver
+Flush PMKIDs
+key_mgmt=0x1ff0f enc=0xfef auth=0x7 flags=0xe5000d31fb5bfbe0 rrm_flags=0x10 probe_resp_offloads=0x0 max_stations=0 max_remain_on_chan=5000 max_scan_ssids=4
+RSN: flushing PMKID list in the driver
+Flush PMKIDs
+RSN: PMKID from assoc IE not found from PMKSA cache
+WPA: RX message 1 of 4-Way Handshake from 02:00:00:00:00:00 (ver=2)
+Renewed SNonce - hexdump(len=32): 7f 73 a8 dd bf 4b 9c 0f a9 87 9f dd de a0 ef 70 6b 98 77 28 11 e7 64 67 e3 b0 bd 87 9b 89 da c3
+PTK derivation using PRF(SHA1)
+PTK derivation - A1=02:00:00:00:01:00 A2=02:00:00:00:00:00
+PTK - hexdump(len=48): [REMOVED]
+WPA: Sending EAPOL-Key 2/4
+Send EAPOL-Key frame to 02:00:00:00:00:00 ver=2 mic_len=16 key_mgmt=0x2
+WPA: RX message 3 of 4-Way Handshake from 02:00:00:00:00:00 (ver=2)
+GTK in EAPOL-Key - hexdump(len=24): [REMOVED]
+WPA: Sending EAPOL-Key 4/4
+Send EAPOL-Key frame to 02:00:00:00:00:00 ver=2 mic_len=16 key_mgmt=0x2
+WPA: Installing PTK to the driver
+State: 4WAY_HANDSHAKE -> GROUP_HANDSHAKE
+Group Key - hexdump(len=16): [REMOVED]
+WPA: Installing GTK to the driver (keyidx=1 tx=0 len=16)
+WPA: Key negotiation completed with 02:00:00:00:00:00 [PTK=CCMP GTK=CCMP]
+State: GROUP_HANDSHAKE -> COMPLETED
+
+============== sae debug (wpa_supplicant -dd) ==============
+-- SAE commit/confirm + PMK derivation (crypto lines) --
+Derive PT - group 19
+Derive PT - group 20
+Derive PT - group 21
+Derive PWE from PT
+SME SAE commit
+Peer commit-scalar - hexdump(len=32): 58 b9 17 f9 1b 18 a4 94 de 9d 97 06 7a 56 1d 12 b0 9c 89 e5 9d 15 27 07 7d 83 d4 e3 11 c8 fa cd
+Peer commit-element(x) - hexdump(len=32): b6 36 01 cb 5b 4c 26 da 9e d4 94 1c ad 9b fc 11 0e 2f f3 4d 5f 5f a1 a0 2a e8 1e f3 a9 92 4b 8d
+Peer commit-element(y) - hexdump(len=32): 01 b6 cc 65 94 6c f4 5b 33 dc e9 33 f1 b2 cb 7c 52 6d 7a 49 01 35 be 2b ac f0 73 4a 64 31 6f bf
+SME SAE confirm
+peer-send-confirm 1

@@ -1,0 +1,143 @@
+Frame 84: 75 bytes on wire (600 bits), 75 bytes captured (600 bits) on interface wlan2, id 0
+    Section number: 1
+    Interface id: 0 (wlan2)
+        Interface name: wlan2
+    Encapsulation type: IEEE 802.11 plus radiotap radio header (23)
+    Arrival Time: Dec  9, 2026 17:50:38.294503946 UTC
+    UTC Arrival Time: Dec  9, 2026 17:50:38.294503946 UTC
+    Epoch Arrival Time: 1796838638.294503946
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 0.004917676 seconds]
+    [Time delta from previous displayed frame: 0.000000000 seconds]
+    [Time since reference or first frame: 6.991550136 seconds]
+    Frame Number: 84
+    Frame Length: 75 bytes (600 bits)
+    Capture Length: 75 bytes (600 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: radiotap:wlan_radio:wlan:data]
+Radiotap Header v0, Length 26
+    Header revision: 0
+    Header pad: 0
+    Header length: 26
+    Present flags
+        Present flags word: 0x0000482f
+            .... .... .... .... .... .... .... ...1 = TSFT: Present
+            .... .... .... .... .... .... .... ..1. = Flags: Present
+            .... .... .... .... .... .... .... .1.. = Rate: Present
+            .... .... .... .... .... .... .... 1... = Channel: Present
+            .... .... .... .... .... .... ...0 .... = FHSS: Absent
+            .... .... .... .... .... .... ..1. .... = dBm Antenna Signal: Present
+            .... .... .... .... .... .... .0.. .... = dBm Antenna Noise: Absent
+            .... .... .... .... .... .... 0... .... = Lock Quality: Absent
+            .... .... .... .... .... ...0 .... .... = TX Attenuation: Absent
+            .... .... .... .... .... ..0. .... .... = dB TX Attenuation: Absent
+            .... .... .... .... .... .0.. .... .... = dBm TX Power: Absent
+            .... .... .... .... .... 1... .... .... = Antenna: Present
+            .... .... .... .... ...0 .... .... .... = dB Antenna Signal: Absent
+            .... .... .... .... ..0. .... .... .... = dB Antenna Noise: Absent
+            .... .... .... .... .1.. .... .... .... = RX flags: Present
+            .... .... .... .... 0... .... .... .... = TX flags: Absent
+            .... .... .... ..0. .... .... .... .... = data retries: Absent
+            .... .... .... .0.. .... .... .... .... = Channel+: Absent
+            .... .... .... 0... .... .... .... .... = MCS information: Absent
+            .... .... ...0 .... .... .... .... .... = A-MPDU Status: Absent
+            .... .... ..0. .... .... .... .... .... = VHT information: Absent
+            .... .... .0.. .... .... .... .... .... = frame timestamp: Absent
+            .... .... 0... .... .... .... .... .... = HE information: Absent
+            .... ...0 .... .... .... .... .... .... = HE-MU information: Absent
+            .... .0.. .... .... .... .... .... .... = 0 Length PSDU: Absent
+            .... 0... .... .... .... .... .... .... = L-SIG: Absent
+            .... ..0. .... .... .... .... .... .... = Reserved: 0x0
+            ...0 .... .... .... .... .... .... .... = TLVs: Absent
+            ..0. .... .... .... .... .... .... .... = Radiotap NS next: False
+            .0.. .... .... .... .... .... .... .... = Vendor NS next: False
+            0... .... .... .... .... .... .... .... = Ext: Absent
+    MAC timestamp: 12059210
+    Flags: 0x00
+        .... ...0 = CFP: False
+        .... ..0. = Preamble: Long
+        .... .0.. = WEP: False
+        .... 0... = Fragmentation: False
+        ...0 .... = FCS at end: False
+        ..0. .... = Data Pad: False
+        .0.. .... = Bad FCS: False
+        0... .... = Short GI: False
+    Data Rate: 1.0 Mb/s
+    Channel frequency: 2437 [2.4 GHz 6]
+    Channel flags: 0x00a0, Complementary Code Keying (CCK), 2 GHz spectrum
+        .... .... .... ...0 = 700 MHz spectrum: False
+        .... .... .... ..0. = 800 MHz spectrum: False
+        .... .... .... .0.. = 900 MHz spectrum: False
+        .... .... ...0 .... = Turbo: False
+        .... .... ..1. .... = Complementary Code Keying (CCK): True
+        .... .... .0.. .... = Orthogonal Frequency-Division Multiplexing (OFDM): False
+        .... .... 1... .... = 2 GHz spectrum: True
+        .... ...0 .... .... = 5 GHz spectrum: False
+        .... ..0. .... .... = Passive: False
+        .... .0.. .... .... = Dynamic CCK-OFDM: False
+        .... 0... .... .... = Gaussian Frequency Shift Keying (GFSK): False
+        ...0 .... .... .... = GSM (900MHz): False
+        ..0. .... .... .... = Static Turbo: False
+        .0.. .... .... .... = Half Rate Channel (10MHz Channel Width): False
+        0... .... .... .... = Quarter Rate Channel (5MHz Channel Width): False
+    Antenna signal: -30 dBm
+    Antenna: 0
+    RX flags: 0x0000
+        .... .... .... .... .... ..0. = Bad PLCP: False
+802.11 radio information
+    PHY type: 802.11b (HR/DSSS) (4)
+    Short preamble: False
+    Data rate: 1.0 Mb/s
+    Channel: 6
+    Frequency: 2437MHz
+    Signal strength (dBm): -30 dBm
+    TSF timestamp: 12059210
+    [Duration: 584µs]
+        [Preamble: 192µs]
+        [IFS: 4342µs]
+        [Start: 12058626µs]
+        [End: 12059210µs]
+IEEE 802.11 Action, Flags: .p......
+    Type/Subtype: Action (0x000d)
+    Frame Control Field: 0xd040
+        .... ..00 = Version: 0
+        .... 00.. = Type: Management frame (0)
+        1101 .... = Subtype: 13
+        Flags: 0x40
+            .... ..00 = DS status: Not leaving DS or network is operating in AD-HOC mode (To DS: 0 From DS: 0) (0x0)
+            .... .0.. = More Fragments: This is the last fragment
+            .... 0... = Retry: Frame is not being retransmitted
+            ...0 .... = PWR MGT: STA will stay up
+            ..0. .... = More Data: No data buffered
+            .1.. .... = Protected flag: Data is protected
+            0... .... = +HTC/Order flag: Not strictly ordered
+    .000 0001 0011 1010 = Duration: 314 microseconds
+    Receiver address: 02:00:00:00:00:00 (02:00:00:00:00:00)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Destination address: 02:00:00:00:00:00 (02:00:00:00:00:00)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Transmitter address: 02:00:00:00:01:00 (02:00:00:00:01:00)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source address: 02:00:00:00:01:00 (02:00:00:00:01:00)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    BSS Id: 02:00:00:00:00:00 (02:00:00:00:00:00)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    .... .... .... 0000 = Fragment number: 0
+    0000 0000 1110 .... = Sequence number: 14
+    [WLAN Flags: .p......]
+    CCMP parameters
+        CCMP Ext. Initialization Vector: 0x000000000002
+        Key Index: 0
+Data (17 bytes)
+
+0000  61 52 96 a7 37 a9 1b 3e 75 90 27 21 f4 37 cf 22   aR..7..>u.'!.7."
+0010  9a                                                .
+    Data: 615296a737a91b3e75902721f437cf229a
+    [Length: 17]
+

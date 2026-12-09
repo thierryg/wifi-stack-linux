@@ -1,0 +1,120 @@
+### /sys/class/ieee80211/phy0/ - the wiphy object
+$ ls -l /sys/class/ieee80211/phy0/
+total 0
+-r--r--r-- 1 root root 4096 Dec  9 18:06 address_mask
+-r--r--r-- 1 root root 4096 Dec  9 18:06 addresses
+lrwxrwxrwx 1 root root    0 Dec  9 18:06 device -> ../../../hwsim0
+-r--r--r-- 1 root root 4096 Dec  9 18:06 index
+-r--r--r-- 1 root root 4096 Dec  9 18:06 macaddress
+-r--r--r-- 1 root root 4096 Dec  9 18:06 name
+drwxr-xr-x 2 root root    0 Dec  9 18:06 power
+drwxr-xr-x 3 root root    0 Dec  9 18:06 rfkill0
+lrwxrwxrwx 1 root root    0 Dec  9 18:06 subsystem -> ../../../../../../class/ieee80211
+-rw-r--r-- 1 root root 4096 Dec  9 18:06 uevent
+
+index          0
+name           phy0
+macaddress     02:00:00:00:00:00
+address_mask   00:00:00:00:00:00
+addresses      02:00:00:00:00:00
+42:00:00:00:00:00
+52:00:00:00:00:00
+
+$ sh -c readlink -f /sys/class/ieee80211/phy0/device
+/sys/devices/virtual/mac80211_hwsim/hwsim0
+
+### /sys/class/net/wlan0/ - a Wi-Fi netdev
+$ ls /sys/class/net/wlan0/
+addr_assign_type
+addr_len
+address
+broadcast
+carrier
+carrier_changes
+carrier_down_count
+carrier_up_count
+dev_id
+dev_port
+device
+dormant
+duplex
+flags
+gro_flush_timeout
+ifalias
+ifindex
+iflink
+link_mode
+mtu
+name_assign_type
+napi_defer_hard_irqs
+netdev_group
+operstate
+phy80211
+power
+proto_down
+queues
+speed
+statistics
+subsystem
+testing
+threaded
+tx_queue_len
+type
+uevent
+wireless
+$ for a in address type flags operstate mtu; do \
+            printf "%-12s %s\n" "$a" "$(cat /sys/class/net/wlan0/$a)"; done
+address      02:00:00:00:00:00
+type         1
+flags        0x1003
+operstate    up
+mtu          1500
+$ sh -c readlink /sys/class/net/wlan0/phy80211
+../../ieee80211/phy0
+
+### runtime power management for the device behind the netdev
+$ cat /sys/class/net/wlan0/device/power/control 2>/dev/null || \
+          echo "(virtual device: no runtime PM; not reproducible on hwsim)"
+auto
+
+### /sys/class/rfkill/ - the soft/hard radio kill switches
+$ for r in /sys/class/rfkill/rfkill*; do echo "== $r"; \
+            for a in name type soft hard; do \
+              printf "  %-6s %s\n" "$a" "$(cat $r/$a 2>/dev/null)"; done; done
+== /sys/class/rfkill/rfkill0
+  name   phy0
+  type   wlan
+  soft   0
+  hard   0
+== /sys/class/rfkill/rfkill1
+  name   phy1
+  type   wlan
+  soft   0
+  hard   0
+== /sys/class/rfkill/rfkill2
+  name   phy2
+  type   wlan
+  soft   0
+  hard   0
+
+### /sys/module/*/parameters - driver/core module parameters
+== mac80211_hwsim
+  channels                     1
+  mlo                          N
+  multi_radio                  N
+  paged_rx                     N
+  radios                       3
+  rctbl                        N
+  regtest                      0
+  support_p2p_device           Y
+== cfg80211
+  bss_entries_limit            1000
+  cfg80211_disable_40mhz_24ghz N
+  ieee80211_regdom             00
+== mac80211
+  beacon_loss_count            7
+  ieee80211_default_rc_algo    minstrel_ht
+  max_nullfunc_tries           2
+  max_probe_tries              5
+  minstrel_vht_only            Y
+  probe_wait_ms                500

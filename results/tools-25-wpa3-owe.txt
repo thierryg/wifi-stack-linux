@@ -1,0 +1,100 @@
+============================================================
+### WPA3-SAE (Personal): SAE handshake + CCMP + PMF
+============================================================
+[wifi_ap: wpa3 AP 'lab-wpa3' on wlan0, channel 6]
+[wifi_sta: wlan1 associated to 'lab-wpa3' (wpa3)]
+$ wpa_cli -i wlan1 status | grep -E "wpa_state|key_mgmt|pairwise_cipher|group_cipher|pmf|mgmt_group"
+pairwise_cipher=CCMP
+group_cipher=CCMP
+key_mgmt=SAE
+pmf=2
+mgmt_group_cipher=BIP
+wpa_state=COMPLETED
+$ iw dev wlan1 link
+Connected to 02:00:00:00:00:00 (on wlan1)
+	SSID: lab-wpa3
+	freq: 2437.0
+	RX: 1071 bytes (13 packets)
+	TX: 784 bytes (7 packets)
+	signal: -30 dBm
+	rx bitrate: 1.0 MBit/s
+	tx bitrate: 13.0 MBit/s MCS 8
+	bss flags: short-slot-time
+	dtim period: 2
+	beacon int: 100
+--- AP side: the associated SAE station ---
+$ hostapd_cli -i wlan0 all_sta
+02:00:00:00:01:00
+flags=[AUTH][ASSOC][AUTHORIZED][SHORT_PREAMBLE][WMM][MFP][HT]
+aid=1
+capability=0x430
+listen_interval=5
+supported_rates=02 04 0b 16 0c 12 18 24 30 48 60 6c
+timeout_next=NULLFUNC POLL
+dot11RSNAStatsSTAAddress=02:00:00:00:01:00
+dot11RSNAStatsVersion=1
+dot11RSNAStatsSelectedPairwiseCipher=00-0f-ac-4
+dot11RSNAStatsTKIPLocalMICFailures=0
+dot11RSNAStatsTKIPRemoteMICFailures=0
+wpa=2
+AKMSuiteSelector=00-0f-ac-8
+hostapdWPAPTKState=11
+hostapdWPAPTKGroupState=0
+rx_packets=9
+tx_packets=6
+rx_bytes=688
+tx_bytes=740
+inactive_msec=80
+signal=-30
+rx_rate_info=130 mcs 8
+tx_rate_info=10
+ht_mcs_bitmask=ffff0000000000000000
+connected_time=0
+sae_group=19
+sae_rejected_groups=
+supp_op_classes=5151525354737475767778797a7b7c7d7e7f808182
+ht_caps_info=0x13fe
+ext_capab=04004a0201404040000120
+
+============================================================
+### OWE (enhanced open): unauthenticated but encrypted
+============================================================
+[wifi_ap: owe AP 'lab-owe' on wlan0, channel 6]
+[wifi_sta: wlan1 associated to 'lab-owe' (owe)]
+$ wpa_cli -i wlan1 status | grep -E "wpa_state|key_mgmt|pairwise_cipher|group_cipher|pmf"
+pairwise_cipher=CCMP
+group_cipher=CCMP
+key_mgmt=OWE
+pmf=2
+mgmt_group_cipher=BIP
+wpa_state=COMPLETED
+$ hostapd_cli -i wlan0 all_sta
+02:00:00:00:01:00
+flags=[AUTH][ASSOC][AUTHORIZED][SHORT_PREAMBLE][WMM][MFP][HT]
+aid=1
+capability=0x430
+listen_interval=5
+supported_rates=02 04 0b 16 0c 12 18 24 30 48 60 6c
+timeout_next=NULLFUNC POLL
+dot11RSNAStatsSTAAddress=02:00:00:00:01:00
+dot11RSNAStatsVersion=1
+dot11RSNAStatsSelectedPairwiseCipher=00-0f-ac-4
+dot11RSNAStatsTKIPLocalMICFailures=0
+dot11RSNAStatsTKIPRemoteMICFailures=0
+wpa=2
+AKMSuiteSelector=00-0f-ac-18
+hostapdWPAPTKState=11
+hostapdWPAPTKGroupState=0
+rx_packets=7
+tx_packets=5
+rx_bytes=660
+tx_bytes=615
+inactive_msec=229
+signal=-30
+rx_rate_info=130 mcs 8
+tx_rate_info=10
+ht_mcs_bitmask=ffff0000000000000000
+connected_time=0
+supp_op_classes=5151525354737475767778797a7b7c7d7e7f808182
+ht_caps_info=0x13fe
+ext_capab=04004a0201404040000120

@@ -1,0 +1,47 @@
+### Monitor (NL80211_IFTYPE_MONITOR): entering the mode (capture: Ch.17)
+# (a) add a dedicated monitor vif beside the managed interface
+$ iw phy phy0 interface add mon0 type monitor
+$ ip link set mon0 up
+$ iw dev mon0 info
+Interface mon0
+	ifindex 4
+	wdev 0x2
+	addr 02:00:00:00:00:00
+	type monitor
+	wiphy 0
+	txpower 20.00 dBm
+$ iw dev
+phy#0
+	Interface mon0
+		ifindex 4
+		wdev 0x2
+		addr 02:00:00:00:00:00
+		type monitor
+		txpower 20.00 dBm
+	Interface wlan0
+		ifindex 2
+		wdev 0x1
+		addr 02:00:00:00:00:00
+		type managed
+		txpower 20.00 dBm
+		multicast TXQ:
+			qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+			0	0	0	0	0	0	0	0		0
+$ iw dev mon0 del
+
+# (b) convert the managed interface in place
+$ iw dev wlan0 set type monitor
+$ iw dev wlan0 info
+Interface wlan0
+	ifindex 2
+	wdev 0x1
+	addr 02:00:00:00:00:00
+	type monitor
+	wiphy 0
+	channel 1 (2412 MHz), width: 20 MHz (no HT), center1: 2412 MHz
+	txpower 20.00 dBm
+	multicast TXQ:
+		qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+		0	0	0	0	0	0	0	0		0
+# monitor flags are set when the vif is created, e.g.:
+#   iw phy phy0 interface add mon0 type monitor flags control otherbss

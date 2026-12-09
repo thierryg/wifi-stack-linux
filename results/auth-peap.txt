@@ -1,0 +1,79 @@
+## PEAP-MSCHAPv2: the server proves identity with a certificate; the
+## client sends username+password through the TLS tunnel (inner
+## MSCHAPv2). ONLY SAFE if the client validates the server cert (ca_cert
+## + a pinned name) - otherwise an evil twin harvests the MSCHAPv2
+## challenge/response (Sec 13.6, Sec 18.6).
+
+## wpa_supplicant PEAP network block (phase1 outer / phase2 inner):
+$ grep -vE '^$' /tmp/wifi/wpas-peap.conf
+ctrl_interface=/run/wpa_supplicant
+network={
+    ssid="lab-eap"
+    key_mgmt=WPA-EAP
+    ieee80211w=1
+    eap=PEAP
+    identity="peapuser"
+    anonymous_identity="anonymous"
+    password="peappass"
+    ca_cert="/tmp/wifi/pki/ca.pem"
+    phase1="peaplabel=0"
+    phase2="auth=MSCHAPV2"
+}
+
+## negotiated state on the station:
+$ wpa_cli -i wlan1 status | grep -E 'wpa_state|key_mgmt|EAP|pairwise|Selected'
+pairwise_cipher=CCMP
+key_mgmt=WPA2/IEEE 802.1X/EAP
+wpa_state=COMPLETED
+EAP state=SUCCESS
+selectedMethod=25 (EAP-PEAP)
+EAP TLS cipher=ECDHE-RSA-AES256-GCM-SHA384
+EAP-PEAPv1 Phase2 method=MSCHAPV2
+
+## EAP/EAPOL trace from the supplicant -dd log:
+$ grep -aE 'CTRL-EVENT-EAP|EAP-PEAP|Phase 2|MSCHAPV2|CTRL-EVENT-EAP-PEER-CERT|WPA: Key negotiation completed|CTRL-EVENT-CONNECTED' /tmp/wifi/wpas-eap.log | head -22
+wlan1: CTRL-EVENT-EAP-STARTED EAP authentication started
+wlan1: CTRL-EVENT-EAP-PROPOSED-METHOD vendor=0 method=13
+wlan1: CTRL-EVENT-EAP-METHOD EAP vendor 0 method 13 (TLS) selected
+wlan1: CTRL-EVENT-EAP-PEER-CERT depth=1 subject='/O=Wi-Fi Lab TEST/CN=Wi-Fi Lab Test CA' hash=99caf9a3540465269485c9c3504c7a82df296f627720a6d9187a7ac606de892c
+wlan1: CTRL-EVENT-EAP-PEER-CERT depth=0 subject='/O=Wi-Fi Lab TEST/CN=radius.lab.example' hash=7289847767f5abc27b0b6f2cb95243b4725cf693330078be2c95427ad003bc0c
+wlan1: CTRL-EVENT-EAP-PEER-ALT depth=0 DNS:radius.lab.example
+wlan1: CTRL-EVENT-EAP-SUCCESS EAP authentication completed successfully
+wlan1: WPA: Key negotiation completed with 02:00:00:00:00:00 [PTK=CCMP GTK=CCMP]
+wlan1: CTRL-EVENT-CONNECTED - Connection to 02:00:00:00:00:00 completed [id=0 id_str=]
+     61 75 74 68 3d 4d 53 43 48 41 50 56 32            auth=MSCHAPV2
+     61 75 74 68 3d 4d 53 43 48 41 50 56 32            auth=MSCHAPV2
+wlan1: CTRL-EVENT-EAP-STARTED EAP authentication started
+wlan1: CTRL-EVENT-EAP-PROPOSED-METHOD vendor=0 method=13 -> NAK
+wlan1: CTRL-EVENT-EAP-PROPOSED-METHOD vendor=0 method=25
+wlan1: CTRL-EVENT-EAP-METHOD EAP vendor 0 method 25 (PEAP) selected
+EAP-PEAP: Start (server ver=1, own ver=1)
+EAP-PEAP: Using PEAP version 1
+wlan1: CTRL-EVENT-EAP-PEER-CERT depth=1 subject='/O=Wi-Fi Lab TEST/CN=Wi-Fi Lab Test CA' hash=99caf9a3540465269485c9c3504c7a82df296f627720a6d9187a7ac606de892c
+wlan1: CTRL-EVENT-EAP-PEER-CERT depth=0 subject='/O=Wi-Fi Lab TEST/CN=radius.lab.example' hash=7289847767f5abc27b0b6f2cb95243b4725cf693330078be2c95427ad003bc0c
+wlan1: CTRL-EVENT-EAP-PEER-ALT depth=0 DNS:radius.lab.example
+EAP-PEAP: TLS done, proceed to Phase 2
+EAP-PEAP: using label 'client EAP encryption' in key derivation
+
+## the authenticator side (hostapd -dd):
+$ grep -aE 'CTRL-EVENT-EAP|PEAP|Phase2|MSCHAPV2|authorizing port|AP-STA-CONNECTED' /tmp/wifi/hostapd-eap.log | head -20
+wlan0: STA 02:00:00:00:01:00 IEEE 802.1X: unauthorizing port
+wlan0: CTRL-EVENT-EAP-STARTED 02:00:00:00:01:00
+wlan0: CTRL-EVENT-EAP-PROPOSED-METHOD vendor=0 method=1
+wlan0: CTRL-EVENT-EAP-PROPOSED-METHOD vendor=0 method=13
+wlan0: CTRL-EVENT-EAP-SUCCESS 02:00:00:00:01:00
+wlan0: AP-STA-CONNECTED 02:00:00:00:01:00
+wlan0: STA 02:00:00:00:01:00 IEEE 802.1X: authorizing port
+wlan0: STA 02:00:00:00:01:00 IEEE 802.1X: unauthorizing port
+wlan0: CTRL-EVENT-EAP-STARTED 02:00:00:00:01:00
+wlan0: CTRL-EVENT-EAP-PROPOSED-METHOD vendor=0 method=1
+wlan0: CTRL-EVENT-EAP-PROPOSED-METHOD vendor=0 method=13
+wlan0: CTRL-EVENT-EAP-PROPOSED-METHOD vendor=0 method=25
+EAP-PEAP: START -> PHASE1
+wlan0: STA 02:00:00:00:01:00 IEEE 802.1X: received EAP packet (code=2 id=76 len=205) from STA: EAP Response-PEAP (25)
+wlan0: STA 02:00:00:00:01:00 IEEE 802.1X: received EAP packet (code=2 id=77 len=6) from STA: EAP Response-PEAP (25)
+wlan0: STA 02:00:00:00:01:00 IEEE 802.1X: received EAP packet (code=2 id=78 len=99) from STA: EAP Response-PEAP (25)
+EAP-PEAP: Phase1 done, starting Phase2
+EAP-PEAP: PHASE1 -> PHASE2_START
+wlan0: STA 02:00:00:00:01:00 IEEE 802.1X: received EAP packet (code=2 id=79 len=6) from STA: EAP Response-PEAP (25)
+EAP-PEAP: PHASE2_START -> PHASE2_ID

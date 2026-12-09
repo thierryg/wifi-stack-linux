@@ -1,0 +1,167 @@
+## frame-type census (tshark -T fields): subtype, src, dst, signal
+$ tshark -r '/tmp/wifi/lab-wifi.pcap' -Y 'wlan.fc.type_subtype' -T fields -e frame.number -e wlan.fc.type_subtype -e wlan.sa -e wlan.da -e radiotap.dbm_antsignal 2>/dev/null | head -20
+1	0x0008	02:00:00:00:00:00	ff:ff:ff:ff:ff:ff	-30
+2	0x0008	02:00:00:00:00:00	ff:ff:ff:ff:ff:ff	-30
+3	0x0008	02:00:00:00:00:00	ff:ff:ff:ff:ff:ff	-30
+4	0x0008	02:00:00:00:00:00	ff:ff:ff:ff:ff:ff	-30
+5	0x0008	02:00:00:00:00:00	ff:ff:ff:ff:ff:ff	-30
+6	0x0008	02:00:00:00:00:00	ff:ff:ff:ff:ff:ff	-30
+7	0x0008	02:00:00:00:00:00	ff:ff:ff:ff:ff:ff	-30
+8	0x0008	02:00:00:00:00:00	ff:ff:ff:ff:ff:ff	-30
+9	0x0008	02:00:00:00:00:00	ff:ff:ff:ff:ff:ff	-30
+10	0x0008	02:00:00:00:00:00	ff:ff:ff:ff:ff:ff	-30
+11	0x0008	02:00:00:00:00:00	ff:ff:ff:ff:ff:ff	-30
+12	0x0008	02:00:00:00:00:00	ff:ff:ff:ff:ff:ff	-30
+13	0x0008	02:00:00:00:00:00	ff:ff:ff:ff:ff:ff	-30
+14	0x0008	02:00:00:00:00:00	ff:ff:ff:ff:ff:ff	-30
+15	0x0008	02:00:00:00:00:00	ff:ff:ff:ff:ff:ff	-30
+16	0x0008	02:00:00:00:00:00	ff:ff:ff:ff:ff:ff	-30
+17	0x0008	02:00:00:00:00:00	ff:ff:ff:ff:ff:ff	-30
+18	0x0008	02:00:00:00:00:00	ff:ff:ff:ff:ff:ff	-30
+19	0x0008	02:00:00:00:00:00	ff:ff:ff:ff:ff:ff	-30
+20	0x0004	02:00:00:00:01:00	ff:ff:ff:ff:ff:ff	-50
+
+## counts per management subtype
+$ tshark -r '/tmp/wifi/lab-wifi.pcap' -T fields -e wlan.fc.type_subtype 2>/dev/null | sort | uniq -c | sort -rn | head
+    225 0x0008
+     67 0x002c
+     17 0x0028
+     10 0x0020
+      4 0x000d
+      4 0x000b
+      3 0x0005
+      3 0x0004
+      2 0x0001
+      2 0x0000
+
+## one beacon, fully dissected (radiotap + MAC header + IEs)
+$ tshark -r '/tmp/wifi/lab-wifi.pcap' -Y 'wlan.fc.type_subtype==0x0008' -c1 -V 2>/dev/null | sed -n '1,60p'
+Frame 1: 213 bytes on wire (1704 bits), 213 bytes captured (1704 bits)
+    Encapsulation type: IEEE 802.11 plus radiotap radio header (23)
+    Arrival Time: Dec  9, 2026 17:55:05.783774000 UTC
+    UTC Arrival Time: Dec  9, 2026 17:55:05.783774000 UTC
+    Epoch Arrival Time: 1796838905.783774000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 0.000000000 seconds]
+    [Time delta from previous displayed frame: 0.000000000 seconds]
+    [Time since reference or first frame: 0.000000000 seconds]
+    Frame Number: 1
+    Frame Length: 213 bytes (1704 bits)
+    Capture Length: 213 bytes (1704 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: radiotap:wlan_radio:wlan]
+Radiotap Header v0, Length 26
+    Header revision: 0
+    Header pad: 0
+    Header length: 26
+    Present flags
+        Present flags word: 0x0000482f
+            .... .... .... .... .... .... .... ...1 = TSFT: Present
+            .... .... .... .... .... .... .... ..1. = Flags: Present
+            .... .... .... .... .... .... .... .1.. = Rate: Present
+            .... .... .... .... .... .... .... 1... = Channel: Present
+            .... .... .... .... .... .... ...0 .... = FHSS: Absent
+            .... .... .... .... .... .... ..1. .... = dBm Antenna Signal: Present
+            .... .... .... .... .... .... .0.. .... = dBm Antenna Noise: Absent
+            .... .... .... .... .... .... 0... .... = Lock Quality: Absent
+            .... .... .... .... .... ...0 .... .... = TX Attenuation: Absent
+            .... .... .... .... .... ..0. .... .... = dB TX Attenuation: Absent
+            .... .... .... .... .... .0.. .... .... = dBm TX Power: Absent
+            .... .... .... .... .... 1... .... .... = Antenna: Present
+            .... .... .... .... ...0 .... .... .... = dB Antenna Signal: Absent
+            .... .... .... .... ..0. .... .... .... = dB Antenna Noise: Absent
+            .... .... .... .... .1.. .... .... .... = RX flags: Present
+            .... .... .... .... 0... .... .... .... = TX flags: Absent
+            .... .... .... ..0. .... .... .... .... = data retries: Absent
+            .... .... .... .0.. .... .... .... .... = Channel+: Absent
+            .... .... .... 0... .... .... .... .... = MCS information: Absent
+            .... .... ...0 .... .... .... .... .... = A-MPDU Status: Absent
+            .... .... ..0. .... .... .... .... .... = VHT information: Absent
+            .... .... .0.. .... .... .... .... .... = frame timestamp: Absent
+            .... .... 0... .... .... .... .... .... = HE information: Absent
+            .... ...0 .... .... .... .... .... .... = HE-MU information: Absent
+            .... .0.. .... .... .... .... .... .... = 0 Length PSDU: Absent
+            .... 0... .... .... .... .... .... .... = L-SIG: Absent
+            .... ..0. .... .... .... .... .... .... = Reserved: 0x0
+            ...0 .... .... .... .... .... .... .... = TLVs: Absent
+            ..0. .... .... .... .... .... .... .... = Radiotap NS next: False
+            .0.. .... .... .... .... .... .... .... = Vendor NS next: False
+            0... .... .... .... .... .... .... .... = Ext: Absent
+    MAC timestamp: 2457649
+    Flags: 0x00
+        .... ...0 = CFP: False
+        .... ..0. = Preamble: Long
+        .... .0.. = WEP: False
+        .... 0... = Fragmentation: False
+        ...0 .... = FCS at end: False
+        ..0. .... = Data Pad: False
+
+## the 4-way handshake: EAPOL-Key message numbers in order
+$ tshark -r '/tmp/wifi/lab-wifi.pcap' -Y eapol -T fields -e frame.number -e wlan.sa -e wlan.da -e wlan_rsna_eapol.keydes.msgnr -e eapol.type 2>/dev/null
+60	02:00:00:00:00:00	02:00:00:00:01:00	1	3
+61	02:00:00:00:01:00	02:00:00:00:00:00	2	3
+62	02:00:00:00:00:00	02:00:00:00:01:00	3	3
+63	02:00:00:00:01:00	02:00:00:00:00:00	4	3
+313	02:00:00:00:00:00	02:00:00:00:01:00	1	3
+314	02:00:00:00:01:00	02:00:00:00:00:00	2	3
+315	02:00:00:00:00:00	02:00:00:00:01:00	3	3
+316	02:00:00:00:01:00	02:00:00:00:00:00	4	3
+
+## deauthentication frames and their reason codes
+$ tshark -r '/tmp/wifi/lab-wifi.pcap' -Y 'wlan.fc.type_subtype==0x000c' -T fields -e frame.number -e wlan.sa -e wlan.da -e wlan.fixed.reason_code 2>/dev/null
+268	02:00:00:00:00:00	02:00:00:00:01:00	0x0002
+
+## SSIDs seen in beacons / probe responses
+$ tshark -r '/tmp/wifi/lab-wifi.pcap' -Y 'wlan.fc.type_subtype==0x0008||wlan.fc.type_subtype==0x0005' -T fields -e wlan.ssid 2>/dev/null | sort -u | head
+6c61622d636170
+
+## expert info (malformed, retransmits, protocol notes)
+$ tshark -r '/tmp/wifi/lab-wifi.pcap' -q -z expert 2>/dev/null | head -20
+
+Warns (296)
+=============
+   Frequency      Group           Protocol  Summary
+          74 Assumption       802.11 Radio  No plcp type information was available, assuming non greenfield.
+          74 Assumption       802.11 Radio  No stbc information was available, assuming no stbc.
+          74 Assumption       802.11 Radio  No extension stream information was available, assuming no extension streams.
+          74 Assumption       802.11 Radio  No fec type information was available, assuming bcc fec.
+
+Notes (3)
+=============
+   Frequency      Group           Protocol  Summary
+           3  Undecoded        IEEE 802.11  Dissector for 802.11 Extension Tag (152) code not implemented, Contact Wireshark developers if you want this supported
+
+## I/O statistics: frames per second
+$ tshark -r '/tmp/wifi/lab-wifi.pcap' -q -z io,stat,1 2>/dev/null | head -20
+
+=============================
+| IO Statistics             |
+|                           |
+| Duration: 22.937601 secs  |
+| Interval:  1 secs         |
+|                           |
+| Col 1: Frames and bytes   |
+|---------------------------|
+|          |1               |
+| Interval | Frames | Bytes |
+|---------------------------|
+|  0 <>  1 |     10 |  2130 |
+|  1 <>  2 |     12 |  2643 |
+|  2 <>  3 |     10 |  2130 |
+|  3 <>  4 |     10 |  2130 |
+|  4 <>  5 |      9 |  1917 |
+|  5 <>  6 |     26 |  4317 |
+|  6 <>  7 |     18 |  2920 |
+|  7 <>  8 |     20 |  3128 |
+
+## editcap / mergecap / reordercap / text2pcap round-trip
+$ editcap -F pcapng /tmp/wifi/lab-wifi.pcap /tmp/wifi/conv.pcapng
+$ mergecap -w /tmp/wifi/merged.pcapng /tmp/wifi/conv.pcapng /tmp/wifi/lab-wifi.pcapng
+$ reordercap /tmp/wifi/merged.pcapng /tmp/wifi/reordered.pcapng
+681 frames, 0 out of order
+$ tshark -r '/tmp/wifi/lab-wifi.pcap' -x 2>/dev/null | head -4 | text2pcap -q - '/tmp/wifi/fromhex.pcap' 2>&1 | head -3; capinfos -c '/tmp/wifi/fromhex.pcap' 2>/dev/null | head -3
+
+-------------------------
+File name:           /tmp/wifi/fromhex.pcap
+Number of packets:   1

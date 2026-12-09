@@ -1,0 +1,17 @@
+## scapy replay: read the pcap, re-inject management frames on mon0
+$ python3 -I examples/capture/replay-scapy.py /tmp/wifi/lab-wifi.pcap mon0 20
+read 338 frames, 244 management, replaying 20
+re-injected 20 management frames on mon0
+
+## scapy forge: a fresh beacon and a deauth, injected on mon0
+$ python3 -I examples/capture/inject-scapy.py mon0
+injected 5 forged beacons (SSID lab-forged, BSSID 02:00:00:00:0b:ad) on mon0
+injected 3 forged deauth frames (02:00:00:00:0b:ad -> ff:ff:ff:ff:ff:ff) on mon0
+
+## frames mon1 heard from scapy (the live AP is stopped, so these are
+## exactly the replayed frames + the forged lab-forged beacon/deauth)
+$ tshark -r '/tmp/wifi/scapy-seen.pcapng' -T fields -e wlan.fc.type_subtype -e wlan.ssid 2>/dev/null | sort | uniq -c | sort -rn | head
+     19 0x0008	6c61622d636170
+      5 0x0008	6c61622d666f72676564
+      3 0x000c
+      1 0x0004	<MISSING>

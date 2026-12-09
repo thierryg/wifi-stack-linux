@@ -1,0 +1,20 @@
+// Figure: a timeline of the Linux wireless stack.
+digraph tl {
+  rankdir=LR;
+  graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"];
+  node  [fontname="DejaVu Sans", fontsize=9, shape=box, style="rounded,filled",
+         fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.0, margin="0.12,0.05"];
+  edge  [color="#4a6fa5", arrowsize=0.6];
+
+  a[label="2.6.22 2007\nmac80211 merged\n(from Devicescape)"];
+  b[label="2.6.23-28 2007-08\nnl80211 + cfg80211,\nregulatory core"];
+  c[label="2.6.29-30 2009\nCRDA + wireless-regdb,\nminstrel"];
+  d[label="3.x 2011-13\nmesh 802.11s, P2P,\nminstrel_ht default"];
+  e[label="4.15 2018\nin-kernel regdb,\nCRDA retired"];
+  f[label="5.1-5.7 2019-20\nWPA3/SAE paths,\nFTM/PMSR, airtime\nfairness + AQL"];
+  g[label="5.10+ 2020-22\niwd matures,\nHE (Wi-Fi 6/6E),\n6 GHz + .pnvm"];
+  h[label="6.0-6.12 2022-24\nEHT (Wi-Fi 7),\nMLO multi-link,\n320 MHz, MLD"];
+  i[label="7.x 2025-26\nMLO reconf/EPCS,\nUHR (Wi-Fi 8)\ngroundwork", fillcolor="#f1eafa", color="#7a5aa5"];
+
+  a->b->c->d->e->f->g->h->i;
+}

@@ -1,0 +1,112 @@
+### Infrastructure BSS: an AP (hostapd) on wlan0, a STA on wlan1
+[wifi_ap: wpa2 AP 'lab-infra' on wlan0, channel 6]
+$ iw dev wlan0 info
+Interface wlan0
+	ifindex 2
+	wdev 0x1
+	addr 02:00:00:00:00:00
+	ssid lab-infra
+	type AP
+	wiphy 0
+	channel 6 (2437 MHz), width: 20 MHz, center1: 2437 MHz
+	txpower 20.00 dBm
+	multicast TXQ:
+		qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+		0	0	0	0	0	0	0	0		0
+[wifi_sta: wlan1 associated to 'lab-infra' (wpa2)]
+
+### the station side (NL80211_IFTYPE_STATION)
+$ iw dev wlan1 info
+Interface wlan1
+	ifindex 3
+	wdev 0x100000001
+	addr 02:00:00:00:01:00
+	ssid lab-infra
+	type managed
+	wiphy 1
+	channel 6 (2437 MHz), width: 20 MHz, center1: 2437 MHz
+	txpower 20.00 dBm
+	multicast TXQ:
+		qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+		0	0	0	0	0	0	0	0		0
+$ iw dev wlan1 link
+Connected to 02:00:00:00:00:00 (on wlan1)
+	SSID: lab-infra
+	freq: 2437.0
+	RX: 837 bytes (11 packets)
+	TX: 611 bytes (6 packets)
+	signal: -30 dBm
+	rx bitrate: 1.0 MBit/s
+	tx bitrate: 13.0 MBit/s MCS 8
+	bss flags: short-slot-time
+	dtim period: 2
+	beacon int: 100
+
+### who each side sees (station dump)
+# from the STA: the AP it is associated to
+$ iw dev wlan1 station dump
+Station 02:00:00:00:00:00 (on wlan1)
+	inactive time:	73 ms
+	rx bytes:	837
+	rx packets:	11
+	tx bytes:	611
+	tx packets:	6
+	tx retries:	0
+	tx failed:	0
+	beacon loss:	0
+	beacon rx:	1
+	rx drop misc:	1
+	signal:  	-30 dBm
+	signal avg:	-30 dBm
+	beacon signal avg:	-30 dBm
+	tx bitrate:	13.0 MBit/s MCS 8
+	tx duration:	0 us
+	rx bitrate:	1.0 MBit/s
+	rx duration:	0 us
+	expected throughput:	11.273Mbps
+	authorized:	yes
+	authenticated:	yes
+	associated:	yes
+	preamble:	long
+	WMM/WME:	yes
+	MFP:		no
+	TDLS peer:	no
+	DTIM period:	2
+	beacon interval:100
+	short slot time:yes
+	connected time:	0 seconds
+	associated at [boottime]:	8.760s
+	associated at:	1796839641111 ms
+	current time:	1796839641205 ms
+# from the AP: the associated client
+$ iw dev wlan0 station dump
+Station 02:00:00:00:01:00 (on wlan0)
+	inactive time:	98 ms
+	rx bytes:	597
+	rx packets:	7
+	tx bytes:	524
+	tx packets:	5
+	tx retries:	0
+	tx failed:	0
+	rx drop misc:	0
+	signal:  	-30 dBm
+	signal avg:	-30 dBm
+	tx bitrate:	1.0 MBit/s
+	tx duration:	0 us
+	rx bitrate:	13.0 MBit/s MCS 8
+	rx duration:	0 us
+	expected throughput:	0.875Mbps
+	authorized:	yes
+	authenticated:	yes
+	associated:	yes
+	preamble:	short
+	WMM/WME:	yes
+	MFP:		no
+	TDLS peer:	no
+	DTIM period:	2
+	beacon interval:100
+	short slot time:yes
+	connected time:	0 seconds
+	associated at [boottime]:	8.760s
+	associated at:	1796839641110 ms
+	current time:	1796839641230 ms

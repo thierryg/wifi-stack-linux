@@ -1,0 +1,7 @@
+// Figure 8.7: radiotap header prepended by the driver in monitor mode.
+digraph rt { rankdir=LR; node [fontname="DejaVu Sans", fontsize=8, shape=record,
+  style=filled, fillcolor="#f1eafa", color="#7a5aa5"]; graph[bgcolor="transparent"];
+  r [label="{it_version=0 (1)|it_pad (1)|it_len (2)|it_present (4)|...ext present words...|aligned fields:\nTSFT, Flags, Rate,\nChannel, Signal, MCS/VHT/HE}"];
+  f [label="802.11 MAC frame\n(Fig 8.1)", fillcolor="#eef3fb", color="#4a6fa5"];
+  r -> f;
+}

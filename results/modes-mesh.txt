@@ -1,0 +1,67 @@
+### Mesh / 802.11s (NL80211_IFTYPE_MESH_POINT): two peering mesh points
+$ iw dev wlan0 set type mp
+$ iw dev wlan0 mesh join lab-mesh freq 2412 HT20
+$ iw dev wlan1 set type mp
+$ iw dev wlan1 mesh join lab-mesh freq 2412 HT20
+
+### wait for peering, then verify peer link + HWMP path selection
+$ iw dev wlan0 info
+Interface wlan0
+	ifindex 2
+	wdev 0x1
+	addr 02:00:00:00:00:00
+	type mesh point
+	wiphy 0
+	channel 1 (2412 MHz), width: 20 MHz, center1: 2412 MHz
+	txpower 20.00 dBm
+	multicast TXQ:
+		qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+		0	0	3	0	0	0	0	344		3
+$ iw dev wlan0 station dump
+Station 02:00:00:00:01:00 (on wlan0)
+	inactive time:	124 ms
+	rx bytes:	344
+	rx packets:	5
+	tx bytes:	344
+	tx packets:	3
+	tx retries:	0
+	tx failed:	0
+	rx drop misc:	0
+	signal:  	-30 dBm
+	signal avg:	-30 dBm
+	Toffset:	0 us
+	tx bitrate:	13.0 MBit/s MCS 8
+	tx duration:	0 us
+	rx duration:	0 us
+	expected throughput:	11.273Mbps
+	mesh llid:	19501
+	mesh plid:	40037
+	mesh plink:	ESTAB
+	mesh airtime link metric: 4819
+	mesh connected to gate:	no
+	mesh connected to auth server:	no
+	mesh local PS mode:	ACTIVE
+	mesh peer PS mode:	ACTIVE
+	mesh non-peer PS mode:	ACTIVE
+	authorized:	yes
+	authenticated:	yes
+	associated:	yes
+	preamble:	long
+	WMM/WME:	yes
+	MFP:		no
+	TDLS peer:	no
+	DTIM period:	2
+	beacon interval:1000
+	short slot time:yes
+	connected time:	0 seconds
+	associated at [boottime]:	3.072s
+	associated at:	1796839661430 ms
+	current time:	1796839661554 ms
+# mesh path table (HWMP) - next hop per destination
+$ iw dev wlan0 mpath dump
+DEST ADDR         NEXT HOP          IFACE	SN	METRIC	QLEN	EXPTIME	DTIM	DRET	FLAGS	HOP_COUNT	PATH_CHANGE
+# mesh proxy paths (stations reachable through a mesh gate)
+$ iw dev wlan0 mpp dump
+DEST ADDR         PROXY NODE        IFACE
+$ iw dev wlan0 mesh leave
+$ iw dev wlan1 mesh leave

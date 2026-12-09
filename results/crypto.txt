@@ -1,0 +1,265 @@
+
+########## crypto-negotiated ##########
+[crypto-negotiated: ok -> results/crypto-negotiated.txt]
+## radios: PHYS=phy0 phy1 phy2  IFACES=wlan0 wlan1 wlan2 
+## NOTE: labpass123 is a lab-only passphrase; no real key is shown.
+
+============== wpa2-ccmp (SSID lab-wpa2) ==============
+-- station view (wpa_cli status: AKM + ciphers) --
+$ wpa_cli -i wlan1 status | grep -E 'key_mgmt|pairwise_cipher|group_cipher|mgmt_group_cipher|pmf|wpa_state'
+pairwise_cipher=CCMP
+group_cipher=CCMP
+key_mgmt=WPA2-PSK
+pmf=1
+mgmt_group_cipher=BIP
+wpa_state=COMPLETED
+-- station view (iw dev wlan1 link) --
+$ iw dev wlan1 link | grep -iE 'SSID|freq|RX|TX' | head -4
+	SSID: lab-wpa2
+	freq: 2437.0
+	RX: 1448 bytes (17 packets)
+	TX: 622 bytes (6 packets)
+-- AP view (hostapd_cli get_config: negotiated suite) --
+$ hostapd_cli -i wlan0 get_config | grep -E 'key_mgmt|_pairwise|group_cipher|group_mgmt|_cipher'
+key_mgmt=WPA-PSK
+group_cipher=CCMP
+rsn_pairwise_cipher=CCMP
+-- AP view: the associated station's negotiated suite --
+$ hostapd_cli -i wlan0 all_sta | grep -iE '^[0-9a-f]{2}:|AKMSuiteSelector|dot11RSNA|wpa_akm|cipher|flags' | head -8
+02:00:00:00:01:00
+flags=[AUTH][ASSOC][AUTHORIZED][SHORT_PREAMBLE][WMM][MFP][HT]
+dot11RSNAStatsSTAAddress=02:00:00:00:01:00
+dot11RSNAStatsVersion=1
+dot11RSNAStatsSelectedPairwiseCipher=00-0f-ac-4
+dot11RSNAStatsTKIPLocalMICFailures=0
+dot11RSNAStatsTKIPRemoteMICFailures=0
+AKMSuiteSelector=00-0f-ac-2
+
+============== wpa3-sae-h2e (SSID lab-wpa3) ==============
+-- station view (wpa_cli status: AKM + ciphers) --
+$ wpa_cli -i wlan1 status | grep -E 'key_mgmt|pairwise_cipher|group_cipher|mgmt_group_cipher|pmf|wpa_state'
+pairwise_cipher=CCMP
+group_cipher=CCMP
+key_mgmt=SAE
+pmf=2
+mgmt_group_cipher=BIP
+wpa_state=COMPLETED
+-- station view (iw dev wlan1 link) --
+$ iw dev wlan1 link | grep -iE 'SSID|freq|RX|TX' | head -4
+	SSID: lab-wpa3
+	freq: 2437.0
+	RX: 1776 bytes (20 packets)
+	TX: 900 bytes (8 packets)
+-- AP view (hostapd_cli get_config: negotiated suite) --
+$ hostapd_cli -i wlan0 get_config | grep -E 'key_mgmt|_pairwise|group_cipher|group_mgmt|_cipher'
+key_mgmt=SAE
+group_cipher=CCMP
+rsn_pairwise_cipher=CCMP
+-- AP view: the associated station's negotiated suite --
+$ hostapd_cli -i wlan0 all_sta | grep -iE '^[0-9a-f]{2}:|AKMSuiteSelector|dot11RSNA|wpa_akm|cipher|flags' | head -8
+02:00:00:00:01:00
+flags=[AUTH][ASSOC][AUTHORIZED][SHORT_PREAMBLE][WMM][MFP][HT]
+dot11RSNAStatsSTAAddress=02:00:00:00:01:00
+dot11RSNAStatsVersion=1
+dot11RSNAStatsSelectedPairwiseCipher=00-0f-ac-4
+dot11RSNAStatsTKIPLocalMICFailures=0
+dot11RSNAStatsTKIPRemoteMICFailures=0
+AKMSuiteSelector=00-0f-ac-8
+
+============== owe (SSID lab-owe) ==============
+-- station view (wpa_cli status: AKM + ciphers) --
+$ wpa_cli -i wlan1 status | grep -E 'key_mgmt|pairwise_cipher|group_cipher|mgmt_group_cipher|pmf|wpa_state'
+pairwise_cipher=CCMP
+group_cipher=CCMP
+key_mgmt=OWE
+pmf=2
+mgmt_group_cipher=BIP
+wpa_state=COMPLETED
+-- station view (iw dev wlan1 link) --
+$ iw dev wlan1 link | grep -iE 'SSID|freq|RX|TX' | head -4
+	SSID: lab-owe
+	freq: 2437.0
+	RX: 1814 bytes (20 packets)
+	TX: 768 bytes (7 packets)
+-- AP view (hostapd_cli get_config: negotiated suite) --
+$ hostapd_cli -i wlan0 get_config | grep -E 'key_mgmt|_pairwise|group_cipher|group_mgmt|_cipher'
+key_mgmt=OWE
+group_cipher=CCMP
+rsn_pairwise_cipher=CCMP
+-- AP view: the associated station's negotiated suite --
+$ hostapd_cli -i wlan0 all_sta | grep -iE '^[0-9a-f]{2}:|AKMSuiteSelector|dot11RSNA|wpa_akm|cipher|flags' | head -8
+02:00:00:00:01:00
+flags=[AUTH][ASSOC][AUTHORIZED][SHORT_PREAMBLE][WMM][MFP][HT]
+dot11RSNAStatsSTAAddress=02:00:00:00:01:00
+dot11RSNAStatsVersion=1
+dot11RSNAStatsSelectedPairwiseCipher=00-0f-ac-4
+dot11RSNAStatsTKIPLocalMICFailures=0
+dot11RSNAStatsTKIPRemoteMICFailures=0
+AKMSuiteSelector=00-0f-ac-18
+
+============== wpa2-pmf-required (SSID lab-pmf) ==============
+-- station view (wpa_cli status: AKM + ciphers) --
+$ wpa_cli -i wlan1 status | grep -E 'key_mgmt|pairwise_cipher|group_cipher|mgmt_group_cipher|pmf|wpa_state'
+ssid=lab-pmf
+pairwise_cipher=CCMP
+group_cipher=CCMP
+key_mgmt=WPA2-PSK-SHA256
+pmf=2
+mgmt_group_cipher=BIP
+wpa_state=COMPLETED
+-- station view (iw dev wlan1 link) --
+$ iw dev wlan1 link | grep -iE 'SSID|freq|RX|TX' | head -4
+	SSID: lab-pmf
+	freq: 2437.0
+	RX: 1444 bytes (17 packets)
+	TX: 621 bytes (6 packets)
+-- AP view (hostapd_cli get_config: negotiated suite) --
+$ hostapd_cli -i wlan0 get_config | grep -E 'key_mgmt|_pairwise|group_cipher|group_mgmt|_cipher'
+key_mgmt=WPA-PSK-SHA256
+group_cipher=CCMP
+rsn_pairwise_cipher=CCMP
+-- AP view: the associated station's negotiated suite --
+$ hostapd_cli -i wlan0 all_sta | grep -iE '^[0-9a-f]{2}:|AKMSuiteSelector|dot11RSNA|wpa_akm|cipher|flags' | head -8
+02:00:00:00:01:00
+flags=[AUTH][ASSOC][AUTHORIZED][SHORT_PREAMBLE][WMM][MFP][HT]
+dot11RSNAStatsSTAAddress=02:00:00:00:01:00
+dot11RSNAStatsVersion=1
+dot11RSNAStatsSelectedPairwiseCipher=00-0f-ac-4
+dot11RSNAStatsTKIPLocalMICFailures=0
+dot11RSNAStatsTKIPRemoteMICFailures=0
+AKMSuiteSelector=00-0f-ac-6
+
+########## crypto-handshake ##########
+[crypto-handshake: ok -> results/crypto-handshake.txt]
+## lab-only passphrase labpass123; no real session key is printed.
+
+============== wpa2 debug (wpa_supplicant -dd) ==============
+-- EAPOL-Key 4-way handshake (crypto lines) --
+key_mgmt=0x1ff0f enc=0xfef auth=0x7 flags=0xe5000d31fb5bfbe0 rrm_flags=0x10 probe_resp_offloads=0x0 max_stations=0 max_remain_on_chan=5000 max_scan_ssids=4
+RSN: flushing PMKID list in the driver
+Flush PMKIDs
+key_mgmt=0x1ff0f enc=0xfef auth=0x7 flags=0xe5000d31fb5bfbe0 rrm_flags=0x10 probe_resp_offloads=0x0 max_stations=0 max_remain_on_chan=5000 max_scan_ssids=4
+RSN: flushing PMKID list in the driver
+Flush PMKIDs
+RSN: PMKID from assoc IE not found from PMKSA cache
+WPA: RX message 1 of 4-Way Handshake from 02:00:00:00:00:00 (ver=2)
+Renewed SNonce - hexdump(len=32): 7f 73 a8 dd bf 4b 9c 0f a9 87 9f dd de a0 ef 70 6b 98 77 28 11 e7 64 67 e3 b0 bd 87 9b 89 da c3
+PTK derivation using PRF(SHA1)
+PTK derivation - A1=02:00:00:00:01:00 A2=02:00:00:00:00:00
+PTK - hexdump(len=48): [REMOVED]
+WPA: Sending EAPOL-Key 2/4
+Send EAPOL-Key frame to 02:00:00:00:00:00 ver=2 mic_len=16 key_mgmt=0x2
+WPA: RX message 3 of 4-Way Handshake from 02:00:00:00:00:00 (ver=2)
+GTK in EAPOL-Key - hexdump(len=24): [REMOVED]
+WPA: Sending EAPOL-Key 4/4
+Send EAPOL-Key frame to 02:00:00:00:00:00 ver=2 mic_len=16 key_mgmt=0x2
+WPA: Installing PTK to the driver
+State: 4WAY_HANDSHAKE -> GROUP_HANDSHAKE
+Group Key - hexdump(len=16): [REMOVED]
+WPA: Installing GTK to the driver (keyidx=1 tx=0 len=16)
+WPA: Key negotiation completed with 02:00:00:00:00:00 [PTK=CCMP GTK=CCMP]
+State: GROUP_HANDSHAKE -> COMPLETED
+
+============== sae debug (wpa_supplicant -dd) ==============
+-- SAE commit/confirm + PMK derivation (crypto lines) --
+Derive PT - group 19
+Derive PT - group 20
+Derive PT - group 21
+Derive PWE from PT
+SME SAE commit
+Peer commit-scalar - hexdump(len=32): 58 b9 17 f9 1b 18 a4 94 de 9d 97 06 7a 56 1d 12 b0 9c 89 e5 9d 15 27 07 7d 83 d4 e3 11 c8 fa cd
+Peer commit-element(x) - hexdump(len=32): b6 36 01 cb 5b 4c 26 da 9e d4 94 1c ad 9b fc 11 0e 2f f3 4d 5f 5f a1 a0 2a e8 1e f3 a9 92 4b 8d
+Peer commit-element(y) - hexdump(len=32): 01 b6 cc 65 94 6c f4 5b 33 dc e9 33 f1 b2 cb 7c 52 6d 7a 49 01 35 be 2b ac f0 73 4a 64 31 6f bf
+SME SAE confirm
+peer-send-confirm 1
+
+########## crypto-modules ##########
+[crypto-modules: ok -> results/crypto-modules.txt]
+## kernel crypto API: AEAD/MAC transforms behind CCMP, GCMP and BIP
+$ grep -E 'name|driver|type' /proc/crypto | grep -iE 'ccm|gcm|cmac|gmac|aes|michael' | sort -u | head -40
+driver       : aes-lib
+driver       : cbc-aes-lib
+driver       : cbcmac-aes-lib
+driver       : ccm_base(ctr-aes-lib,cbcmac-aes-lib)
+driver       : cmac-aes-lib
+driver       : ctr-aes-lib
+driver       : cts-cbc-aes-lib
+driver       : ecb-aes-lib
+driver       : gcm-aes-lib
+driver       : rfc4106-gcm-aes-lib
+name         : aes
+name         : cbc(aes)
+name         : cbcmac(aes)
+name         : ccm(aes)
+name         : cmac(aes)
+name         : ctr(aes)
+name         : cts(cbc(aes))
+name         : ecb(aes)
+name         : gcm(aes)
+name         : rfc4106(gcm(aes))
+
+## the named transforms mac80211 requests (crypto_alloc_* targets)
+$ grep -A2 "driver *: .*ccm(aes)" /proc/crypto 2>/dev/null | head -6 || true
+$ grep -A2 "driver *: .*gcm(aes)" /proc/crypto 2>/dev/null | head -6 || true
+$ grep -A2 "driver *: .*cmac(aes)" /proc/crypto 2>/dev/null | head -6 || true
+$ grep -A2 "driver *: .*aes" /proc/crypto 2>/dev/null | head -6 || true
+driver       : ccm_base(ctr-aes-lib,cbcmac-aes-lib)
+module       : kernel
+priority     : 205
+--
+driver       : rfc4106-gcm-aes-lib
+module       : kernel
+$ awk '/^name/{n=$3} /^driver/{d=$3} /^$/{if(n)print n" -> "d; n=d=""}' /proc/crypto | grep -iE 'ccm|gcm|cmac|aes' | sort -u
+aes -> aes-lib
+cbc(aes) -> cbc-aes-lib
+cbcmac(aes) -> cbcmac-aes-lib
+ccm(aes) -> ccm_base(ctr-aes-lib,cbcmac-aes-lib)
+cmac(aes) -> cmac-aes-lib
+ctr(aes) -> ctr-aes-lib
+cts(cbc(aes)) -> cts-cbc-aes-lib
+ecb(aes) -> ecb-aes-lib
+gcm(aes) -> gcm-aes-lib
+rfc4106(gcm(aes)) -> rfc4106-gcm-aes-lib
+
+## bring up a CCMP link so a key is actually installed
+[wifi_ap: wpa2 AP 'lab-ccmp' on wlan0, channel 6]
+[wifi_sta: wlan1 associated to 'lab-ccmp' (wpa2)]
+
+## mac80211 key state in debugfs (cipher + key index, NOT the bytes)
+$ find /sys/kernel/debug/ieee80211 -name keys -type d | head
+/sys/kernel/debug/ieee80211/phy2/keys
+/sys/kernel/debug/ieee80211/phy1/keys
+/sys/kernel/debug/ieee80211/phy0/keys
+$ for d in /sys/kernel/debug/ieee80211/*/netdev:*/stations/*/keys/*; do [ -d "$d" ] || continue; echo "== $d =="; cat "$d/algorithm" 2>/dev/null; echo keyidx=$(cat "$d/keyidx" 2>/dev/null) rx_spec=$(cat "$d/rx_spec" 2>/dev/null | head -1); done
+
+## iw can show the installed cipher suites without any key bytes
+$ iw dev wlan1 link | grep -iE 'ssid|connected' 
+Connected to 02:00:00:00:00:00 (on wlan1)
+	SSID: lab-ccmp
+$ lsmod | awk 'NR==1 || /mac80211|cfg80211|hwsim|ccm|gcm|aes/'
+Module                  Size  Used by
+mac80211_hwsim        151552  0
+mac80211             1687552  1 mac80211_hwsim
+libarc4                12288  1 mac80211
+cfg80211             1515520  2 mac80211_hwsim,mac80211
+
+########## crypto-kdf ##########
+[crypto-kdf: ok -> results/crypto-kdf.txt]
+ILLUSTRATION ONLY -- fixed lab inputs, protects no real traffic.
+
+## 1. PMK = PBKDF2-HMAC-SHA1(passphrase, SSID, 4096, 32)  [WPA2-PSK]
+   SSID        = lab-wpa2
+   passphrase  = labpass123   (LAB-ONLY)
+   PMK (256b)  = 3fa47f1eabbf0f0823d862b99ba876176f23302324302ed7b6dfcd16c0949964
+
+## 2. PTK = PRF-384(PMK, 'Pairwise key expansion', MACs|Nonces)
+   PTK (384b)  = 3a2eca3811829578d7782447138ee549f8632043bf3f70fbbc930c39f90840d520c4b2dc54d99a2ebe05dc0ccdf1b5c9
+   KCK (128b)  = 3a2eca3811829578d7782447138ee549   (EAPOL-Key MIC key)
+   KEK (128b)  = f8632043bf3f70fbbc930c39f90840d5   (EAPOL-Key encryption key)
+   TK  (128b)  = 20c4b2dc54d99a2ebe05dc0ccdf1b5c9   (CCMP data key)
+   (WPA3/SuiteB would use HMAC-SHA256/384 and longer KCK/KEK.)
+
+## 3. ECDH over NIST P-256 (SAE/OWE group 19): shared secret match
+   shared secret (A side) = f677e63030d1ae0784d1c05b60e8ac3bdee3936454f24969...
+   shared secret (B side) = f677e63030d1ae0784d1c05b60e8ac3bdee3936454f24969...
+   match = True   (this z seeds the PMK in OWE and SAE)

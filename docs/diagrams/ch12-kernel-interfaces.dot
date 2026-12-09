@@ -1,0 +1,21 @@
+// Figure 12.1: where each Wi-Fi knob and counter lives in the kernel-exposed
+// interfaces (procfs / sysfs / debugfs) and which ones moved to nl80211.
+digraph ki { rankdir=LR; graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"]; node [fontname="DejaVu Sans", fontsize=9, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.14,0.06"]; edge [fontname="DejaVu Sans", fontsize=8, color="#4a6fa5", arrowsize=0.7]; newrank=true;
+  core[label="cfg80211 / mac80211\n(the wiphy + netdev objects)",fillcolor="#fff4e0",color="#b5852b",width=2.6];
+  subgraph cluster_proc { label="procfs (read-only, legacy)"; style="rounded,dashed"; color="#4a8a4a";
+    p1[label="/proc/net/wireless\nlink/level/noise/discards",fillcolor="#e6f4e6",color="#4a8a4a"];
+    p2[label="/proc/net/dev · /proc/modules\n/proc/interrupts · /proc/crypto"];
+    p3[label="/proc/sys/net/*\n(the sysctl tree)"]; }
+  subgraph cluster_sys { label="sysfs (stable, per-object)"; style="rounded,dashed"; color="#4a6fa5";
+    s1[label="/sys/class/ieee80211/phyN/\nindex · macaddress · addresses · device"];
+    s2[label="/sys/class/net/<if>/\nphy80211 · type · flags · address"];
+    s3[label="/sys/class/rfkill/rfkillN/\ntype · soft · hard · state"];
+    s4[label="/sys/module/<drv>/parameters/\nradios · regdom · rc algo"]; }
+  subgraph cluster_dbg { label="debugfs (debug, root-only)"; style="rounded,dashed"; color="#8a5a9a";
+    d1[label="ieee80211/phyN/\nstatistics · aqm · rc · keys · hwflags",fillcolor="#f3e6f7",color="#8a5a9a"];
+    d2[label="netdev:<if>/stations/<mac>/\nper-station counters",fillcolor="#f3e6f7",color="#8a5a9a"];
+    d3[label="dynamic_debug/control\n(pr_debug sites -> Ch.20)",fillcolor="#f3e6f7",color="#8a5a9a"]; }
+  nl[label="nl80211 (iw)\npower_save · txpower · rts/frag/retry\nchannel · reg · MAC randomization",fillcolor="#fde8e8",color="#b05a5a",width=2.8];
+  core->p1; core->p2; core->p3; core->s1; core->s2; core->s3; core->s4;
+  core->d1; d1->d2; core->d3; core->nl[label="replaced WEXT /proc knobs",style=dashed,color="#b05a5a"];
+}

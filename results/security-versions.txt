@@ -1,0 +1,32 @@
+== Wi-Fi security tool versions (lab/wifi:7.3) ==
+
+$ iw --version
+iw version 6.9
+  Aircrack-ng 1.7  - (C) 2006-2022 Thomas d'Otreppe
+  https://www.aircrack-ng.org
+  Airodump-ng 1.7  - (C) 2006-2022 Thomas d'Otreppe
+  Aireplay-ng 1.7  - (C) 2006-2022 Thomas d'Otreppe
+$ hcxdumptool --version
+hcxdumptool 6.3.5 (C) 2024 ZeroBeat
+running on Linux kernel 7.3.8
+running GNU libc version 2.41
+compiled by gcc 14.2.0
+compiled with Linux API headers 6.11.10
+compiled with GNU libc headers 2.40
+enabled REALTIME DISPLAY
+enabled GPS support
+enabled BPF compiler
+$ hcxpcapngtool --version
+hcxpcapngtool 6.3.5 (C) 2024 ZeroBeat
+MDK4 4.2 - "Awesome! Supports Proof-of-concept of WiFi protocol implementation vulnerability testing"
+Reaver v1.6.6 WiFi Protected Setup Attack Tool
+Wash v1.6.6 WiFi Protected Setup Scan Tool
+ Pixiewps 1.4 WPS pixie-dust attack tool
+$ macchanger --version
+GNU MAC changer 1.7.0
+Written by Alvaro Lopez Ortega <alvaro@gnu.org>
+
+Copyright (C) 2003,2013 Alvaro Lopez Ortega <alvaro@gnu.org>.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+

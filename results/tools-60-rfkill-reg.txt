@@ -1,0 +1,94 @@
+### rfkill: list, block, unblock
+$ rfkill list
+0: phy0: Wireless LAN
+	Soft blocked: no
+	Hard blocked: no
+1: phy1: Wireless LAN
+	Soft blocked: no
+	Hard blocked: no
+$ rfkill --version
+rfkill from util-linux 2.41.5
+$ rfkill block wlan
+$ rfkill list wifi
+0: phy0: Wireless LAN
+	Soft blocked: yes
+	Hard blocked: no
+1: phy1: Wireless LAN
+	Soft blocked: yes
+	Hard blocked: no
+$ ls -l /dev/rfkill
+crw-rw-r-- 1 root root 10, 242 Dec  9 18:04 /dev/rfkill
+$ rfkill unblock wlan
+$ rfkill list wifi
+0: phy0: Wireless LAN
+	Soft blocked: no
+	Hard blocked: no
+1: phy1: Wireless LAN
+	Soft blocked: no
+	Hard blocked: no
+
+### the regulatory domain (hwsim starts in the world domain '00')
+$ iw reg get
+global
+country 00: DFS-UNSET
+	(755 - 928 @ 2), (N/A, 20), (N/A), PASSIVE-SCAN
+	(2402 - 2472 @ 40), (N/A, 20), (N/A)
+	(2457 - 2482 @ 20), (N/A, 20), (N/A), AUTO-BW, PASSIVE-SCAN
+	(2474 - 2494 @ 20), (N/A, 20), (N/A), NO-OFDM, PASSIVE-SCAN
+	(5170 - 5250 @ 80), (N/A, 20), (N/A), AUTO-BW, PASSIVE-SCAN
+	(5250 - 5330 @ 80), (N/A, 20), (0 ms), DFS, AUTO-BW, PASSIVE-SCAN
+	(5490 - 5730 @ 160), (N/A, 20), (0 ms), DFS, PASSIVE-SCAN
+	(5735 - 5835 @ 80), (N/A, 20), (N/A), PASSIVE-SCAN
+	(57240 - 63720 @ 2160), (N/A, 0), (N/A)
+
+--- set a country, re-read: the kernel applies the regdb rules ---
+$ iw reg set US
+$ iw reg get | sed -n "1,14p"
+global
+country US: DFS-FCC
+	(902 - 904 @ 2), (N/A, 30), (N/A)
+	(904 - 920 @ 16), (N/A, 30), (N/A)
+	(920 - 928 @ 8), (N/A, 30), (N/A)
+	(2400 - 2472 @ 40), (N/A, 30), (N/A)
+	(5150 - 5250 @ 80), (N/A, 23), (N/A), AUTO-BW
+	(5250 - 5350 @ 80), (N/A, 24), (0 ms), DFS, AUTO-BW
+	(5470 - 5730 @ 160), (N/A, 24), (0 ms), DFS
+	(5730 - 5850 @ 80), (N/A, 30), (N/A), AUTO-BW
+	(5850 - 5895 @ 40), (N/A, 27), (N/A), NO-OUTDOOR, AUTO-BW, PASSIVE-SCAN
+	(5925 - 7125 @ 320), (N/A, 12), (N/A), NO-OUTDOOR, PASSIVE-SCAN
+	(57240 - 71000 @ 2160), (N/A, 40), (N/A)
+
+$ iw reg set DE
+$ iw reg get | sed -n "1,12p"
+global
+country DE: DFS-ETSI
+	(2400 - 2483 @ 40), (N/A, 20), (N/A)
+	(5150 - 5250 @ 80), (N/A, 23), (N/A), NO-OUTDOOR, AUTO-BW
+	(5250 - 5350 @ 80), (N/A, 20), (0 ms), NO-OUTDOOR, DFS, AUTO-BW
+	(5470 - 5725 @ 160), (N/A, 26), (0 ms), DFS
+	(5725 - 5875 @ 80), (N/A, 13), (N/A)
+	(5945 - 6425 @ 320), (N/A, 23), (N/A), NO-OUTDOOR
+	(57000 - 66000 @ 2160), (N/A, 40), (N/A)
+
+
+### the signed database that the kernel loads
+$ ls -l /lib/firmware/regulatory.db*
+lrwxrwxrwx 1 root root   22 Dec  9 18:02 /lib/firmware/regulatory.db -> regulatory.db-upstream
+-rw-r--r-- 1 root root 6348 Nov  5 22:38 /lib/firmware/regulatory.db-debian
+-rw-r--r-- 1 root root 6348 Nov  5 22:38 /lib/firmware/regulatory.db-upstream
+lrwxrwxrwx 1 root root   26 Dec  9 18:02 /lib/firmware/regulatory.db.p7s -> regulatory.db.p7s-upstream
+-rw-r--r-- 1 root root 1118 Nov  5 22:38 /lib/firmware/regulatory.db.p7s-debian
+-rw-r--r-- 1 root root 1085 Nov  5 22:38 /lib/firmware/regulatory.db.p7s-upstream
+$ dpkg-query -W -f "\${Package} \${Version}\n" wireless-regdb
+wireless-regdb 2026.09.03-1~deb13u1
+$ dmesg | grep -i "regulatory\|cfg80211" | tail -6
+[    1.845136] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+
+### per-channel 5 GHz limits the regdb imposes (after US)
+$ iw reg set US
+$ iw phy phy0 info | sed -n "/5180.0 MHz/,/5260.0 MHz/p" | head -16
+			* 5180.0 MHz [36] (23.0 dBm)
+			* 5200.0 MHz [40] (23.0 dBm)
+			* 5220.0 MHz [44] (23.0 dBm)
+			* 5240.0 MHz [48] (23.0 dBm)
+			* 5260.0 MHz [52] (24.0 dBm) (radar detection)

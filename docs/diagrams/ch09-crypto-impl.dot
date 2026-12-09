@@ -1,0 +1,39 @@
+// Figure 9.4: where Wi-Fi cryptography runs on Linux (user space vs kernel vs HW).
+digraph impl {
+  rankdir=TB; compound=true;
+  graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"];
+  node [fontname="DejaVu Sans", fontsize=9.5, shape=box, style="rounded,filled",
+        fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.0, margin="0.12,0.05"];
+  edge [fontname="DejaVu Sans", fontsize=8.5, color="#4a6fa5", arrowsize=0.65];
+
+  subgraph cluster_us {
+    label="user space  (wpa_supplicant / hostapd / iwd)";
+    style="rounded,filled"; fillcolor="#fff7ec"; color="#b5852b";
+    fontname="DejaVu Sans"; fontsize=10;
+    sae[label="SAE / OWE\lECDH, PWE, commit/confirm\l(src/common/sae.c, crypto_*)"];
+    eap[label="802.1X / EAP\lTLS, MSCHAPv2, PWD\l(OpenSSL/wolfSSL)"];
+    hs4[label="4-way / group handshake\lPRF, EAPOL-Key MIC\l(wpa.c / wpa_auth.c)"];
+  }
+
+  subgraph cluster_k {
+    label="kernel";
+    style="rounded,filled"; fillcolor="#eef6ee"; color="#4a8a4a";
+    fontname="DejaVu Sans"; fontsize=10;
+    nl[label="nl80211 NL80211_CMD_NEW_KEY\lcfg80211 → mac80211 set_key"];
+    key[label="mac80211 ieee80211_key\lenum ieee80211_key_flags\l(key.c)"];
+    sw[label="software crypto\lwep/tkip/michael, aes_ccm,\laes_gcm, aes_cmac, aes_gmac"];
+    capi[label="kernel crypto API / lib/crypto\lccm(aes) gcm(aes) cmac(aes)\laes · libarc4"];
+  }
+
+  hw[label="driver + NIC hardware\lcipher offload (set_key),\lGENERATE_IV / GENERATE_MMIC",
+     fillcolor="#f3eefb", color="#7a5aa5"];
+
+  sae->hs4 [style=invis];
+  sae->nl [lhead=cluster_k, label="PMK / install keys"];
+  eap->nl [lhead=cluster_k];
+  hs4->nl [lhead=cluster_k, label="PTK/GTK → NEW_KEY"];
+  nl->key;
+  key->hw [label="offload path"];
+  key->sw [label="software path"];
+  sw->capi;
+}

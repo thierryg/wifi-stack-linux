@@ -1,0 +1,16 @@
+$ ethtool -i wlan0
+driver: mac80211_hwsim
+version: 7.3.8
+firmware-version: N/A
+expansion-rom-version:
+bus-info: hwsim0
+supports-statistics: yes
+supports-test: no
+supports-eeprom-access: no
+supports-register-dump: no
+supports-priv-flags: no
+
+$ sh -c readlink -f /sys/class/net/wlan0/device/driver
+/sys/bus/platform/drivers/mac80211_hwsim
+$ sh -c cat /sys/class/net/wlan0/phy80211/name
+phy0

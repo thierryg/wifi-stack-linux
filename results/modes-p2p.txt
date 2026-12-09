@@ -1,0 +1,70 @@
+### Wi-Fi Direct / P2P: wpa_supplicant p2p_* on two hwsim radios
+### the non-netdev P2P-Device (NL80211_IFTYPE_P2P_DEVICE)
+$ iw dev | grep -A2 -i p2p
+		type P2P-device
+		txpower 20.00 dBm
+	Interface wlan1
+--
+		type P2P-device
+		txpower 20.00 dBm
+	Interface wlan0
+
+### discovery: p2p_find on both, then list discovered peers
+$ wpa_cli -i wlan0 p2p_find
+OK
+$ wpa_cli -i wlan1 p2p_find
+OK
+$ wpa_cli -i wlan0 p2p_peers
+42:00:00:00:01:00
+$ wpa_cli -i wlan1 p2p_peers
+42:00:00:00:00:00
+
+### GO negotiation (PBC) - attempt on hwsim
+$ wpa_cli -i wlan0 p2p_stop_find
+OK
+$ wpa_cli -i wlan1 p2p_connect 42:00:00:00:01:00 pbc go_intent=1
+FAIL
+$ wpa_cli -i wlan0 p2p_connect 42:00:00:00:00:00 pbc go_intent=7
+FAIL
+# resulting interfaces / groups (a P2P-GO or P2P-Client vif if it formed)
+$ iw dev
+phy#1
+	Unnamed/non-netdev interface
+		wdev 0x100000002
+		addr 42:00:00:00:01:00
+		type P2P-device
+		txpower 20.00 dBm
+	Interface wlan1
+		ifindex 3
+		wdev 0x100000001
+		addr 02:00:00:00:01:00
+		type managed
+		txpower 20.00 dBm
+		multicast TXQ:
+			qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+			0	0	0	0	0	0	0	0		0
+phy#0
+	Unnamed/non-netdev interface
+		wdev 0x2
+		addr 42:00:00:00:00:00
+		type P2P-device
+		txpower 20.00 dBm
+	Interface wlan0
+		ifindex 2
+		wdev 0x1
+		addr 02:00:00:00:00:00
+		type managed
+		txpower 20.00 dBm
+		multicast TXQ:
+			qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+			0	0	0	0	0	0	0	0		0
+$ wpa_cli -i wlan0 status
+wpa_state=DISCONNECTED
+p2p_device_address=42:00:00:00:00:00
+address=02:00:00:00:00:00
+uuid=362db47b-a53a-5191-88fb-5458b986b2e4
+$ wpa_cli -i wlan1 status
+wpa_state=DISCONNECTED
+p2p_device_address=42:00:00:00:01:00
+address=02:00:00:00:01:00
+uuid=572cf82f-c957-5653-9b16-b5cfb298abf1

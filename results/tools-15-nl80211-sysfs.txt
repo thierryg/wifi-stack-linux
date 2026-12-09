@@ -1,0 +1,121 @@
+### nl80211 is a generic-netlink family; iw resolves it by name
+$ iw --version
+iw version 6.9
+$ genl-ctrl-list 2>/dev/null | grep -i nl80211 || echo "(genl-ctrl-list not installed; nl80211 id is resolved by iw via CTRL_CMD_GETFAMILY)"
+(genl-ctrl-list not installed; nl80211 id is resolved by iw via CTRL_CMD_GETFAMILY)
+# 'iw dev' == NL80211_CMD_GET_INTERFACE dump; add --debug to see the raw msg
+$ iw dev wlan0 info
+Interface wlan0
+	ifindex 2
+	wdev 0x1
+	addr 02:00:00:00:00:00
+	type managed
+	wiphy 0
+	txpower 20.00 dBm
+	multicast TXQ:
+		qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+		0	0	0	0	0	0	0	0		0
+
+### sysfs: the cfg80211/mac80211 object tree
+$ ls /sys/class/ieee80211/
+phy0
+phy1
+$ cat /sys/class/ieee80211/phy0/index
+0
+$ cat /sys/class/ieee80211/phy0/macaddress
+02:00:00:00:00:00
+$ ls /sys/class/net/wlan0/
+addr_assign_type
+addr_len
+address
+broadcast
+carrier
+carrier_changes
+carrier_down_count
+carrier_up_count
+dev_id
+dev_port
+device
+dormant
+duplex
+flags
+gro_flush_timeout
+ifalias
+ifindex
+iflink
+link_mode
+mtu
+name_assign_type
+napi_defer_hard_irqs
+netdev_group
+operstate
+phy80211
+power
+proto_down
+queues
+speed
+statistics
+subsystem
+testing
+threaded
+tx_queue_len
+type
+uevent
+wireless
+$ cat /sys/class/net/wlan0/address
+02:00:00:00:00:00
+$ cat /sys/class/net/wlan0/type
+1
+
+### debugfs: mac80211/cfg80211 internal state
+$ ls /sys/kernel/debug/ieee80211/phy0/ 2>/dev/null | head
+airtime_flags
+aql_enable
+aql_pending
+aql_threshold
+aql_txq_limit
+aqm
+force_tx_status
+fragmentation_threshold
+ht40allow_map
+hw_conf
+$ cat /sys/kernel/debug/ieee80211/phy0/hwflags 2>/dev/null | head
+HOST_BROADCAST_PS_BUFFERING
+SIGNAL_DBM
+AMPDU_AGGREGATION
+SUPPORTS_PS
+PS_NULLFUNC_STACK
+MFP_CAPABLE
+WANT_MONITOR_VIF
+SUPPORT_FAST_XMIT
+REPORTS_TX_ACK_STATUS
+QUEUE_CONTROL
+$ ls /sys/kernel/debug/ieee80211/phy0/netdev:wlan0/ 2>/dev/null | head
+active_links
+aid
+ap_power_level
+aqm
+beacon_loss
+beacon_timeout
+bssid
+dormant_links
+flags
+hw_queues
+
+### module view
+$ lsmod | grep -E "mac80211|cfg80211|hwsim"
+mac80211_hwsim        151552  0
+mac80211             1687552  1 mac80211_hwsim
+libarc4                12288  1 mac80211
+cfg80211             1515520  2 mac80211_hwsim,mac80211
+$ modinfo mac80211_hwsim | grep -E "^filename|^description|^parm:" | head
+filename:       /lib/modules/7.3.8/kernel/drivers/net/wireless/virtual/mac80211_hwsim.ko
+description:    Software simulator of 802.11 radio(s) for mac80211
+parm:           radios:Number of simulated radios (int)
+parm:           channels:Number of concurrent channels (int)
+parm:           paged_rx:Use paged SKBs for RX instead of linear ones (bool)
+parm:           rctbl:Handle rate control table (bool)
+parm:           support_p2p_device:Support P2P-Device interface type (bool)
+parm:           mlo:Support MLO (bool)
+parm:           multi_radio:Support Multiple Radios per wiphy (bool)
+parm:           regtest:The type of regulatory test we want to run (int)

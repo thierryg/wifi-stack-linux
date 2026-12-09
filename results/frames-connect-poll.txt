@@ -1,0 +1,5 @@
+t=1 wpa_state=SCANNING
+t=2 wpa_state=SCANNING
+t=3 wpa_state=SCANNING
+t=4 wpa_state=SCANNING
+t=5 wpa_state=COMPLETED

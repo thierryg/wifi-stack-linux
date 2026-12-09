@@ -1,0 +1,81 @@
+### AP + DHCP in their own netns
+[wifi_ap_netns: wpa2 AP 'lab-iwd' ch 6 in netns apns; DHCP 10.42.0.1/24]
+
+### pre-provision the PSK (what 'iwctl --passphrase ... connect' writes)
+$ cat /var/lib/iwd/lab-iwd.psk
+[Security]
+Passphrase=labpass123
+
+### start iwd (root netns: it sees only wlan1)
+[wifi_sta_iwd: iwd started (pid 171)]
+
+### iwctl: device and adapter lists
+$ iwctl device list
+                                    Devices
+--------------------------------------------------------------------------------
+  Name                  Address               Powered     Adapter     Mode
+--------------------------------------------------------------------------------
+  wlan1                 02:00:00:00:01:00     on          phy1        station
+
+$ iwctl adapter list
+                                    Adapters
+--------------------------------------------------------------------------------
+  Name      Powered   Vendor                Model
+--------------------------------------------------------------------------------
+  phy1      on        -                     -
+
+
+### iwd auto-scans on power-up; after it settles, list the networks
+$ iwctl station wlan1 get-networks
+                               Available networks
+--------------------------------------------------------------------------------
+      Network name                      Security            Signal
+--------------------------------------------------------------------------------
+  >   lab-iwd                           psk                 ****
+
+
+### connect, then show the station and known networks
+$ iwctl station wlan1 connect lab-iwd
+$ iwctl station wlan1 show
+                                 Station: wlan1
+--------------------------------------------------------------------------------
+  Settable  Property              Value
+--------------------------------------------------------------------------------
+            Scanning              no
+            State                 connected
+            Connected network     lab-iwd
+            IPv4 address          10.42.0.98
+            ConnectedBss          02:00:00:00:00:00
+            Frequency             2437
+            Channel               6
+            Security              WPA2-Personal
+            RSSI                  -30 dBm
+            AverageRSSI           -30 dBm
+            RxMode                802.11n
+            RxMCS                 8
+            TxMode                802.11n
+            TxMCS                 4
+            TxBitrate             39000 Kbit/s
+            RxBitrate             13000 Kbit/s
+            ExpectedThroughput    9937 Kbit/s
+
+$ iwctl known-networks list
+                                 Known Networks
+--------------------------------------------------------------------------------
+  Name                              Security     Hidden     Last connected
+--------------------------------------------------------------------------------
+  lab-iwd                           psk                     Dec  9,  6:29 PM
+
+$ ip -brief addr show wlan1
+wlan1            UP             10.42.0.98/24 fe80::ff:fe00:100/64
+
+### iwd exposes the same state over D-Bus
+$ busctl --system tree net.connman.iwd | sed -n "1,12p"
+└─ /net
+  └─ /net/connman
+    └─ /net/connman/iwd
+      ├─ /net/connman/iwd/1
+      │ └─ /net/connman/iwd/1/5
+      │   └─ /net/connman/iwd/1/5/6c61622d697764_psk
+      │     └─ /net/connman/iwd/1/5/6c61622d697764_psk/020000000000
+      └─ /net/connman/iwd/6c61622d697764_psk

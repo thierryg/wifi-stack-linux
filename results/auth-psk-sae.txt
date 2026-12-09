@@ -1,0 +1,30 @@
+## WPA2-PSK: a pre-shared passphrase becomes the PMK; the 4-way
+## handshake proves both sides hold it. key_mgmt should read WPA-PSK.
+[wifi_ap: wpa2 AP 'lab-wpa2' on wlan0, channel 6]
+[wifi_sta: wlan1 associated to 'lab-wpa2' (wpa2)]
+$ wpa_cli -i wlan1 status | grep -E 'wpa_state|key_mgmt|pairwise_cipher|group_cipher|mgmt_group'
+pairwise_cipher=CCMP
+group_cipher=CCMP
+key_mgmt=WPA2-PSK
+wpa_state=COMPLETED
+
+## the authenticator's view (hostapd): the station is authorized
+$ hostapd_cli -i wlan0 all_sta | grep -E '^[0-9a-f]{2}:|key_mgmt|dot11RSNAStatsSelectedPairwiseCipher|AKMSuiteSelector' | head
+02:00:00:00:01:00
+dot11RSNAStatsSelectedPairwiseCipher=00-0f-ac-4
+AKMSuiteSelector=00-0f-ac-2
+
+## WPA3-SAE: SAE runs in the 802.11 Authentication frames (Sec 9.6,
+## Sec 8.2.6) BEFORE association; no offline-crackable handshake.
+## key_mgmt should read SAE, and PMF (ieee80211w) is required.
+[wifi_ap: wpa3 AP 'lab-wpa3' on wlan0, channel 6]
+[wifi_sta: wlan1 associated to 'lab-wpa3' (wpa3)]
+$ wpa_cli -i wlan1 status | grep -E 'wpa_state|key_mgmt|pairwise_cipher|pmf|sae'
+pairwise_cipher=CCMP
+key_mgmt=SAE
+pmf=2
+sae_group=19
+sae_h2e=0
+sae_pk=0
+wpa_state=COMPLETED
+cat: /tmp/wifi/hostapd-wlan0.pid: No such file or directory

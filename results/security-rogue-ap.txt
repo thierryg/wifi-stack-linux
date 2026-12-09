@@ -1,0 +1,14 @@
+== Rogue AP / evil twin on a second virtual radio ==
+   (a second BSSID advertising the SAME SSID -> evil-twin signature)
+   (mirrors examples/python/wifi-monitor.py evil-twin detection)
+
+[wifi_ap: wpa2 AP 'lab-wpa2' on wlan2, channel 6]
+[legit BSSID = 02:00:00:00:00:00 ; rogue/twin BSSID = 02:00:00:00:02:00 ; both SSID 'lab-wpa2']
+
+$ iw dev wlan1 scan | grep BSSID/SSID for 'lab-wpa2'
+  BSSID 02:00:00:00:00:00 -> SSID lab-wpa2
+  BSSID 02:00:00:00:02:00 -> SSID lab-wpa2
+
+detector: 0 distinct BSSIDs for SSID 'lab-wpa2'
+
+MITIGATION: OWE/PMF + a WIDS baseline (Chapter 18.4, 18.8).

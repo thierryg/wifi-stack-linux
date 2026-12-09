@@ -1,0 +1,37 @@
+// Figure 17.1: what a managed interface delivers vs what a monitor interface
+// delivers, and where radiotap is added - the reason monitor mode is needed.
+digraph t {
+  rankdir=LR; graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled",
+        fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.14,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+
+  air[label="the air\nall 802.11 frames on the channel\nmgmt / ctrl / data, every BSS",
+      fillcolor="#fff4e0", color="#b5852b"];
+  phy[label="radio + driver\n(mac80211 SoftMAC)"];
+
+  subgraph cluster_mgd {
+    label="managed interface (wlanN)"; fontname="DejaVu Sans"; fontsize=10;
+    color="#4a8a4a"; style="rounded";
+    mgd[label="filter to my MAC\n+ validate FCS\n+ decrypt (CCMP/GCMP)\n+ de-aggregate",
+        fillcolor="#e6f4e6", color="#4a8a4a"];
+    eth[label="802.3 Ethernet frame\nto the host netdev\n(no 802.11 header,\nno radiotap)",
+        fillcolor="#e6f4e6", color="#4a8a4a"];
+    mgd->eth;
+  }
+
+  subgraph cluster_mon {
+    label="monitor interface (monN)"; fontname="DejaVu Sans"; fontsize=10;
+    color="#b5652b"; style="rounded";
+    mon[label="no MAC filter\nno decrypt / no strip\nprepend radiotap",
+        fillcolor="#fdf0e6", color="#b5652b"];
+    rt[label="radiotap + raw 802.11\nto AF_PACKET / libpcap\n(tcpdump, tshark, scapy)",
+       fillcolor="#fdf0e6", color="#b5652b"];
+    mon->rt;
+  }
+
+  air->phy;
+  phy->mgd [label="RX: only my frames,\ndecrypted"];
+  phy->mon [label="RX: every frame,\nas heard"];
+  rt->phy [label="TX injection:\nradiotap + frame", style=dashed, constraint=false];
+}

@@ -1,0 +1,127 @@
+## radios: PHYS=phy0 phy1 phy2  IFACES=wlan0 wlan1 wlan2 
+## NOTE: labpass123 is a lab-only passphrase; no real key is shown.
+
+============== wpa2-ccmp (SSID lab-wpa2) ==============
+-- station view (wpa_cli status: AKM + ciphers) --
+$ wpa_cli -i wlan1 status | grep -E 'key_mgmt|pairwise_cipher|group_cipher|mgmt_group_cipher|pmf|wpa_state'
+pairwise_cipher=CCMP
+group_cipher=CCMP
+key_mgmt=WPA2-PSK
+pmf=1
+mgmt_group_cipher=BIP
+wpa_state=COMPLETED
+-- station view (iw dev wlan1 link) --
+$ iw dev wlan1 link | grep -iE 'SSID|freq|RX|TX' | head -4
+	SSID: lab-wpa2
+	freq: 2437.0
+	RX: 1448 bytes (17 packets)
+	TX: 622 bytes (6 packets)
+-- AP view (hostapd_cli get_config: negotiated suite) --
+$ hostapd_cli -i wlan0 get_config | grep -E 'key_mgmt|_pairwise|group_cipher|group_mgmt|_cipher'
+key_mgmt=WPA-PSK
+group_cipher=CCMP
+rsn_pairwise_cipher=CCMP
+-- AP view: the associated station's negotiated suite --
+$ hostapd_cli -i wlan0 all_sta | grep -iE '^[0-9a-f]{2}:|AKMSuiteSelector|dot11RSNA|wpa_akm|cipher|flags' | head -8
+02:00:00:00:01:00
+flags=[AUTH][ASSOC][AUTHORIZED][SHORT_PREAMBLE][WMM][MFP][HT]
+dot11RSNAStatsSTAAddress=02:00:00:00:01:00
+dot11RSNAStatsVersion=1
+dot11RSNAStatsSelectedPairwiseCipher=00-0f-ac-4
+dot11RSNAStatsTKIPLocalMICFailures=0
+dot11RSNAStatsTKIPRemoteMICFailures=0
+AKMSuiteSelector=00-0f-ac-2
+
+============== wpa3-sae-h2e (SSID lab-wpa3) ==============
+-- station view (wpa_cli status: AKM + ciphers) --
+$ wpa_cli -i wlan1 status | grep -E 'key_mgmt|pairwise_cipher|group_cipher|mgmt_group_cipher|pmf|wpa_state'
+pairwise_cipher=CCMP
+group_cipher=CCMP
+key_mgmt=SAE
+pmf=2
+mgmt_group_cipher=BIP
+wpa_state=COMPLETED
+-- station view (iw dev wlan1 link) --
+$ iw dev wlan1 link | grep -iE 'SSID|freq|RX|TX' | head -4
+	SSID: lab-wpa3
+	freq: 2437.0
+	RX: 1776 bytes (20 packets)
+	TX: 900 bytes (8 packets)
+-- AP view (hostapd_cli get_config: negotiated suite) --
+$ hostapd_cli -i wlan0 get_config | grep -E 'key_mgmt|_pairwise|group_cipher|group_mgmt|_cipher'
+key_mgmt=SAE
+group_cipher=CCMP
+rsn_pairwise_cipher=CCMP
+-- AP view: the associated station's negotiated suite --
+$ hostapd_cli -i wlan0 all_sta | grep -iE '^[0-9a-f]{2}:|AKMSuiteSelector|dot11RSNA|wpa_akm|cipher|flags' | head -8
+02:00:00:00:01:00
+flags=[AUTH][ASSOC][AUTHORIZED][SHORT_PREAMBLE][WMM][MFP][HT]
+dot11RSNAStatsSTAAddress=02:00:00:00:01:00
+dot11RSNAStatsVersion=1
+dot11RSNAStatsSelectedPairwiseCipher=00-0f-ac-4
+dot11RSNAStatsTKIPLocalMICFailures=0
+dot11RSNAStatsTKIPRemoteMICFailures=0
+AKMSuiteSelector=00-0f-ac-8
+
+============== owe (SSID lab-owe) ==============
+-- station view (wpa_cli status: AKM + ciphers) --
+$ wpa_cli -i wlan1 status | grep -E 'key_mgmt|pairwise_cipher|group_cipher|mgmt_group_cipher|pmf|wpa_state'
+pairwise_cipher=CCMP
+group_cipher=CCMP
+key_mgmt=OWE
+pmf=2
+mgmt_group_cipher=BIP
+wpa_state=COMPLETED
+-- station view (iw dev wlan1 link) --
+$ iw dev wlan1 link | grep -iE 'SSID|freq|RX|TX' | head -4
+	SSID: lab-owe
+	freq: 2437.0
+	RX: 1814 bytes (20 packets)
+	TX: 768 bytes (7 packets)
+-- AP view (hostapd_cli get_config: negotiated suite) --
+$ hostapd_cli -i wlan0 get_config | grep -E 'key_mgmt|_pairwise|group_cipher|group_mgmt|_cipher'
+key_mgmt=OWE
+group_cipher=CCMP
+rsn_pairwise_cipher=CCMP
+-- AP view: the associated station's negotiated suite --
+$ hostapd_cli -i wlan0 all_sta | grep -iE '^[0-9a-f]{2}:|AKMSuiteSelector|dot11RSNA|wpa_akm|cipher|flags' | head -8
+02:00:00:00:01:00
+flags=[AUTH][ASSOC][AUTHORIZED][SHORT_PREAMBLE][WMM][MFP][HT]
+dot11RSNAStatsSTAAddress=02:00:00:00:01:00
+dot11RSNAStatsVersion=1
+dot11RSNAStatsSelectedPairwiseCipher=00-0f-ac-4
+dot11RSNAStatsTKIPLocalMICFailures=0
+dot11RSNAStatsTKIPRemoteMICFailures=0
+AKMSuiteSelector=00-0f-ac-18
+
+============== wpa2-pmf-required (SSID lab-pmf) ==============
+-- station view (wpa_cli status: AKM + ciphers) --
+$ wpa_cli -i wlan1 status | grep -E 'key_mgmt|pairwise_cipher|group_cipher|mgmt_group_cipher|pmf|wpa_state'
+ssid=lab-pmf
+pairwise_cipher=CCMP
+group_cipher=CCMP
+key_mgmt=WPA2-PSK-SHA256
+pmf=2
+mgmt_group_cipher=BIP
+wpa_state=COMPLETED
+-- station view (iw dev wlan1 link) --
+$ iw dev wlan1 link | grep -iE 'SSID|freq|RX|TX' | head -4
+	SSID: lab-pmf
+	freq: 2437.0
+	RX: 1444 bytes (17 packets)
+	TX: 621 bytes (6 packets)
+-- AP view (hostapd_cli get_config: negotiated suite) --
+$ hostapd_cli -i wlan0 get_config | grep -E 'key_mgmt|_pairwise|group_cipher|group_mgmt|_cipher'
+key_mgmt=WPA-PSK-SHA256
+group_cipher=CCMP
+rsn_pairwise_cipher=CCMP
+-- AP view: the associated station's negotiated suite --
+$ hostapd_cli -i wlan0 all_sta | grep -iE '^[0-9a-f]{2}:|AKMSuiteSelector|dot11RSNA|wpa_akm|cipher|flags' | head -8
+02:00:00:00:01:00
+flags=[AUTH][ASSOC][AUTHORIZED][SHORT_PREAMBLE][WMM][MFP][HT]
+dot11RSNAStatsSTAAddress=02:00:00:00:01:00
+dot11RSNAStatsVersion=1
+dot11RSNAStatsSelectedPairwiseCipher=00-0f-ac-4
+dot11RSNAStatsTKIPLocalMICFailures=0
+dot11RSNAStatsTKIPRemoteMICFailures=0
+AKMSuiteSelector=00-0f-ac-6

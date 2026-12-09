@@ -1,0 +1,105 @@
+### the hostapd.conf the lab generates for a WPA2-PSK AP
+[wifi_ap: wpa2 AP 'lab-ap' on wlan0, channel 6]
+$ cat /tmp/wifi/hostapd-wlan0.conf
+interface=wlan0
+driver=nl80211
+ctrl_interface=/var/run/hostapd
+ctrl_interface_group=0
+ssid=lab-ap
+hw_mode=g
+channel=6
+ieee80211n=1
+wpa=2
+wpa_key_mgmt=WPA-PSK
+rsn_pairwise=CCMP
+wpa_passphrase=labpass123
+
+### bring up a station so the AP has a client
+[wifi_sta: wlan1 associated to 'lab-ap' (wpa2)]
+
+### hostapd_cli: status, config, interfaces
+$ hostapd_cli -i wlan0 status | sed -n "1,25p"
+state=ENABLED
+phy=phy0
+freq=2437
+num_sta_non_erp=0
+num_sta_no_short_slot_time=0
+num_sta_no_short_preamble=0
+olbc=0
+num_sta_ht_no_gf=0
+num_sta_no_ht=0
+num_sta_ht_20_mhz=0
+num_sta_ht40_intolerant=0
+olbc_ht=0
+ht_op_mode=0x0
+cac_time_seconds=0
+cac_time_left_seconds=N/A
+channel=6
+edmg_enable=0
+edmg_channel=0
+secondary_channel=0
+ieee80211n=1
+ieee80211ac=0
+ieee80211ax=0
+beacon_int=100
+dtim_period=2
+ht_caps_info=000c
+$ hostapd_cli -i wlan0 get_config
+bssid=02:00:00:00:00:00
+ssid=lab-ap
+wps_state=disabled
+wpa=2
+key_mgmt=WPA-PSK
+group_cipher=CCMP
+rsn_pairwise_cipher=CCMP
+$ hostapd_cli -i wlan0 interface
+Available interfaces:
+wlan0
+
+### the associated stations
+$ hostapd_cli -i wlan0 all_sta
+02:00:00:00:01:00
+flags=[AUTH][ASSOC][AUTHORIZED][SHORT_PREAMBLE][WMM][HT]
+aid=1
+capability=0x430
+listen_interval=5
+supported_rates=02 04 0b 16 0c 12 18 24 30 48 60 6c
+timeout_next=NULLFUNC POLL
+dot11RSNAStatsSTAAddress=02:00:00:00:01:00
+dot11RSNAStatsVersion=1
+dot11RSNAStatsSelectedPairwiseCipher=00-0f-ac-4
+dot11RSNAStatsTKIPLocalMICFailures=0
+dot11RSNAStatsTKIPRemoteMICFailures=0
+wpa=2
+AKMSuiteSelector=00-0f-ac-2
+hostapdWPAPTKState=11
+hostapdWPAPTKGroupState=0
+rx_packets=7
+tx_packets=5
+rx_bytes=594
+tx_bytes=524
+inactive_msec=197
+signal=-30
+rx_rate_info=130 mcs 8
+tx_rate_info=10
+ht_mcs_bitmask=ffff0000000000000000
+connected_time=0
+supp_op_classes=5151525354737475767778797a7b7c7d7e7f808182
+ht_caps_info=0x13fe
+ext_capab=04004a0201404040000120
+$ hostapd_cli -i wlan0 list_sta
+02:00:00:00:01:00
+
+### deauthenticate the station (it will try to reassociate afterwards)
+$ hostapd_cli -i wlan0 deauthenticate 02:00:00:00:01:00
+OK
+$ hostapd_cli -i wlan0 all_sta | head -2
+02:00:00:00:01:00
+flags=[SHORT_PREAMBLE][WMM][HT]
+
+### channel switch announcement (CSA) to channel 11 (2462 MHz)
+$ hostapd_cli -i wlan0 chan_switch 5 2462
+OK
+$ hostapd_cli -i wlan0 status | grep -E "^channel|^freq"
+freq=2462
+channel=11

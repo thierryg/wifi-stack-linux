@@ -1,7 +1,8 @@
 # Wi-Fi and IEEE 802.11 on GNU/Linux
 
 A technical reference for Linux engineers, December 2026 edition (Linux 7.3,
-wpa_supplicant/hostapd 2.11, iwd 3.x). A companion to the Bluetooth edition in
+wpa_supplicant/hostapd 2.11 upstream — 2.10 in the reproducible Debian-trixie
+lab, iwd 3.x). A companion to the Bluetooth edition in
 the same style: every layer from the radio to the application, built around the
 real Linux stack — **cfg80211 / mac80211 / nl80211**, the drivers,
 `wpa_supplicant` / `iwd` / `hostapd` and NetworkManager — with diagrams,
@@ -36,6 +37,18 @@ tooling, debugging, programming, and kernel development.
 | `examples/nodejs/` | `wifi-scan` — list access points via the NetworkManager D-Bus API |
 | `examples/python/` | `wifi-scan` (iw parse), `beacon-sniff` (Scapy), **`wifi-monitor`** (evil-twin/downgrade IDS) |
 | `examples/shell/` | **`wifi-recon`**, **`wifi-audit`** (hardening audit), **`wifi-ids`** (monitor-mode IDS) |
+| `examples/tools/` | one script per CLI tool group (`iw`, `wpa_supplicant`, `hostapd`, `iwd`, `nmcli`, rfkill/regulatory, legacy WEXT, monitor/capture) with real lab output |
+| `examples/stack/` | stack introspection (modules, `/sys/class/ieee80211`, debugfs, nl80211 family, association trace, D-Bus trees) |
+| `examples/drivers/` | `mac80211_hwsim` modinfo/params, `iw list` capabilities, multi-radio, sysfs/ethtool |
+| `examples/frames/` | generate + capture 802.11 traffic and decode each frame type; sample pcapng |
+| `examples/capture/` | monitor capture, pcap analysis and **replay** (Scapy/aireplay); sample pcapng |
+| `examples/crypto/` | show the negotiated cipher/AKM, the 4-way/SAE handshake lines, `/proc/crypto`; a KDF demo |
+| `examples/auth/` | WPA2/WPA3 + enterprise EAP (hostapd EAP server, FreeRADIUS chain), WPS-PBC; throw-away test certs |
+| `examples/config/` | procfs/sysfs/debugfs audit + four hardened `sysctl.d` profiles, modprobe + systemd drop-ins |
+| `examples/modes/` | bring up each operating mode (AP, station, IBSS, mesh, monitor, P2P, OCB, 4addr/WDS) |
+| `examples/security/` | defensive demos against the lab's own AP (handshake capture + crack, deauth/rogue-AP detection) |
+| `lab/` | reproducible lab: Dockerfile (Linux 7.3.8 + `mac80211_hwsim`), kernel fragment, virtme-ng VM, helpers |
+| `results/` | real captured output of the example scripts, grouped by area |
 
 ## Building the PDF
 
@@ -64,6 +77,26 @@ make lint                    # shellcheck, Python byte-compile, node --check
 | Node.js | Node 18+, `npm install` (dbus-next), a running NetworkManager |
 | Python | Python 3.10+; `scapy` for `beacon-sniff.py` |
 
+## Reproducible lab
+
+Every captured output in the document comes from a software-only lab — no Wi-Fi
+hardware and no real radio. `lab/` builds a Docker image (Debian trixie + Linux
+7.3.8) whose kernel has **`mac80211_hwsim`**, the virtual-radio driver: it
+creates several soft radios that associate over a shared software medium, so
+scanning, WPA2/WPA3-SAE/OWE, PMF, hostapd APs, monitor mode, frame injection,
+802.11s mesh and the EAP/RADIUS path all run with no hardware.
+
+```sh
+make lab-image              # build lab/wifi:7.3 (Linux 7.3.8 + mac80211_hwsim)
+make lab                    # run every examples/*/run.sh in the VM, collect results/
+make lab EX="capture auth"  # run only selected areas
+```
+
+What is real: the whole control plane, the handshakes and the tooling. What is
+synthetic: there is no PHY, so bitrates/MCS, RSSI/noise and most radiotap signal
+fields are emulated, and DFS/radar and real TX-power enforcement do not occur —
+the document labels these throughout.
+
 ## Scope and ethics
 
 Chapters 17–19 and the security examples cover monitor mode, injection and the
@@ -72,7 +105,9 @@ networks **you own or are authorized to assess**. Capturing or injecting traffic
 on networks you do not control is, in most jurisdictions, illegal.
 
 What was verified while writing this edition: all diagrams render; the Rust crate
-and the Go module build; Node, Python and all shell scripts pass
-`--check`/`py_compile`/`shellcheck`; the PDF builds (59 pp) with every listing
-inlined. The C (libnl) and C++23 (libpcap, needs GCC 14+) examples were
-syntax-reviewed where the toolchain/headers were not installed on the build host.
+and the Go module build; Node, Python and all shell scripts (including every
+`examples/*/` lab script) pass `--check`/`py_compile`/`shellcheck` via
+`make lint`; the PDF builds (196 pp) with every listing inlined; and every
+captured listing was produced in the `mac80211_hwsim` lab. The C (libnl) and
+C++23 (libpcap, needs GCC 14+) examples were syntax-reviewed where the
+toolchain/headers were not installed on the build host.

@@ -1,0 +1,14 @@
+Running as user "root" and group "root". This could be dangerous.
+
+===================================================================
+Protocol Hierarchy Statistics
+Filter: 
+
+radiotap                                 frames:238 bytes:48267
+  wlan_radio                             frames:238 bytes:48267
+    wlan                                 frames:238 bytes:48267
+      wlan.mgt                           frames:200 bytes:42856
+      llc                                frames:4 bytes:777
+        eapol                            frames:4 bytes:777
+      data                               frames:34 bytes:4634
+===================================================================

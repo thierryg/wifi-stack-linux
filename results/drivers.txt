@@ -1,0 +1,8 @@
+drivers: wrote results/drivers-*.txt
+results/drivers-debugfs.txt
+results/drivers-ethtool.txt
+results/drivers-iwlist.txt
+results/drivers-modinfo.txt
+results/drivers-multiradio.txt
+results/drivers-sysfs.txt
+results/drivers-wmediumd.txt

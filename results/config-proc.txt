@@ -1,0 +1,62 @@
+### /proc/net/wireless (iwconfig-era per-link stats; the survivor)
+$ cat /proc/net/wireless
+Inter-| sta-|   Quality        |   Discarded packets               | Missed | WE
+ face | tus | link level noise |  nwid  crypt   frag  retry   misc | beacon | 22
+ wlan1: 0000   70.  -30.  -256        0      0      0      0      1        0
+
+### /proc/net/dev - the Wi-Fi netdevs (byte/packet counters)
+$ head -2 /proc/net/dev; grep -E "wlan|mon" /proc/net/dev
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+ wlan0:     338       3    0    1    0     0          0         0     1142      10    0    0    0     0       0          0
+ wlan1:     282       2    0    0    0     0          0         0      398       3    0    0    0     0       0          0
+ wlan2:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+
+### /proc/modules - the wireless modules (lsmod is a view of this)
+$ grep -E "cfg80211|mac80211|hwsim|libarc4" /proc/modules
+mac80211_hwsim 151552 0 - Live 0xffffffffc094a000
+mac80211 1687552 1 mac80211_hwsim, Live 0xffffffffc0890000
+libarc4 12288 1 mac80211, Live 0xffffffffc088f000
+cfg80211 1515520 2 mac80211_hwsim,mac80211, Live 0xffffffffc0800000
+
+### /proc/interrupts - a real driver has an IRQ line here;
+### mac80211_hwsim is virtual and has none (not reproducible on hwsim)
+$ grep -iE "iwlwifi|ath|mt76|rtw|wlan|hwsim" /proc/interrupts || \
+          echo "(no Wi-Fi IRQ: virtual radios raise no device interrupt)"
+(no Wi-Fi IRQ: virtual radios raise no device interrupt)
+
+### /proc/crypto - ciphers the data path uses (cross-ref Ch.9)
+$ grep -iE "^name|^driver|^type" /proc/crypto | \
+          grep -iE "ccm|gcm|aes" | sort -u | head -20
+driver       : aes-lib
+driver       : cbc-aes-lib
+driver       : cbcmac-aes-lib
+driver       : ccm_base(ctr-aes-lib,cbcmac-aes-lib)
+driver       : cmac-aes-lib
+driver       : ctr-aes-lib
+driver       : cts-cbc-aes-lib
+driver       : ecb-aes-lib
+driver       : gcm-aes-lib
+driver       : rfc4106-gcm-aes-lib
+name         : aes
+name         : cbc(aes)
+name         : cbcmac(aes)
+name         : ccm(aes)
+name         : cmac(aes)
+name         : ctr(aes)
+name         : cts(cbc(aes))
+name         : ecb(aes)
+name         : gcm(aes)
+name         : rfc4106(gcm(aes))
+
+### /proc/sys/net - the sysctl tree (sampled; see config-sysctl.txt)
+$ ls /proc/sys/net/
+core
+ipv4
+ipv6
+netfilter
+unix
+vsock
+$ sysctl net.ipv4.ip_forward net.ipv4.conf.all.rp_filter
+net.ipv4.ip_forward = 0
+net.ipv4.conf.all.rp_filter = 0

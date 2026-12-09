@@ -1,0 +1,22 @@
+// Figure 6.2: one phy hosts several virtual interfaces (vifs), each in its own
+// nl80211 iftype, subject to the driver's "valid interface combinations".
+digraph vifs {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled",
+        fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.14,0.06"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+
+  phy [label="phy0  (one radio)\nvalid combo: 1 AP + 1 managed + 1 monitor, 1 channel",
+       fillcolor="#fff4e0", color="#b5852b"];
+
+  ap  [label="ap0\ntype AP\nIFTYPE_AP\nhostapd"];
+  sta [label="wlan0\ntype managed\nIFTYPE_STATION\nwpa_supplicant/iwd"];
+  mon [label="mon0\ntype monitor\nIFTYPE_MONITOR\ntcpdump/tshark"];
+
+  phy -> ap  [dir=none];
+  phy -> sta [dir=none];
+  phy -> mon [dir=none];
+
+  { rank=same; ap; sta; mon; }
+}

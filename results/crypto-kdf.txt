@@ -1,0 +1,18 @@
+ILLUSTRATION ONLY -- fixed lab inputs, protects no real traffic.
+
+## 1. PMK = PBKDF2-HMAC-SHA1(passphrase, SSID, 4096, 32)  [WPA2-PSK]
+   SSID        = lab-wpa2
+   passphrase  = labpass123   (LAB-ONLY)
+   PMK (256b)  = 3fa47f1eabbf0f0823d862b99ba876176f23302324302ed7b6dfcd16c0949964
+
+## 2. PTK = PRF-384(PMK, 'Pairwise key expansion', MACs|Nonces)
+   PTK (384b)  = 3a2eca3811829578d7782447138ee549f8632043bf3f70fbbc930c39f90840d520c4b2dc54d99a2ebe05dc0ccdf1b5c9
+   KCK (128b)  = 3a2eca3811829578d7782447138ee549   (EAPOL-Key MIC key)
+   KEK (128b)  = f8632043bf3f70fbbc930c39f90840d5   (EAPOL-Key encryption key)
+   TK  (128b)  = 20c4b2dc54d99a2ebe05dc0ccdf1b5c9   (CCMP data key)
+   (WPA3/SuiteB would use HMAC-SHA256/384 and longer KCK/KEK.)
+
+## 3. ECDH over NIST P-256 (SAE/OWE group 19): shared secret match
+   shared secret (A side) = f677e63030d1ae0784d1c05b60e8ac3bdee3936454f24969...
+   shared secret (B side) = f677e63030d1ae0784d1c05b60e8ac3bdee3936454f24969...
+   match = True   (this z seeds the PMK in OWE and SAE)

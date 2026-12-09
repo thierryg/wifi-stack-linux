@@ -1,0 +1,76 @@
+### wpa_passphrase: generate a hashed PSK network block
+$ wpa_passphrase lab-wpa2 labpass123
+network={
+	ssid="lab-wpa2"
+	#psk="labpass123"
+	psk=3fa47f1eabbf0f0823d862b99ba876176f23302324302ed7b6dfcd16c0949964
+}
+
+### the station config we will use
+$ cat /tmp/wifi/sta.conf
+ctrl_interface=/run/wpa_supplicant
+update_config=1
+network={
+        ssid="lab-wpa2"
+        key_mgmt=WPA-PSK
+        psk="labpass123"
+        ieee80211w=1
+}
+
+### start the AP, then wpa_supplicant on wlan1
+[wifi_ap: wpa2 AP 'lab-wpa2' on wlan0, channel 6]
+$ wpa_supplicant -B -i wlan1 -c /tmp/wifi/sta.conf
+Successfully initialized wpa_supplicant
+
+### wpa_cli: scan, results, status, list_networks
+$ wpa_cli -i wlan1 scan
+OK
+$ wpa_cli -i wlan1 scan_results
+bssid / frequency / signal level / flags / ssid
+02:00:00:00:00:00	2437	-30	[WPA2-PSK-CCMP][ESS]	lab-wpa2
+$ wpa_cli -i wlan1 status
+bssid=02:00:00:00:00:00
+freq=2437
+ssid=lab-wpa2
+id=0
+mode=station
+wifi_generation=4
+pairwise_cipher=CCMP
+group_cipher=CCMP
+key_mgmt=WPA2-PSK
+wpa_state=COMPLETED
+p2p_device_address=42:00:00:00:01:00
+address=02:00:00:00:01:00
+uuid=572cf82f-c957-5653-9b16-b5cfb298abf1
+$ wpa_cli -i wlan1 list_networks
+network id / ssid / bssid / flags
+0	lab-wpa2	any	[CURRENT]
+
+### add/select a second network at run time, then reconfigure
+$ wpa_cli -i wlan1 add_network
+1
+$ wpa_cli -i wlan1 set_network 1 ssid "lab-open"
+OK
+$ wpa_cli -i wlan1 set_network 1 key_mgmt NONE
+OK
+$ wpa_cli -i wlan1 list_networks
+network id / ssid / bssid / flags
+0	lab-wpa2	any	[CURRENT]
+1	lab-open	any	[DISABLED]
+$ wpa_cli -i wlan1 remove_network 1
+OK
+$ wpa_cli -i wlan1 save_config
+OK
+
+### MIB / signal poll
+$ wpa_cli -i wlan1 signal_poll
+RSSI=-30
+LINKSPEED=130
+NOISE=-92
+FREQUENCY=2437
+WIDTH=20 MHz
+CENTER_FRQ1=2437
+AVG_RSSI=-30
+AVG_BEACON_RSSI=-30
+$ wpa_cli -i wlan1 terminate
+OK

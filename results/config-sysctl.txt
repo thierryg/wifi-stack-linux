@@ -1,0 +1,308 @@
+################################################################
+### profile: client  (/work/examples/config/sysctl.d/90-wifi-client.conf)
+################################################################
+$ sysctl -p /work/examples/config/sysctl.d/90-wifi-client.conf
+net.ipv4.ip_forward = 0
+net.ipv6.conf.all.forwarding = 0
+net.ipv4.conf.all.rp_filter = 1
+net.ipv4.conf.default.rp_filter = 1
+net.ipv4.conf.all.accept_redirects = 0
+net.ipv4.conf.default.accept_redirects = 0
+net.ipv4.conf.all.secure_redirects = 0
+net.ipv4.conf.default.secure_redirects = 0
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.default.send_redirects = 0
+net.ipv6.conf.all.accept_redirects = 0
+net.ipv6.conf.default.accept_redirects = 0
+net.ipv4.conf.all.accept_source_route = 0
+net.ipv4.conf.default.accept_source_route = 0
+net.ipv6.conf.all.accept_source_route = 0
+net.ipv6.conf.default.accept_source_route = 0
+net.ipv4.conf.all.arp_ignore = 1
+net.ipv4.conf.all.arp_announce = 2
+net.ipv4.icmp_echo_ignore_broadcasts = 1
+net.ipv4.icmp_ignore_bogus_error_responses = 1
+net.ipv4.tcp_syncookies = 1
+net.ipv4.conf.all.log_martians = 1
+net.ipv4.conf.default.log_martians = 1
+net.ipv6.conf.all.use_tempaddr = 2
+net.ipv6.conf.default.use_tempaddr = 2
+net.ipv6.conf.all.accept_ra = 1
+net.ipv6.conf.all.accept_ra_defrtr = 1
+sysctl: cannot stat /proc/sys/net/ipv6/conf/all/accept_ra_rtr_pref: No such file or directory
+net.core.bpf_jit_harden = 2
+[exit status 1]
+--- verify a representative subset with sysctl -a | grep ---
+$ sysctl -a 2>/dev/null | grep -E \
+            "ip_forward|rp_filter|accept_redirects|send_redirects|\
+accept_source_route|arp_ignore|arp_announce|icmp_echo_ignore_broadcasts|\
+tcp_syncookies|bpf_jit_harden|disable_ipv6|bridge-nf-call" | sort | head -40
+net.core.bpf_jit_harden = 2
+net.ipv4.conf.all.accept_redirects = 0
+net.ipv4.conf.all.accept_source_route = 0
+net.ipv4.conf.all.arp_announce = 2
+net.ipv4.conf.all.arp_filter = 0
+net.ipv4.conf.all.arp_ignore = 1
+net.ipv4.conf.all.rp_filter = 1
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.default.accept_redirects = 0
+net.ipv4.conf.default.accept_source_route = 0
+net.ipv4.conf.default.arp_announce = 0
+net.ipv4.conf.default.arp_filter = 0
+net.ipv4.conf.default.arp_ignore = 0
+net.ipv4.conf.default.rp_filter = 1
+net.ipv4.conf.default.send_redirects = 0
+net.ipv4.conf.hwsim0.accept_redirects = 0
+net.ipv4.conf.hwsim0.accept_source_route = 0
+net.ipv4.conf.hwsim0.arp_announce = 0
+net.ipv4.conf.hwsim0.arp_filter = 0
+net.ipv4.conf.hwsim0.arp_ignore = 0
+net.ipv4.conf.hwsim0.rp_filter = 1
+net.ipv4.conf.hwsim0.send_redirects = 0
+net.ipv4.conf.lo.accept_redirects = 1
+net.ipv4.conf.lo.accept_source_route = 1
+net.ipv4.conf.lo.arp_announce = 0
+net.ipv4.conf.lo.arp_filter = 0
+net.ipv4.conf.lo.arp_ignore = 0
+net.ipv4.conf.lo.rp_filter = 0
+net.ipv4.conf.lo.send_redirects = 1
+net.ipv4.conf.wlan0.accept_redirects = 0
+net.ipv4.conf.wlan0.accept_source_route = 0
+net.ipv4.conf.wlan0.arp_announce = 0
+net.ipv4.conf.wlan0.arp_filter = 0
+net.ipv4.conf.wlan0.arp_ignore = 0
+net.ipv4.conf.wlan0.rp_filter = 1
+net.ipv4.conf.wlan0.send_redirects = 0
+net.ipv4.conf.wlan1.accept_redirects = 0
+net.ipv4.conf.wlan1.accept_source_route = 0
+net.ipv4.conf.wlan1.arp_announce = 0
+net.ipv4.conf.wlan1.arp_filter = 0
+
+################################################################
+### profile: home-ap  (/work/examples/config/sysctl.d/90-wifi-home-ap.conf)
+################################################################
+$ sysctl -p /work/examples/config/sysctl.d/90-wifi-home-ap.conf
+net.ipv4.ip_forward = 1
+net.ipv6.conf.all.forwarding = 1
+net.ipv4.conf.all.rp_filter = 2
+net.ipv4.conf.default.rp_filter = 2
+net.ipv4.conf.all.accept_redirects = 0
+net.ipv4.conf.default.accept_redirects = 0
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.default.send_redirects = 0
+net.ipv6.conf.all.accept_redirects = 0
+net.ipv6.conf.default.accept_redirects = 0
+net.ipv4.conf.all.accept_source_route = 0
+net.ipv4.conf.default.accept_source_route = 0
+net.ipv6.conf.all.accept_source_route = 0
+net.ipv4.conf.all.arp_ignore = 1
+net.ipv4.conf.all.arp_announce = 2
+net.ipv4.icmp_echo_ignore_broadcasts = 1
+net.ipv4.icmp_ignore_bogus_error_responses = 1
+net.ipv4.tcp_syncookies = 1
+net.ipv4.conf.all.log_martians = 1
+net.ipv6.conf.all.accept_ra = 0
+net.ipv6.conf.default.accept_ra = 0
+net.core.bpf_jit_harden = 2
+--- verify a representative subset with sysctl -a | grep ---
+$ sysctl -a 2>/dev/null | grep -E \
+            "ip_forward|rp_filter|accept_redirects|send_redirects|\
+accept_source_route|arp_ignore|arp_announce|icmp_echo_ignore_broadcasts|\
+tcp_syncookies|bpf_jit_harden|disable_ipv6|bridge-nf-call" | sort | head -40
+net.core.bpf_jit_harden = 2
+net.ipv4.conf.all.accept_redirects = 0
+net.ipv4.conf.all.accept_source_route = 0
+net.ipv4.conf.all.arp_announce = 2
+net.ipv4.conf.all.arp_filter = 0
+net.ipv4.conf.all.arp_ignore = 1
+net.ipv4.conf.all.rp_filter = 2
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.default.accept_redirects = 0
+net.ipv4.conf.default.accept_source_route = 0
+net.ipv4.conf.default.arp_announce = 0
+net.ipv4.conf.default.arp_filter = 0
+net.ipv4.conf.default.arp_ignore = 0
+net.ipv4.conf.default.rp_filter = 2
+net.ipv4.conf.default.send_redirects = 0
+net.ipv4.conf.hwsim0.accept_redirects = 0
+net.ipv4.conf.hwsim0.accept_source_route = 0
+net.ipv4.conf.hwsim0.arp_announce = 0
+net.ipv4.conf.hwsim0.arp_filter = 0
+net.ipv4.conf.hwsim0.arp_ignore = 0
+net.ipv4.conf.hwsim0.rp_filter = 2
+net.ipv4.conf.hwsim0.send_redirects = 0
+net.ipv4.conf.lo.accept_redirects = 1
+net.ipv4.conf.lo.accept_source_route = 1
+net.ipv4.conf.lo.arp_announce = 0
+net.ipv4.conf.lo.arp_filter = 0
+net.ipv4.conf.lo.arp_ignore = 0
+net.ipv4.conf.lo.rp_filter = 0
+net.ipv4.conf.lo.send_redirects = 1
+net.ipv4.conf.wlan0.accept_redirects = 0
+net.ipv4.conf.wlan0.accept_source_route = 0
+net.ipv4.conf.wlan0.arp_announce = 0
+net.ipv4.conf.wlan0.arp_filter = 0
+net.ipv4.conf.wlan0.arp_ignore = 0
+net.ipv4.conf.wlan0.rp_filter = 2
+net.ipv4.conf.wlan0.send_redirects = 0
+net.ipv4.conf.wlan1.accept_redirects = 0
+net.ipv4.conf.wlan1.accept_source_route = 0
+net.ipv4.conf.wlan1.arp_announce = 0
+net.ipv4.conf.wlan1.arp_filter = 0
+
+################################################################
+### profile: gateway-ap  (/work/examples/config/sysctl.d/90-wifi-gateway-ap.conf)
+################################################################
+$ sysctl -p /work/examples/config/sysctl.d/90-wifi-gateway-ap.conf
+net.ipv4.ip_forward = 1
+net.ipv6.conf.all.forwarding = 1
+net.ipv4.conf.all.rp_filter = 2
+net.ipv4.conf.default.rp_filter = 2
+net.ipv4.conf.all.accept_redirects = 0
+net.ipv4.conf.default.accept_redirects = 0
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.default.send_redirects = 0
+net.ipv6.conf.all.accept_redirects = 0
+net.ipv6.conf.default.accept_redirects = 0
+net.ipv4.conf.all.accept_source_route = 0
+net.ipv4.conf.default.accept_source_route = 0
+net.ipv6.conf.all.accept_source_route = 0
+net.ipv4.conf.all.arp_ignore = 1
+net.ipv4.conf.all.arp_announce = 2
+net.ipv4.icmp_echo_ignore_broadcasts = 1
+net.ipv4.icmp_ignore_bogus_error_responses = 1
+net.ipv4.tcp_syncookies = 1
+net.ipv4.conf.all.log_martians = 1
+net.ipv4.conf.default.log_martians = 1
+sysctl: cannot stat /proc/sys/net/bridge/bridge-nf-call-iptables: No such file or directory
+sysctl: cannot stat /proc/sys/net/bridge/bridge-nf-call-ip6tables: No such file or directory
+sysctl: cannot stat /proc/sys/net/bridge/bridge-nf-call-arptables: No such file or directory
+net.netfilter.nf_conntrack_max = 262144
+net.ipv6.conf.all.accept_ra = 0
+net.ipv6.conf.default.accept_ra = 0
+net.core.bpf_jit_harden = 2
+[exit status 1]
+--- verify a representative subset with sysctl -a | grep ---
+$ sysctl -a 2>/dev/null | grep -E \
+            "ip_forward|rp_filter|accept_redirects|send_redirects|\
+accept_source_route|arp_ignore|arp_announce|icmp_echo_ignore_broadcasts|\
+tcp_syncookies|bpf_jit_harden|disable_ipv6|bridge-nf-call" | sort | head -40
+net.core.bpf_jit_harden = 2
+net.ipv4.conf.all.accept_redirects = 0
+net.ipv4.conf.all.accept_source_route = 0
+net.ipv4.conf.all.arp_announce = 2
+net.ipv4.conf.all.arp_filter = 0
+net.ipv4.conf.all.arp_ignore = 1
+net.ipv4.conf.all.rp_filter = 2
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.default.accept_redirects = 0
+net.ipv4.conf.default.accept_source_route = 0
+net.ipv4.conf.default.arp_announce = 0
+net.ipv4.conf.default.arp_filter = 0
+net.ipv4.conf.default.arp_ignore = 0
+net.ipv4.conf.default.rp_filter = 2
+net.ipv4.conf.default.send_redirects = 0
+net.ipv4.conf.hwsim0.accept_redirects = 0
+net.ipv4.conf.hwsim0.accept_source_route = 0
+net.ipv4.conf.hwsim0.arp_announce = 0
+net.ipv4.conf.hwsim0.arp_filter = 0
+net.ipv4.conf.hwsim0.arp_ignore = 0
+net.ipv4.conf.hwsim0.rp_filter = 2
+net.ipv4.conf.hwsim0.send_redirects = 0
+net.ipv4.conf.lo.accept_redirects = 1
+net.ipv4.conf.lo.accept_source_route = 1
+net.ipv4.conf.lo.arp_announce = 0
+net.ipv4.conf.lo.arp_filter = 0
+net.ipv4.conf.lo.arp_ignore = 0
+net.ipv4.conf.lo.rp_filter = 0
+net.ipv4.conf.lo.send_redirects = 1
+net.ipv4.conf.wlan0.accept_redirects = 0
+net.ipv4.conf.wlan0.accept_source_route = 0
+net.ipv4.conf.wlan0.arp_announce = 0
+net.ipv4.conf.wlan0.arp_filter = 0
+net.ipv4.conf.wlan0.arp_ignore = 0
+net.ipv4.conf.wlan0.rp_filter = 2
+net.ipv4.conf.wlan0.send_redirects = 0
+net.ipv4.conf.wlan1.accept_redirects = 0
+net.ipv4.conf.wlan1.accept_source_route = 0
+net.ipv4.conf.wlan1.arp_announce = 0
+net.ipv4.conf.wlan1.arp_filter = 0
+
+################################################################
+### profile: hardened  (/work/examples/config/sysctl.d/90-wifi-hardened.conf)
+################################################################
+$ sysctl -p /work/examples/config/sysctl.d/90-wifi-hardened.conf
+net.ipv4.ip_forward = 0
+net.ipv6.conf.all.forwarding = 0
+net.ipv4.conf.all.rp_filter = 1
+net.ipv4.conf.default.rp_filter = 1
+net.ipv4.conf.all.accept_redirects = 0
+net.ipv4.conf.default.accept_redirects = 0
+net.ipv4.conf.all.secure_redirects = 0
+net.ipv4.conf.default.secure_redirects = 0
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.default.send_redirects = 0
+net.ipv6.conf.all.accept_redirects = 0
+net.ipv6.conf.default.accept_redirects = 0
+net.ipv4.conf.all.accept_source_route = 0
+net.ipv4.conf.default.accept_source_route = 0
+net.ipv6.conf.all.accept_source_route = 0
+net.ipv6.conf.default.accept_source_route = 0
+net.ipv4.conf.all.arp_ignore = 2
+net.ipv4.conf.all.arp_announce = 2
+net.ipv4.conf.all.drop_gratuitous_arp = 1
+net.ipv4.icmp_echo_ignore_broadcasts = 1
+net.ipv4.icmp_ignore_bogus_error_responses = 1
+net.ipv4.tcp_syncookies = 1
+net.ipv4.conf.all.log_martians = 1
+net.ipv4.conf.default.log_martians = 1
+net.core.bpf_jit_harden = 2
+net.ipv6.conf.all.disable_ipv6 = 1
+net.ipv6.conf.default.disable_ipv6 = 1
+net.ipv6.conf.all.accept_ra = 0
+--- verify a representative subset with sysctl -a | grep ---
+$ sysctl -a 2>/dev/null | grep -E \
+            "ip_forward|rp_filter|accept_redirects|send_redirects|\
+accept_source_route|arp_ignore|arp_announce|icmp_echo_ignore_broadcasts|\
+tcp_syncookies|bpf_jit_harden|disable_ipv6|bridge-nf-call" | sort | head -40
+net.core.bpf_jit_harden = 2
+net.ipv4.conf.all.accept_redirects = 0
+net.ipv4.conf.all.accept_source_route = 0
+net.ipv4.conf.all.arp_announce = 2
+net.ipv4.conf.all.arp_filter = 0
+net.ipv4.conf.all.arp_ignore = 2
+net.ipv4.conf.all.rp_filter = 1
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.default.accept_redirects = 0
+net.ipv4.conf.default.accept_source_route = 0
+net.ipv4.conf.default.arp_announce = 0
+net.ipv4.conf.default.arp_filter = 0
+net.ipv4.conf.default.arp_ignore = 0
+net.ipv4.conf.default.rp_filter = 1
+net.ipv4.conf.default.send_redirects = 0
+net.ipv4.conf.hwsim0.accept_redirects = 0
+net.ipv4.conf.hwsim0.accept_source_route = 0
+net.ipv4.conf.hwsim0.arp_announce = 0
+net.ipv4.conf.hwsim0.arp_filter = 0
+net.ipv4.conf.hwsim0.arp_ignore = 0
+net.ipv4.conf.hwsim0.rp_filter = 1
+net.ipv4.conf.hwsim0.send_redirects = 0
+net.ipv4.conf.lo.accept_redirects = 1
+net.ipv4.conf.lo.accept_source_route = 1
+net.ipv4.conf.lo.arp_announce = 0
+net.ipv4.conf.lo.arp_filter = 0
+net.ipv4.conf.lo.arp_ignore = 0
+net.ipv4.conf.lo.rp_filter = 0
+net.ipv4.conf.lo.send_redirects = 1
+net.ipv4.conf.wlan0.accept_redirects = 0
+net.ipv4.conf.wlan0.accept_source_route = 0
+net.ipv4.conf.wlan0.arp_announce = 0
+net.ipv4.conf.wlan0.arp_filter = 0
+net.ipv4.conf.wlan0.arp_ignore = 0
+net.ipv4.conf.wlan0.rp_filter = 1
+net.ipv4.conf.wlan0.send_redirects = 0
+net.ipv4.conf.wlan1.accept_redirects = 0
+net.ipv4.conf.wlan1.accept_source_route = 0
+net.ipv4.conf.wlan1.arp_announce = 0
+net.ipv4.conf.wlan1.arp_filter = 0
+

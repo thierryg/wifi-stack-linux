@@ -1,0 +1,24 @@
+// Figure 19.1: the auditing tool pipeline, recon -> capture -> crack/attack.
+digraph toolpipe {
+  rankdir=LR;
+  graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"];
+  node [fontname="DejaVu Sans", fontsize=9, shape=box,
+        style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5",
+        penwidth=1.1, margin="0.13,0.06"];
+  edge [fontname="DejaVu Sans", fontsize=8, color="#4a6fa5", arrowsize=0.7];
+
+  recon[label="Recon/scan\niw, airodump-ng,\nkismet, bettercap"];
+  mon[label="Monitor + inject\n(capable adapter\nor mac80211_hwsim)",
+      fillcolor="#fff4e0", color="#b5852b"];
+  cap[label="Capture\nairodump-ng,\nhcxdumptool, tcpdump"];
+  inj[label="Inject/attack\naireplay-ng, mdk4,\nreaver, hostapd-mana",
+      fillcolor="#fbe9e7", color="#a4423a"];
+  crack[label="Offline crack\naircrack-ng,\nhashcat (22000)",
+        fillcolor="#fbe9e7", color="#a4423a"];
+  ids[label="Detect (blue team)\nkismet, wifi-ids.sh,\nwifi-monitor.py",
+      shape=note, fillcolor="#e6f4e6", color="#4a8a4a"];
+
+  recon->mon; mon->cap; mon->inj; cap->crack;
+  inj->cap [label="force\nhandshake"];
+  mon->ids; cap->ids;
+}

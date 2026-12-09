@@ -1,0 +1,34 @@
+### power save - was a /proc/sys knob on old drivers; now nl80211
+$ iw dev wlan1 get power_save
+Power save: off
+$ iw dev wlan1 set power_save off
+$ iw dev wlan1 get power_save
+Power save: off
+
+### tx power - read over nl80211 via 'iw dev info'
+### (hwsim reports a fixed value; real per-channel limits need HW)
+$ sh -c iw dev wlan0 info | grep -i txpower
+	txpower 20.00 dBm
+
+### RTS / fragmentation / retry thresholds - set over nl80211
+$ iw phy phy0 set rts 2347
+$ iw phy phy0 set frag 2346
+$ sh -c cat /sys/kernel/debug/ieee80211/phy0/rts_threshold
+2347
+$ sh -c cat /sys/kernel/debug/ieee80211/phy0/fragmentation_threshold
+2346
+
+### channel / interface config is nl80211 too (iw dev ... set ...)
+$ iw dev wlan0 info
+Interface wlan0
+	ifindex 2
+	wdev 0x1
+	addr 02:00:00:00:00:00
+	ssid lab-cfg
+	type AP
+	wiphy 0
+	channel 6 (2437 MHz), width: 20 MHz, center1: 2437 MHz
+	txpower 20.00 dBm
+	multicast TXQ:
+		qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+		0	0	5	0	0	0	0	516		5

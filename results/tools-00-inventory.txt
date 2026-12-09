@@ -1,0 +1,94 @@
+$ uname -r
+7.3.8
+$ iw --version
+iw version 6.9
+$ wpa_supplicant -v | sed -n 1,2p
+wpa_supplicant v2.10
+Copyright (c) 2003-2022, Jouni Malinen <j@w1.fi> and contributors
+$ hostapd -v 2>&1 | sed -n 1,2p
+hostapd v2.10
+User space daemon for IEEE 802.11 AP management,
+$ /usr/libexec/iwd --version
+3.8
+$ NetworkManager --version
+1.52.1
+$ nmcli --version
+nmcli tool, version 1.52.1
+$ rfkill --version
+rfkill from util-linux 2.41.5
+iw               /sbin/iw
+wpa_supplicant   /sbin/wpa_supplicant
+wpa_cli          /sbin/wpa_cli
+wpa_passphrase   /bin/wpa_passphrase
+hostapd          /sbin/hostapd
+hostapd_cli      /sbin/hostapd_cli
+iwctl            /bin/iwctl
+iwd              not installed
+nmcli            /bin/nmcli
+nmtui            /bin/nmtui
+rfkill           /sbin/rfkill
+ip               /bin/ip
+bridge           /sbin/bridge
+iwconfig         /sbin/iwconfig
+iwlist           /sbin/iwlist
+iwspy            /sbin/iwspy
+iwpriv           /sbin/iwpriv
+ethtool          /sbin/ethtool
+dnsmasq          /sbin/dnsmasq
+dhclient         /sbin/dhclient
+dhcpcd           /sbin/dhcpcd
+wpa_gui          not installed
+macchanger       /bin/macchanger
+tcpdump          /bin/tcpdump
+tshark           /bin/tshark
+dumpcap          /bin/dumpcap
+editcap          /bin/editcap
+mergecap         /bin/mergecap
+capinfos         /bin/capinfos
+text2pcap        /bin/text2pcap
+tcpreplay        /bin/tcpreplay
+airmon-ng        /sbin/airmon-ng
+airodump-ng      /sbin/airodump-ng
+aireplay-ng      /sbin/aireplay-ng
+aircrack-ng      /bin/aircrack-ng
+airbase-ng       /sbin/airbase-ng
+hcxdumptool      /bin/hcxdumptool
+hcxpcapngtool    /bin/hcxpcapngtool
+wlancap2wpasec   /bin/wlancap2wpasec
+mdk4             /sbin/mdk4
+reaver           /bin/reaver
+bully            /bin/bully
+wash             /bin/wash
+bettercap        /bin/bettercap
+nmap             /bin/nmap
+scapy            /bin/scapy
+regdbdump        not installed
+crda             not installed
+$ dpkg-query -W -f "\${Package} \${Version}\n" iw wpasupplicant hostapd iwd \
+  network-manager wireless-regdb wireless-tools rfkill iproute2 ethtool dnsmasq \
+  aircrack-ng hcxtools hcxdumptool mdk4 reaver bully bettercap nmap macchanger \
+  tshark tcpdump tcpreplay python3-scapy 2>/dev/null
+aircrack-ng 1:1.7+git20230807.4bf83f1a-2
+bettercap 2.33.0-1+deb13u2
+bully 1.4.00-2+b1
+dnsmasq 2.91-1+deb13u2
+ethtool 1:6.14.2-1
+hcxdumptool 6.3.5-1
+hcxtools 6.3.5-1
+hostapd 2:2.10-24+deb13u1
+iproute2 6.15.0-1
+iw 6.9-1
+iwd 3.8-2
+macchanger 1.7.0-6
+mdk4 4.2-5
+network-manager 1.52.1-1
+nmap 7.95+dfsg-3
+python3-scapy 2.6.1+dfsg-1
+reaver 1.6.6-2+b1
+rfkill 2.41.5-0+deb13u1
+tcpdump 4.99.5-2
+tcpreplay 4.5.1-1
+tshark 4.4.19-0+deb13u1
+wireless-regdb 2026.09.03-1~deb13u1
+wireless-tools 30~pre9-18+b1
+wpasupplicant 2:2.10-24+deb13u1

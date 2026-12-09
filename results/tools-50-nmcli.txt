@@ -1,0 +1,50 @@
+### AP + DHCP in their own netns
+[wifi_ap_netns: wpa2 AP 'lab-nm' ch 6 in netns apns; DHCP 10.42.0.1/24]
+
+### start NetworkManager (wpa_supplicant backend)
+[wifi_nm: NetworkManager started (pid 164)]
+
+### nmcli: general, radio and device status
+$ nmcli --version
+nmcli tool, version 1.52.1
+$ nmcli general status
+STATE         CONNECTIVITY  WIFI-HW  WIFI     WWAN-HW  WWAN     METERED
+disconnected  none          enabled  enabled  missing  enabled  unknown
+$ nmcli radio
+WIFI-HW  WIFI     WWAN-HW  WWAN
+enabled  enabled  missing  enabled
+$ nmcli device status
+DEVICE         TYPE      STATE                   CONNECTION
+lo             loopback  connected (externally)  lo
+wlan1          wifi      disconnected            --
+p2p-dev-wlan1  wifi-p2p  disconnected            --
+hwsim0         unknown   unmanaged               --
+
+### scan and list access points (retry until the AP is seen)
+$ nmcli -f SSID,MODE,CHAN,SIGNAL,SECURITY device wifi list
+SSID    MODE   CHAN  SIGNAL  SECURITY
+lab-nm  Infra  6     100     WPA2
+
+### connect to the WPA2 AP (gets a DHCP lease from the netns dnsmasq)
+$ nmcli device wifi connect lab-nm password labpass123
+Device 'wlan1' successfully activated with '90977d30-220f-45b1-b648-d785b586f281'.
+$ nmcli -f GENERAL.STATE,GENERAL.CONNECTION,IP4.ADDRESS device show wlan1
+GENERAL.STATE:                          100 (connected)
+GENERAL.CONNECTION:                     lab-nm
+IP4.ADDRESS[1]:                         10.42.0.98/24
+$ nmcli connection show
+NAME    UUID                                  TYPE      DEVICE
+lab-nm  90977d30-220f-45b1-b648-d785b586f281  wifi      wlan1
+lo      50539653-c69d-44f0-9b91-60aae310326f  loopback  lo
+
+### the 802-11-wireless-security settings of the new profile
+$ nmcli -f 802-11-wireless.ssid,802-11-wireless-security.key-mgmt connection show lab-nm
+802-11-wireless.ssid:                   lab-nm
+802-11-wireless-security.key-mgmt:      wpa-psk
+
+### a SAE (WPA3) profile can be created without connecting
+$ nmcli connection add type wifi ifname wlan1 con-name wpa3-demo ssid lab-wpa3
+Connection 'wpa3-demo' (977a94fe-d597-44fa-99b5-3289de8d9e86) successfully added.
+$ nmcli connection modify wpa3-demo wifi-sec.key-mgmt sae wifi-sec.psk labpass123
+$ nmcli -f 802-11-wireless-security.key-mgmt connection show wpa3-demo
+802-11-wireless-security.key-mgmt:      sae

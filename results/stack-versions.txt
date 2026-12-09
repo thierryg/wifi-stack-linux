@@ -1,0 +1,7 @@
+kernel: 7.3.8
+iw: iw version 6.9
+wpa_supplicant: wpa_supplicant v2.10
+hostapd: hostapd v2.10
+iwd: 3.8
+NetworkManager: 1.52.1
+distro: Debian GNU/Linux 13 (trixie)

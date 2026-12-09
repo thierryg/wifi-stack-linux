@@ -1,0 +1,2 @@
+wmediumd not installed in the lab image - medium is ideal
+(hwsim delivers every frame to every radio on the channel)

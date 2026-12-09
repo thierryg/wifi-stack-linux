@@ -1,0 +1,17 @@
+# users - the backend identity store, "files" module form (authorize).
+# Debian FreeRADIUS reads this as /etc/freeradius/3.0/mods-config/files/authorize.
+# In production this is almost never a flat file: the "files" module is swapped
+# for ldap / sql / rlm_krb5, or rlm_mschap calls Samba winbind "ntlm_auth" to
+# validate PEAP/TTLS-MSCHAPv2 against Active Directory (NTLM on the wire to the
+# DC, not Kerberos). See Sec 13.8. TEST CREDENTIALS ONLY.
+#
+# A PAP/CHAP user (works with radtest, EAP-TTLS/PAP):
+bob         Cleartext-Password := "test"
+#
+# A PEAP/EAP-TTLS inner-MSCHAPv2 user. Cleartext- (or NT-Hash-) Password is
+# required because MSCHAPv2 is a challenge/response the server must recompute:
+peapuser    Cleartext-Password := "peappass"
+#
+# An EAP-TLS user needs NO password here: the client certificate is the
+# credential; authorization is by the cert's subject/issuer (and a CRL/OCSP).
+"user@lab"  Auth-Type := Accept

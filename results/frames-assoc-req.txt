@@ -1,0 +1,410 @@
+Frame 76: 184 bytes on wire (1472 bits), 184 bytes captured (1472 bits) on interface wlan2, id 0
+    Section number: 1
+    Interface id: 0 (wlan2)
+        Interface name: wlan2
+    Encapsulation type: IEEE 802.11 plus radiotap radio header (23)
+    Arrival Time: Dec  9, 2026 17:50:38.258338240 UTC
+    UTC Arrival Time: Dec  9, 2026 17:50:38.258338240 UTC
+    Epoch Arrival Time: 1796838638.258338240
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 0.001543434 seconds]
+    [Time delta from previous displayed frame: 0.000000000 seconds]
+    [Time since reference or first frame: 6.955384430 seconds]
+    Frame Number: 76
+    Frame Length: 184 bytes (1472 bits)
+    Capture Length: 184 bytes (1472 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: radiotap:wlan_radio:wlan]
+Radiotap Header v0, Length 26
+    Header revision: 0
+    Header pad: 0
+    Header length: 26
+    Present flags
+        Present flags word: 0x0000482f
+            .... .... .... .... .... .... .... ...1 = TSFT: Present
+            .... .... .... .... .... .... .... ..1. = Flags: Present
+            .... .... .... .... .... .... .... .1.. = Rate: Present
+            .... .... .... .... .... .... .... 1... = Channel: Present
+            .... .... .... .... .... .... ...0 .... = FHSS: Absent
+            .... .... .... .... .... .... ..1. .... = dBm Antenna Signal: Present
+            .... .... .... .... .... .... .0.. .... = dBm Antenna Noise: Absent
+            .... .... .... .... .... .... 0... .... = Lock Quality: Absent
+            .... .... .... .... .... ...0 .... .... = TX Attenuation: Absent
+            .... .... .... .... .... ..0. .... .... = dB TX Attenuation: Absent
+            .... .... .... .... .... .0.. .... .... = dBm TX Power: Absent
+            .... .... .... .... .... 1... .... .... = Antenna: Present
+            .... .... .... .... ...0 .... .... .... = dB Antenna Signal: Absent
+            .... .... .... .... ..0. .... .... .... = dB Antenna Noise: Absent
+            .... .... .... .... .1.. .... .... .... = RX flags: Present
+            .... .... .... .... 0... .... .... .... = TX flags: Absent
+            .... .... .... ..0. .... .... .... .... = data retries: Absent
+            .... .... .... .0.. .... .... .... .... = Channel+: Absent
+            .... .... .... 0... .... .... .... .... = MCS information: Absent
+            .... .... ...0 .... .... .... .... .... = A-MPDU Status: Absent
+            .... .... ..0. .... .... .... .... .... = VHT information: Absent
+            .... .... .0.. .... .... .... .... .... = frame timestamp: Absent
+            .... .... 0... .... .... .... .... .... = HE information: Absent
+            .... ...0 .... .... .... .... .... .... = HE-MU information: Absent
+            .... .0.. .... .... .... .... .... .... = 0 Length PSDU: Absent
+            .... 0... .... .... .... .... .... .... = L-SIG: Absent
+            .... ..0. .... .... .... .... .... .... = Reserved: 0x0
+            ...0 .... .... .... .... .... .... .... = TLVs: Absent
+            ..0. .... .... .... .... .... .... .... = Radiotap NS next: False
+            .0.. .... .... .... .... .... .... .... = Vendor NS next: False
+            0... .... .... .... .... .... .... .... = Ext: Absent
+    MAC timestamp: 12023048
+    Flags: 0x00
+        .... ...0 = CFP: False
+        .... ..0. = Preamble: Long
+        .... .0.. = WEP: False
+        .... 0... = Fragmentation: False
+        ...0 .... = FCS at end: False
+        ..0. .... = Data Pad: False
+        .0.. .... = Bad FCS: False
+        0... .... = Short GI: False
+    Data Rate: 1.0 Mb/s
+    Channel frequency: 2437 [2.4 GHz 6]
+    Channel flags: 0x00a0, Complementary Code Keying (CCK), 2 GHz spectrum
+        .... .... .... ...0 = 700 MHz spectrum: False
+        .... .... .... ..0. = 800 MHz spectrum: False
+        .... .... .... .0.. = 900 MHz spectrum: False
+        .... .... ...0 .... = Turbo: False
+        .... .... ..1. .... = Complementary Code Keying (CCK): True
+        .... .... .0.. .... = Orthogonal Frequency-Division Multiplexing (OFDM): False
+        .... .... 1... .... = 2 GHz spectrum: True
+        .... ...0 .... .... = 5 GHz spectrum: False
+        .... ..0. .... .... = Passive: False
+        .... .0.. .... .... = Dynamic CCK-OFDM: False
+        .... 0... .... .... = Gaussian Frequency Shift Keying (GFSK): False
+        ...0 .... .... .... = GSM (900MHz): False
+        ..0. .... .... .... = Static Turbo: False
+        .0.. .... .... .... = Half Rate Channel (10MHz Channel Width): False
+        0... .... .... .... = Quarter Rate Channel (5MHz Channel Width): False
+    Antenna signal: -30 dBm
+    Antenna: 0
+    RX flags: 0x0000
+        .... .... .... .... .... ..0. = Bad PLCP: False
+802.11 radio information
+    PHY type: 802.11b (HR/DSSS) (4)
+    Short preamble: False
+    Data rate: 1.0 Mb/s
+    Channel: 6
+    Frequency: 2437MHz
+    Signal strength (dBm): -30 dBm
+    TSF timestamp: 12023048
+    [Duration: 1456µs]
+        [Preamble: 192µs]
+        [IFS: 78µs]
+        [Start: 12021592µs]
+        [End: 12023048µs]
+IEEE 802.11 Association Request, Flags: ........
+    Type/Subtype: Association Request (0x0000)
+    Frame Control Field: 0x0000
+        .... ..00 = Version: 0
+        .... 00.. = Type: Management frame (0)
+        0000 .... = Subtype: 0
+        Flags: 0x00
+            .... ..00 = DS status: Not leaving DS or network is operating in AD-HOC mode (To DS: 0 From DS: 0) (0x0)
+            .... .0.. = More Fragments: This is the last fragment
+            .... 0... = Retry: Frame is not being retransmitted
+            ...0 .... = PWR MGT: STA will stay up
+            ..0. .... = More Data: No data buffered
+            .0.. .... = Protected flag: Data is not protected
+            0... .... = +HTC/Order flag: Not strictly ordered
+    .000 0001 0011 1010 = Duration: 314 microseconds
+    Receiver address: 02:00:00:00:00:00 (02:00:00:00:00:00)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Destination address: 02:00:00:00:00:00 (02:00:00:00:00:00)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Transmitter address: 02:00:00:00:01:00 (02:00:00:00:01:00)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source address: 02:00:00:00:01:00 (02:00:00:00:01:00)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    BSS Id: 02:00:00:00:00:00 (02:00:00:00:00:00)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    .... .... .... 0000 = Fragment number: 0
+    0000 0000 1101 .... = Sequence number: 13
+    [WLAN Flags: ........]
+IEEE 802.11 Wireless Management
+    Fixed parameters (4 bytes)
+        Capabilities Information: 0x0430
+            .... .... .... ...0 = ESS capabilities: Transmitter is a STA
+            .... .... .... ..0. = IBSS status: Transmitter belongs to a BSS
+            .... .... .... .0.. = Reserved: 0
+            .... .... .... 0... = Reserved: 0
+            .... .... ...1 .... = Privacy: Data confidentiality required
+            .... .... ..1. .... = Short Preamble: Allowed
+            .... .... .0.. .... = Critical Update Flag: False
+            .... .... 0... .... = Nontransmitted BSSIDs Critical Update Flag: False
+            .... ...0 .... .... = Spectrum Management: Not Implemented
+            .... ..0. .... .... = QoS: Not Implemented
+            .... .1.. .... .... = Short Slot Time: In use
+            .... 0... .... .... = Automatic Power Save Delivery: Not Implemented
+            ...0 .... .... .... = Radio Measurement: Not Implemented
+            ..0. .... .... .... = EPD: Not Implemented
+            .0.. .... .... .... = Reserved: 0
+            0... .... .... .... = Reserved: 0
+        Listen Interval: 0x0005
+    Tagged parameters (130 bytes)
+        Tag: SSID parameter set: "lab-wpa3"
+            Tag Number: SSID parameter set (0)
+            Tag length: 8
+            SSID: "lab-wpa3"
+        Tag: Supported Rates 1, 2, 5.5, 11, 6, 9, 12, 18, [Mbit/sec]
+            Tag Number: Supported Rates (1)
+            Tag length: 8
+            Supported Rates: 1 (0x02)
+            Supported Rates: 2 (0x04)
+            Supported Rates: 5.5 (0x0b)
+            Supported Rates: 11 (0x16)
+            Supported Rates: 6 (0x0c)
+            Supported Rates: 9 (0x12)
+            Supported Rates: 12 (0x18)
+            Supported Rates: 18 (0x24)
+        Tag: Extended Supported Rates 24, 36, 48, 54, [Mbit/sec]
+            Tag Number: Extended Supported Rates (50)
+            Tag length: 4
+            Extended Supported Rates: 24 (0x30)
+            Extended Supported Rates: 36 (0x48)
+            Extended Supported Rates: 48 (0x60)
+            Extended Supported Rates: 54 (0x6c)
+        Tag: RSN Information
+            Tag Number: RSN Information (48)
+            Tag length: 26
+            RSN Version: 1
+            Group Cipher Suite: 00:0f:ac (Ieee 802.11) AES (CCM)
+                Group Cipher Suite OUI: 00:0f:ac (Ieee 802.11)
+                Group Cipher Suite type: AES (CCM) (4)
+            Pairwise Cipher Suite Count: 1
+            Pairwise Cipher Suite List 00:0f:ac (Ieee 802.11) AES (CCM)
+                Pairwise Cipher Suite: 00:0f:ac (Ieee 802.11) AES (CCM)
+                    Pairwise Cipher Suite OUI: 00:0f:ac (Ieee 802.11)
+                    Pairwise Cipher Suite type: AES (CCM) (4)
+            Auth Key Management (AKM) Suite Count: 1
+            Auth Key Management (AKM) List 00:0f:ac (Ieee 802.11) SAE (SHA256)
+                Auth Key Management (AKM) Suite: 00:0f:ac (Ieee 802.11) SAE (SHA256)
+                    Auth Key Management (AKM) OUI: 00:0f:ac (Ieee 802.11)
+                    Auth Key Management (AKM) type: SAE (SHA256) (8)
+            RSN Capabilities: 0x00c0
+                .... .... .... ...0 = RSN Pre-Auth capabilities: Transmitter does not support pre-authentication
+                .... .... .... ..0. = RSN No Pairwise capabilities: Transmitter can support WEP default key 0 simultaneously with Pairwise key
+                .... .... .... 00.. = RSN PTKSA Replay Counter capabilities: 1 replay counter per PTKSA/GTKSA/STAKeySA (0x0)
+                .... .... ..00 .... = RSN GTKSA Replay Counter capabilities: 1 replay counter per PTKSA/GTKSA/STAKeySA (0x0)
+                .... .... .1.. .... = Management Frame Protection Required: True
+                .... .... 1... .... = Management Frame Protection Capable: True
+                .... ...0 .... .... = Joint Multi-band RSNA: False
+                .... ..0. .... .... = PeerKey Enabled: False
+                ..0. .... .... .... = Extended Key ID for Individually Addressed Frames: Not supported
+                .0.. .... .... .... = OCVC: False
+            PMKID Count: 0
+            PMKID List
+            Group Management Cipher Suite: 00:0f:ac (Ieee 802.11) BIP (128)
+                Group Management Cipher Suite OUI: 00:0f:ac (Ieee 802.11)
+                Group Management Cipher Suite type: BIP (128) (6)
+        Tag: HT Capabilities (802.11n D1.10)
+            Tag Number: HT Capabilities (802.11n D1.10) (45)
+            Tag length: 26
+            HT Capabilities Info: 0x13fe
+                .... .... .... ...0 = HT LDPC coding capability: Transmitter does not support receiving LDPC coded packets
+                .... .... .... ..1. = HT Support channel width: Transmitter supports 20MHz and 40MHz operation
+                .... .... .... 11.. = HT SM Power Save: SM Power Save disabled (0x3)
+                .... .... ...1 .... = HT Green Field: Transmitter is able to receive PPDUs with Green Field (GF) preamble
+                .... .... ..1. .... = HT Short GI for 20MHz: Supported
+                .... .... .1.. .... = HT Short GI for 40MHz: Supported
+                .... .... 1... .... = HT Tx STBC: Supported
+                .... ..11 .... .... = HT Rx STBC: Rx support of one, two, and three spatial streams (0x3)
+                .... .0.. .... .... = HT Delayed Block ACK: Transmitter does not support HT-Delayed BlockAck
+                .... 0... .... .... = HT Max A-MSDU length: 3839 bytes
+                ...1 .... .... .... = HT DSSS/CCK mode in 40MHz: Will/Can use DSSS/CCK in 40 MHz
+                ..0. .... .... .... = HT PSMP Support: Won't/Can't support PSMP operation
+                .0.. .... .... .... = HT Forty MHz Intolerant: Use of 40 MHz transmissions unrestricted/allowed
+                0... .... .... .... = HT L-SIG TXOP Protection support: Not supported
+            A-MPDU Parameters: 0x1b
+                .... ..11 = Maximum Rx A-MPDU Length: 0x3 (65535[Bytes])
+                ...1 10.. = MPDU Density: 8 [usec] (0x6)
+                000. .... = Reserved: 0x0
+            Rx Supported Modulation and Coding Scheme Set: MCS Set
+                Rx Modulation and Coding Scheme (One bit per modulation): 2 spatial streams
+                    .... .... .... .... .... .... 1111 1111 = Rx Bitmask Bits 0-7: 0xff
+                    .... .... .... .... 1111 1111 .... .... = Rx Bitmask Bits 8-15: 0xff
+                    .... .... 0000 0000 .... .... .... .... = Rx Bitmask Bits 16-23: 0x00
+                    0000 0000 .... .... .... .... .... .... = Rx Bitmask Bits 24-31: 0x00
+                    .... .... .... .... .... .... .... ...0 = Rx Bitmask Bit 32: 0x0
+                    .... .... .... .... .... .... .000 000. = Rx Bitmask Bits 33-38: 0x00
+                    .... .... ...0 0000 0000 0000 0... .... = Rx Bitmask Bits 39-52: 0x0000
+                    ...0 0000 0000 0000 0000 0000 000. .... = Rx Bitmask Bits 53-76: 0x000000
+                .... ..00 0000 0000 = Highest Supported Data Rate: 0x000
+                .... .... .... ...1 = Tx Supported MCS Set: Defined
+                .... .... .... ..0. = Tx and Rx MCS Set: Equal
+                .... .... .... 00.. = Maximum Number of Tx Spatial Streams Supported: 0x0, 2 spatial streams
+                .... .... ...0 .... = Unequal Modulation: Not supported
+            HT Extended Capabilities: 0x0000
+                .... .... .... ...0 = Transmitter supports PCO: Not supported
+                .... .... .... .00. = Time needed to transition between 20MHz and 40MHz: No Transition (0x0)
+                .... ..00 .... .... = MCS Feedback capability: STA does not provide MCS feedback (0x0)
+                .... .0.. .... .... = High Throughput: Not supported
+                .... 0... .... .... = Reverse Direction Responder: Not supported
+            Transmit Beam Forming (TxBF) Capabilities: 0x00000000
+                .... .... .... .... .... .... .... ...0 = Transmit Beamforming: Not supported
+                .... .... .... .... .... .... .... ..0. = Receive Staggered Sounding: Not supported
+                .... .... .... .... .... .... .... .0.. = Transmit Staggered Sounding: Not supported
+                .... .... .... .... .... .... .... 0... = Receive Null Data packet (NDP): Not supported
+                .... .... .... .... .... .... ...0 .... = Transmit Null Data packet (NDP): Not supported
+                .... .... .... .... .... .... ..0. .... = Implicit TxBF capable: Not supported
+                .... .... .... .... .... .... 00.. .... = Calibration: incapable (0x0)
+                .... .... .... .... .... ...0 .... .... = STA can apply TxBF using CSI explicit feedback: Not supported
+                .... .... .... .... .... ..0. .... .... = STA can apply TxBF using uncompressed beamforming feedback matrix: Not supported
+                .... .... .... .... .... .0.. .... .... = STA can apply TxBF using compressed beamforming feedback matrix: Not supported
+                .... .... .... .... ...0 0... .... .... = Receiver can return explicit CSI feedback: not supported (0x0)
+                .... .... .... .... .00. .... .... .... = Receiver can return explicit uncompressed Beamforming Feedback Matrix: not supported (0x0)
+                .... .... .... ...0 0... .... .... .... = STA can compress and use compressed Beamforming Feedback Matrix: not supported (0x0)
+                .... .... .... .00. .... .... .... .... = Minimal grouping used for explicit feedback reports: No grouping supported (0x0)
+                .... .... ...0 0... .... .... .... .... = Max antennae STA can support when CSI feedback required: 1 TX antenna sounding (0x0)
+                .... .... .00. .... .... .... .... .... = Max antennae STA can support when uncompressed Beamforming feedback required: 1 TX antenna sounding (0x0)
+                .... ...0 0... .... .... .... .... .... = Max antennae STA can support when compressed Beamforming feedback required: 1 TX antenna sounding (0x0)
+                .... .00. .... .... .... .... .... .... = Maximum number of rows of CSI explicit feedback: 1 row of CSI (0x0)
+                ...0 0... .... .... .... .... .... .... = Maximum number of space time streams for which channel dimensions can be simultaneously estimated: 1 space time stream (0x0)
+                000. .... .... .... .... .... .... .... = Reserved: 0x0
+            Antenna Selection (ASEL) Capabilities: 0x00
+                .... ...0 = Antenna Selection Capable: Not supported
+                .... ..0. = Explicit CSI Feedback Based Tx ASEL: Not supported
+                .... .0.. = Antenna Indices Feedback Based Tx ASEL: Not supported
+                .... 0... = Explicit CSI Feedback: Not supported
+                ...0 .... = Antenna Indices Feedback: Not supported
+                ..0. .... = Rx ASEL: Not supported
+                .0.. .... = Tx Sounding PPDUs: Not supported
+                0... .... = Reserved: 0x0
+        Tag: Extended Capabilities (11 octets)
+            Tag Number: Extended Capabilities (127)
+            Tag length: 11
+            Extended Capabilities: 0x04 (octet 1)
+                .... ...0 = 20/40 BSS Coexistence Management Support: Not supported
+                .... ..0. = General Link (GLK): 0x0
+                .... .1.. = Extended Channel Switching: Supported
+                .... 0... = GLK-GCR: 0x0
+                ...0 .... = PSMP Capability: Not supported
+                ..0. .... = Reserved: 0x0
+                .0.. .... = S-PSMP Support: Not supported
+                0... .... = Event: Not supported
+            Extended Capabilities: 0x00 (octet 2)
+                .... ...0 = Diagnostics: Not supported
+                .... ..0. = Multicast Diagnostics: Not supported
+                .... .0.. = Location Tracking: Not supported
+                .... 0... = FMS: Not supported
+                ...0 .... = Proxy ARP Service: Not supported
+                ..0. .... = Colocated Interference Reporting: Not supported
+                .0.. .... = Civic Location: Not supported
+                0... .... = Geospatial Location: Not supported
+            Extended Capabilities: 0x4a (octet 3)
+                .... ...0 = TFS: Not supported
+                .... ..1. = WNM Sleep Mode: Supported
+                .... .0.. = TIM Broadcast: Not supported
+                .... 1... = BSS Transition: Supported
+                ...0 .... = QoS Traffic Capability: Not supported
+                ..0. .... = AC Station Count: Not supported
+                .1.. .... = Multiple BSSID: Supported
+                0... .... = Timing Measurement: Not supported
+            Extended Capabilities: 0x02 (octet 4)
+                .... ...0 = Channel Usage: Not supported
+                .... ..1. = SSID List: Supported
+                .... .0.. = DMS: Not supported
+                .... 0... = UTC TSF Offset: Not supported
+                ...0 .... = TPU Buffer STA Support: Not supported
+                ..0. .... = TDLS Peer PSM Support: Not supported
+                .0.. .... = TDLS Channel Switching: Not supported
+                0... .... = Interworking: Not supported
+            Extended Capabilities: 0x01 (octet 5)
+                .... ...1 = QoS Map: Supported
+                .... ..0. = EBR: Not supported
+                .... .0.. = SSPN Interface: Not supported
+                .... 0... = Reserved: 0x0
+                ...0 .... = MSGCF Capability: Not supported
+                ..0. .... = TDLS Support: Not supported
+                .0.. .... = TDLS Prohibited: Not supported
+                0... .... = TDLS Channel Switching Prohibited: Not supported
+            Extended Capabilities: 0x40 (octet 6)
+                .... ...0 = Reject Unadmitted Frame: Not supported
+                .... 000. = Service Interval Granularity: 5 ms (0)
+                ...0 .... = Identifier Location: Not supported
+                ..0. .... = U-APSD Coexistence: Not supported
+                .1.. .... = WNM Notification: Supported
+                0... .... = QAB Capability: 0x0
+            Extended Capabilities: 0x40 (octet 7)
+                .... ...0 = UTF-8 SSID: Not supported
+                .... ..0. = QMF Activated: False
+                .... .0.. = QMF Reconfiguration Activated: False
+                .... 0... = Robust AV Streaming: False
+                ...0 .... = Advanced GCR: False
+                ..0. .... = Mesh GCR: False
+                .1.. .... = SCS: True
+                0... .... = QLoad Report: False
+            Extended Capabilities: 0x0040 (octets 8 & 9)
+                .... .... .... ...0 = Alternate EDCA: False
+                .... .... .... ..0. = Unprotected TXOP Negotiation: False
+                .... .... .... .0.. = Protected TXOP Negotiation: False
+                .... .... .... 0... = Reserved: 0x0
+                .... .... ...0 .... = Protected QLoad Report: False
+                .... .... ..0. .... = TDLS Wider Bandwidth: Not supported
+                .... .... .1.. .... = Operating Mode Notification: Supported
+                .... ...0 0... .... = Max Number Of MSDUs In A-MSDU: No limit (0)
+                .... ..0. .... .... = Channel Schedule Management: False
+                .... .0.. .... .... = Geodatabase Inband Enabling Signal: False
+                .... 0... .... .... = Network Channel Control: False
+                ...0 .... .... .... = White Space Map: False
+                ..0. .... .... .... = Channel Availability Query: False
+                .0.. .... .... .... = Fine Timing Measurement Responder: False
+                0... .... .... .... = Fine Timing Measurement Initiator: False
+            Extended Capabilities: 0x01 (octet 10)
+                .... ...1 = FILS Capability: True
+                .... ..0. = Extended Spectrum Management Capable: False
+                .... .0.. = Future Channel Guidance: False
+                .... 0... = Preassociation discovery (PAD): 0x0
+                ...0 .... = Reserved: 0x0
+                ..0. .... = TWT Requester Support: False
+                .0.. .... = TWT Responder Support: False
+                0... .... = OBSS Narrow Bandwidth RU in OFDMA Tolerance Support: False
+            Extended Capabilities: 0x20 (octet 11)
+                .... ...0 = Complete List of NonTxBSSID Profiles: False
+                .... ..0. = SAE Password Identifiers In Use: False
+                .... .0.. = SAE Passwords Used Exclusively: False
+                .... 0... = Enhanced Multi-BSSID Advertisement Support: False
+                ...0 .... = Beacon Protection Enabled: False
+                ..1. .... = Mirrored SCS: True
+                .0.. .... = OCT: False
+                0... .... = Local MAC Address Policy: False
+        Tag: Supported Operating Classes
+            Tag Number: Supported Operating Classes (59)
+            Tag length: 21
+            Current Operating Class: 2.407 GHz, Channels 1-13, 25 MHz Spacing (81)
+            Alternate Operating Classes: 81, 82, 83, 84, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129
+        Tag: RSN eXtension (1 octet)
+            Tag Number: RSN eXtension (244)
+            Tag length: 1
+            RSNX: 0x20 (octet 1)
+                .... 0000 = RSNX Length: 0
+                ...0 .... = Protected TWT Operations Support: False
+                ..1. .... = SAE Hash to element: True
+                .0.. .... = SAE-PK: False
+                0... .... = Protected WUR Frame Support: False
+        Tag: Vendor Specific: Microsoft Corp.: WMM/WME: Information Element
+            Tag Number: Vendor Specific (221)
+            Tag length: 7
+            OUI: 00:50:f2 (Microsoft Corp.)
+            Vendor Specific OUI Type: 2
+            Type: WMM/WME (0x02)
+            WME Subtype: Information Element (0)
+            WME Version: 1
+            WME QoS Info: 0x00
+                .00. .... = Max SP Length: WMM AP may deliver all buffered frames (MSDUs and MMPDUs) (0x0)
+                .... 0... = AC_BE: non-WMM PS
+                .... .0.. = AC_BK: non-WMM PS
+                .... ..0. = AC_VI: non-WMM PS
+                .... ...0 = AC_VO: non-WMM PS
+                0..0 .... = Reserved: 0x0
+

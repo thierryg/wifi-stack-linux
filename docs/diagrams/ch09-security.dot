@@ -1,8 +1,34 @@
-// Figure 9.1: WPA2/WPA3 key hierarchy.
-digraph s { rankdir=TB; graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"]; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.14,0.06"]; edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
-  cred[label="Credential\nPSK passphrase  ·  802.1X/EAP session  ·  SAE (WPA3)",fillcolor="#fff4e0",color="#b5852b",width=6];
-  pmk[label="PMK (Pairwise Master Key)",fillcolor="#e6f4e6",color="#4a8a4a"];
-  hs[label="4-way handshake\n(ANonce, SNonce, MACs)"];
-  ptk[label="PTK (Pairwise Transient Key)\nper-session unicast"]; gtk[label="GTK (Group Temporal Key)\nbroadcast/multicast"];
-  ciph[label="Data encryption\nAES-CCMP (WPA2) / GCMP-256 (WPA3)",fillcolor="#eef3fb"];
-  cred->pmk->hs; hs->ptk; hs->gtk; ptk->ciph; gtk->ciph; }
+// Figure 9.1: the WPA2/WPA3 key hierarchy, KDFs and the derived keys.
+digraph s {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled",
+        fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.14,0.06"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+
+  cred[label="Credential / authentication\lPSK passphrase · 802.1X/EAP · SAE (WPA3) · OWE ECDH\l",
+       fillcolor="#fff4e0", color="#b5852b", width=6.2];
+  kdf1[label="PMK derivation\lPBKDF2-SHA1(4096) · MSK[0:32] · SAE KDF · HKDF (OWE)\l",
+       shape=note, fillcolor="#f3eefb", color="#7a5aa5"];
+  pmk[label="PMK  (256-bit; 384-bit for Suite-B-192)\lPMKID = Trunc-128(HMAC(PMK, \"PMK Name\"|AA|SA))\l",
+      fillcolor="#e6f4e6", color="#4a8a4a", width=6.2];
+  hs[label="4-way handshake  (EAPOL-Key)\lPTK = PRF(PMK, \"Pairwise key expansion\",\l       min/max MAC | min/max Nonce)\lPRF = HMAC-SHA1 / SHA256 / SHA384 by AKM\l",
+     width=6.2];
+
+  kck[label="KCK\lEAPOL-Key MIC\l(HMAC or AES-CMAC)"];
+  kek[label="KEK\lEAPOL-Key encryption\l(wraps GTK/IGTK KDEs)"];
+  tk [label="TK\lCCMP / GCMP\lunicast data"];
+
+  grp[label="Group key handshake (EAPOL-Key 1/2)\lGTK · IGTK · BIGTK delivered as KDEs, KEK-wrapped\l",
+      fillcolor="#fdeeee", color="#b55a5a", width=6.2];
+  gtk [label="GTK\lgroup/broadcast data\lCCMP / GCMP"];
+  igtk[label="IGTK\lprotected group mgmt\lBIP-CMAC / BIP-GMAC"];
+  bigtk[label="BIGTK\lbeacon protection\l(802.11 beacon MIC)"];
+
+  cred->kdf1->pmk->hs;
+  hs->kck; hs->kek; hs->tk;
+  hs->grp; grp->gtk; grp->igtk; grp->bigtk;
+  kek->grp [style=dashed, label="encrypts"];
+  { rank=same; kck; kek; tk; }
+  { rank=same; gtk; igtk; bigtk; }
+}

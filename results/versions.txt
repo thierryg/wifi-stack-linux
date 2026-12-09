@@ -1,0 +1,10 @@
+lab kernel:   7.3.8
+iw:           iw version 6.9
+wpa_supplicant: wpa_supplicant v2.10
+hostapd:      hostapd v2.10
+iwd:          3.8
+NetworkManager: 1.52.1
+qemu:         QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+virtme-ng:    virtme-ng 1.42
+distribution: Debian GNU/Linux 13 (trixie)
+host CPUs:    16

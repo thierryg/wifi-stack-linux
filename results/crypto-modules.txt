@@ -1,0 +1,68 @@
+## kernel crypto API: AEAD/MAC transforms behind CCMP, GCMP and BIP
+$ grep -E 'name|driver|type' /proc/crypto | grep -iE 'ccm|gcm|cmac|gmac|aes|michael' | sort -u | head -40
+driver       : aes-lib
+driver       : cbc-aes-lib
+driver       : cbcmac-aes-lib
+driver       : cmac-aes-lib
+driver       : ctr-aes-lib
+driver       : cts-cbc-aes-lib
+driver       : ecb-aes-lib
+driver       : gcm-aes-lib
+driver       : rfc4106-gcm-aes-lib
+name         : aes
+name         : cbc(aes)
+name         : cbcmac(aes)
+name         : cmac(aes)
+name         : ctr(aes)
+name         : cts(cbc(aes))
+name         : ecb(aes)
+name         : gcm(aes)
+name         : rfc4106(gcm(aes))
+
+## the named transforms mac80211 requests (crypto_alloc_* targets)
+$ grep -A2 "driver *: .*ccm(aes)" /proc/crypto 2>/dev/null | head -6 || true
+$ grep -A2 "driver *: .*gcm(aes)" /proc/crypto 2>/dev/null | head -6 || true
+$ grep -A2 "driver *: .*cmac(aes)" /proc/crypto 2>/dev/null | head -6 || true
+$ grep -A2 "driver *: .*aes" /proc/crypto 2>/dev/null | head -6 || true
+driver       : rfc4106-gcm-aes-lib
+module       : kernel
+priority     : 110
+--
+driver       : gcm-aes-lib
+module       : kernel
+$ awk '/^name/{n=$3} /^driver/{d=$3} /^$/{if(n)print n" -> "d; n=d=""}' /proc/crypto | grep -iE 'ccm|gcm|cmac|aes' | sort -u
+aes -> aes-lib
+cbc(aes) -> cbc-aes-lib
+cbcmac(aes) -> cbcmac-aes-lib
+cmac(aes) -> cmac-aes-lib
+ctr(aes) -> ctr-aes-lib
+cts(cbc(aes)) -> cts-cbc-aes-lib
+ecb(aes) -> ecb-aes-lib
+gcm(aes) -> gcm-aes-lib
+rfc4106(gcm(aes)) -> rfc4106-gcm-aes-lib
+
+## bring up a CCMP link so a key is actually installed
+[wifi_ap: wpa2 AP 'lab-ccmp' on wlan0, channel 6]
+[wifi_sta: wlan1 associated to 'lab-ccmp' (wpa2)]
+
+## mac80211 key state in debugfs (cipher + key index, NOT the bytes)
+$ find /sys/kernel/debug/ieee80211 -name keys -type d
+/sys/kernel/debug/ieee80211/phy2/keys
+/sys/kernel/debug/ieee80211/phy1/keys
+/sys/kernel/debug/ieee80211/phy0/keys
+$ find /sys/kernel/debug/ieee80211 -name algorithm 2>/dev/null | while read -r a; do d=$(dirname "$a"); printf '%s  algorithm=%s keyidx=%s\n' "$d" "$(cat "$a" 2>/dev/null)" "$(cat "$d/keyidx" 2>/dev/null)"; done
+/sys/kernel/debug/ieee80211/phy1/keys/4  algorithm=00-0f-ac:4 keyidx=1
+/sys/kernel/debug/ieee80211/phy1/keys/3  algorithm=00-0f-ac:4 keyidx=0
+/sys/kernel/debug/ieee80211/phy0/keys/2  algorithm=00-0f-ac:4 keyidx=0
+/sys/kernel/debug/ieee80211/phy0/keys/1  algorithm=00-0f-ac:4 keyidx=1
+
+## iw can show the installed cipher suites without any key bytes
+$ iw dev wlan1 link | grep -iE 'ssid|connected' 
+Connected to 02:00:00:00:00:00 (on wlan1)
+	SSID: lab-ccmp
+$ lsmod | awk 'NR==1 || /mac80211|cfg80211|hwsim|ccm|gcm|aes/'
+Module                  Size  Used by
+mac80211_hwsim        151552  0
+mac80211             1687552  1 mac80211_hwsim
+libarc4                12288  1 mac80211
+cfg80211             1515520  2 mac80211_hwsim,mac80211

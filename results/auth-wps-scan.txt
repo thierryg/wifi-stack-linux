@@ -1,0 +1,31 @@
+## hostapd WPS configuration (what the AP advertises):
+$ grep -E 'wps_state|config_methods|eap_server|device_name|uuid|ap_setup_locked' /tmp/wifi/hostapd-wps.conf
+eap_server=1
+wps_state=2
+ap_setup_locked=1
+config_methods=label virtual_display virtual_push_button keypad
+device_name=Lab-WPS-AP
+uuid=12345678-9abc-def0-1234-56789abcdef0
+
+## the WPS IE as iw decodes it from the AP's beacon/probe response
+## (WFA OUI 00:50:F2 type 0x04; note Version, WPS State, Config methods):
+$ iw dev wlan1 scan 2>/dev/null | sed -n '/SSID: lab-wps/,/^BSS /p' | grep -iE 'SSID|WPS|Version|Wi-Fi Protected Setup State|Selected Registrar|Device Password|Config methods|Manufacturer|Model|Device name|RF Bands|UUID' | head -25
+	SSID: lab-wps
+	RSN:	 * Version: 1
+		 * Multiple BSSID
+		 * SSID List
+	WMM:	 * Parameter version 1
+	WPS:	 * Version: 1.0
+		 * Wi-Fi Protected Setup State: 2 (Configured)
+		 * UUID: 12345678-9abc-def0-1234-56789abcdef0
+		 * Manufacturer: wifi-stack-linux
+		 * Model: hwsim-ap
+		 * Model Number: 1
+		 * Device name: Lab-WPS-AP
+		 * Config methods: Label, Display, Keypad
+		 * Version2: 2.0
+
+## wpa_supplicant also flags WPS-capable BSSes in scan_results:
+$ wpa_cli -i wlan1 scan_results 2>/dev/null | grep -iE 'bssid|lab-wps'
+bssid / frequency / signal level / flags / ssid
+02:00:00:00:00:00	2437	-30	[WPA2-PSK-CCMP][WPS][ESS]	lab-wps

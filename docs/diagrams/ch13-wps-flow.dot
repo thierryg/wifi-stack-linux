@@ -1,0 +1,42 @@
+// Figure 13.3: the WPS (Wi-Fi Simple Configuration) EAP-WSC registration
+// protocol M1..M8, and why the PIN is weak. Enrollee = new device; Registrar =
+// the party holding the PIN (the AP's internal registrar, or an external one).
+digraph wps {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent",
+         ranksep=0.28, nodesep=0.5];
+  node [fontname="DejaVu Sans", fontsize=9, shape=plaintext, margin=0];
+  edge [fontname="DejaVu Sans", fontsize=8.5, color="#4a6fa5"];
+
+  // two lifelines as ranked invisible chains
+  { node [shape=box, style="rounded,filled", fillcolor="#eef3fb",
+          color="#4a6fa5", width=2.2];
+    E0[label="Enrollee\n(new device)"]; R0[label="Registrar\n(AP / external)"]; }
+  { rank=same; E0; R0; }
+
+  node [shape=box, style="filled", fillcolor="#f7f9fd", color="#9fb4d4",
+        width=2.2, height=0.3, fontsize=8.5];
+  e1[label="EAPOL-Start / EAP-Rsp Identity\n\"WFA-SimpleConfig-Enrollee-1-0\""];
+  m1[label="M1: N1, PKe (DH), UUID-E,\nConfig Methods, Device Password ID"];
+  m2[label="M2: N1,N2, PKr (DH), Authenticator"];
+  m3[label="M3: E-Hash1, E-Hash2"];
+  m4[label="M4: R-Hash1,R-Hash2, EncKW(R-S1)"];
+  m5[label="M5: EncKW(E-S1)"];
+  m6[label="M6: EncKW(R-S2)"];
+  m7[label="M7: EncKW(E-S2 || ConfigData)"];
+  m8[label="M8: EncKW(ConfigData = SSID+PSK)"];
+  done[label="WPS-SUCCESS -> station associates\nwith the provisioned WPA2/WPA3 credential",
+       fillcolor="#e6f4e6", color="#4a8a4a"];
+
+  E0 -> e1 [style=invis]; R0 -> e1 [style=invis];
+  e1 -> m1 -> m2 -> m3 -> m4 -> m5 -> m6 -> m7 -> m8 -> done;
+
+  note[shape=note, fillcolor="#fff4e0", color="#b5852b", style=filled,
+       fontsize=8.5, label=
+"8-digit PIN: digits 1-4 = half 1, digits 5-7 = half 2, digit 8 = checksum.\l\
+E-Hash1/E-Hash2 commit to the two halves separately.\l\
+DESIGN FLAW: a NACK after M4 reveals half 1 is wrong, after M6 half 2 is\l\
+wrong -> brute force drops from 10^8 to ~11000 (Reaver/Bully, Sec 18.10.3).\l\
+PIXIE-DUST: weak E-S1/E-S2 RNG lets E-Hash1/2 be cracked offline from M3.\l"];
+  m4 -> note [style=dashed, color="#b5852b", constraint=false];
+}

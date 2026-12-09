@@ -1,0 +1,59 @@
+### identify the radio/driver (ethtool, sysfs)
+$ ethtool -i wlan0
+driver: mac80211_hwsim
+version: 7.3.8
+firmware-version: N/A
+expansion-rom-version:
+bus-info: hwsim0
+supports-statistics: yes
+supports-test: no
+supports-eeprom-access: no
+supports-register-dump: no
+supports-priv-flags: no
+$ readlink -f /sys/class/net/wlan0/device/driver
+/sys/bus/platform/drivers/mac80211_hwsim
+$ iw dev wlan0 info | grep -E "wiphy|type|addr"
+	addr 02:00:00:00:00:00
+	type managed
+	wiphy 0
+
+### start a hostapd AP on wlan0 (channel 6) as a frame source
+[wifi_ap: open AP 'lab-mon' on wlan0, channel 6]
+
+### a dedicated monitor vif on phy1, tuned to channel 6
+$ iw phy phy1 interface add mon0 type monitor
+$ ip link set mon0 up
+$ iw dev mon0 set channel 6
+$ iw dev mon0 info
+Interface mon0
+	ifindex 5
+	wdev 0x100000002
+	addr 02:00:00:00:01:00
+	type monitor
+	wiphy 1
+	channel 6 (2437 MHz), width: 20 MHz (no HT), center1: 2437 MHz
+	txpower 20.00 dBm
+
+### tcpdump: beacons with radiotap on the monitor interface
+$ timeout 4 tcpdump -i mon0 -c 5 -ne type mgt subtype beacon 2>/dev/null
+18:04:52.694301 2355252us tsft 1.0 Mb/s 2437 MHz 11b -30dBm signal antenna 0 BSSID:02:00:00:00:00:00 DA:ff:ff:ff:ff:ff:ff SA:02:00:00:00:00:00 Beacon (lab-mon) [1.0* 2.0* 5.5* 11.0* 6.0 9.0 12.0 18.0 Mbit] ESS CH: 6
+18:04:52.796756 2457695us tsft 1.0 Mb/s 2437 MHz 11b -30dBm signal antenna 0 BSSID:02:00:00:00:00:00 DA:ff:ff:ff:ff:ff:ff SA:02:00:00:00:00:00 Beacon (lab-mon) [1.0* 2.0* 5.5* 11.0* 6.0 9.0 12.0 18.0 Mbit] ESS CH: 6
+18:04:52.899138 2560078us tsft 1.0 Mb/s 2437 MHz 11b -30dBm signal antenna 0 BSSID:02:00:00:00:00:00 DA:ff:ff:ff:ff:ff:ff SA:02:00:00:00:00:00 Beacon (lab-mon) [1.0* 2.0* 5.5* 11.0* 6.0 9.0 12.0 18.0 Mbit] ESS CH: 6
+18:04:53.001529 2662475us tsft 1.0 Mb/s 2437 MHz 11b -30dBm signal antenna 0 BSSID:02:00:00:00:00:00 DA:ff:ff:ff:ff:ff:ff SA:02:00:00:00:00:00 Beacon (lab-mon) [1.0* 2.0* 5.5* 11.0* 6.0 9.0 12.0 18.0 Mbit] ESS CH: 6
+18:04:53.103957 2764890us tsft 1.0 Mb/s 2437 MHz 11b -30dBm signal antenna 0 BSSID:02:00:00:00:00:00 DA:ff:ff:ff:ff:ff:ff SA:02:00:00:00:00:00 Beacon (lab-mon) [1.0* 2.0* 5.5* 11.0* 6.0 9.0 12.0 18.0 Mbit] ESS CH: 6
+
+### tshark: decode the same frames (type/subtype, SSID, radiotap)
+$ timeout 6 tshark -i mon0 -c 3 -Y wlan.fc.type_subtype==0x08 \
+  -T fields -e wlan.sa -e wlan.ssid -e radiotap.channel.freq 2>/dev/null
+02:00:00:00:00:00	6c61622d6d6f6e	2437
+02:00:00:00:00:00	6c61622d6d6f6e	2437
+02:00:00:00:00:00	6c61622d6d6f6e	2437
+
+### airmon-ng view of the same stack
+$ airmon-ng
+
+PHY	Interface	Driver		Chipset
+
+phy1	mon0		??????		non-mac80211 device? (report this!)
+phy0	wlan0		??????		non-mac80211 device? (report this!)
+

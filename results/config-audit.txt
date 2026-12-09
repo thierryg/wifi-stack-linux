@@ -1,0 +1,160 @@
+################ wifi-sysfs-audit.sh ################
+
+== procfs: /proc/net/wireless (per-interface link stats)
+Inter-| sta-|   Quality        |   Discarded packets               | Missed | WE
+ face | tus | link level noise |  nwid  crypt   frag  retry   misc | beacon | 22
+
+== procfs: Wi-Fi modules and interrupts
+mac80211_hwsim 151552 0 - Live 0xffffffffc094a000
+mac80211 1687552 1 mac80211_hwsim, Live 0xffffffffc0890000
+libarc4 12288 1 mac80211, Live 0xffffffffc088f000
+cfg80211 1515520 2 mac80211_hwsim,mac80211, Live 0xffffffffc0800000
+  (no Wi-Fi IRQ line; virtual radios have no device interrupt)
+
+== procfs: /proc/crypto ciphers used by the data path (cross-ref Ch.9)
+driver       : aes-lib
+driver       : cbc-aes-lib
+driver       : cbcmac-aes-lib
+driver       : ccm_base(ctr-aes-lib,cbcmac-aes-lib)
+driver       : cmac-aes-lib
+driver       : ctr-aes-lib
+driver       : cts-cbc-aes-lib
+driver       : ecb-aes-lib
+driver       : gcm-aes-lib
+driver       : rfc4106-gcm-aes-lib
+name         : aes
+name         : cbc(aes)
+name         : cbcmac(aes)
+name         : ccm(aes)
+name         : cmac(aes)
+name         : ctr(aes)
+name         : cts(cbc(aes))
+name         : ecb(aes)
+name         : gcm(aes)
+name         : rfc4106(gcm(aes))
+
+== sysfs wiphy: /sys/class/ieee80211/phy0
+  /sys/class/ieee80211/phy0/index                      = 0
+  /sys/class/ieee80211/phy0/name                       = phy0
+  /sys/class/ieee80211/phy0/macaddress                 = 02:00:00:00:00:00
+  /sys/class/ieee80211/phy0/address_mask               = 00:00:00:00:00:00
+  /sys/class/ieee80211/phy0/addresses                  = 02:00:00:00:00:00 42:00:00:00:00:00 52:00:00:00:00:00
+  /sys/class/ieee80211/phy0/device                     -> /sys/devices/virtual/mac80211_hwsim/hwsim0
+
+== sysfs netdev: /sys/class/net/wlan0
+  /sys/class/net/wlan0/address                         = 02:00:00:00:00:00
+  /sys/class/net/wlan0/addr_len                        = 6
+  /sys/class/net/wlan0/type                            = 1
+  /sys/class/net/wlan0/flags                           = 0x1003
+  /sys/class/net/wlan0/operstate                       = up
+  /sys/class/net/wlan0/mtu                             = 1500
+  /sys/class/net/wlan0/phy80211                        -> ../../ieee80211/phy0
+  /sys/class/net/wlan0/device/power/control            = auto
+  /sys/class/net/wlan0/device/power/runtime_status     = unsupported
+
+== sysfs rfkill for phy0
+  /sys/class/ieee80211/phy0/rfkill0/name               = phy0
+  /sys/class/ieee80211/phy0/rfkill0/type               = wlan
+  /sys/class/ieee80211/phy0/rfkill0/state              = 1
+  /sys/class/ieee80211/phy0/rfkill0/soft               = 0
+  /sys/class/ieee80211/phy0/rfkill0/hard               = 0
+
+== debugfs: /sys/kernel/debug/ieee80211/phy0 (needs root + debugfs)
+  airtime_flags
+  aql_enable
+  aql_pending
+  aql_threshold
+  aql_txq_limit
+  aqm
+  force_tx_status
+  fragmentation_threshold
+  ht40allow_map
+  hw_conf
+  hwflags
+  hwsim
+  keys
+  long_retry_limit
+  misc
+  netdev:wlan0
+  power
+  queues
+  rate_ctrl_alg
+  rc
+  reset
+  rts_threshold
+  short_retry_limit
+  statistics
+  total_ps_buffered
+  user_power
+  wep_iv
+  --- hwflags:
+    HOST_BROADCAST_PS_BUFFERING
+    SIGNAL_DBM
+    AMPDU_AGGREGATION
+    SUPPORTS_PS
+    PS_NULLFUNC_STACK
+    MFP_CAPABLE
+    WANT_MONITOR_VIF
+    SUPPORT_FAST_XMIT
+    REPORTS_TX_ACK_STATUS
+    QUEUE_CONTROL
+    SUPPORTS_HT_CCK_RATES
+    CHANCTX_STA_CSA
+    TDLS_WIDER_BW
+    BUFF_MMPDU_TXQ
+    STA_MMPDU_TXQ
+    SUPPORTS_MULTI_BSSID
+    STRICT
+  --- netdev:wlan0 (per-interface):
+    ap_power_level
+    aqm
+    default_multicast_key
+    dtim_count
+    flags
+    hw_queues
+    multicast_to_unicast
+    num_buffered_multicast
+    num_mcast_sta
+    num_sta_ps
+    rc_rateidx_mask_2ghz
+    rc_rateidx_mask_5ghz
+    rc_rateidx_mcs_mask_2ghz
+
+################ wifi-harden-audit.sh (client) ################
+== Wi-Fi hardening audit (profile: client) ==
+
+-- network-stack sysctls --
+PASS net.ipv4.ip_forward                           = 0      - a client is not a router
+PASS net.ipv4.conf.all.rp_filter                   = 1      - strict reverse-path filtering
+PASS net.ipv4.conf.all.accept_redirects            = 0      - reject rogue-AP ICMP redirects
+PASS net.ipv4.conf.all.send_redirects              = 0      - do not emit redirects
+PASS net.ipv6.conf.all.accept_redirects            = 0      - reject ND redirects
+PASS net.ipv4.conf.all.accept_source_route         = 0      - no attacker-chosen routing
+PASS net.ipv4.conf.all.arp_ignore                  = 1      - answer ARP only for local addrs
+PASS net.ipv4.conf.all.arp_announce                = 2      - do not leak other-iface addrs
+PASS net.ipv4.icmp_echo_ignore_broadcasts          = 1      - ignore broadcast ping (smurf)
+PASS net.ipv4.tcp_syncookies                       = 1      - SYN flood resistance
+PASS net.ipv4.conf.all.log_martians                = 1      - log spoofed packets (feeds WIDS)
+PASS net.core.bpf_jit_harden                       = 2      - eBPF JIT constant blinding
+
+-- module hardening --
+WARN mac80211_hwsim not blacklisted (test driver)
+INFO no module blacklist found in /etc/modprobe.d
+
+-- rfkill state --
+     0: phy0: Wireless LAN
+     	Soft blocked: no
+     	Hard blocked: no
+     1: phy1: Wireless LAN
+     	Soft blocked: no
+     	Hard blocked: no
+     2: phy2: Wireless LAN
+     	Soft blocked: no
+     	Hard blocked: no
+
+-- regulatory domain --
+PASS regulatory domain = FR
+
+-- daemon posture (hostapd / wpa_supplicant) --
+
+== summary: 13 pass, 1 warn ==

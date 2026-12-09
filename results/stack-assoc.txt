@@ -1,0 +1,147 @@
+## bring up an AP on wlan0, capture nl80211 events, associate wlan1
+[wifi_ap: FAILED, see /tmp/wifi/hostapd-wlan0.log]
+wlan0: interface state UNINITIALIZED->ENABLED
+wlan0: AP-ENABLED 
+[wifi_sta: wlan1 associated to 'lab-assoc' (wpa2)]
+
+## the association trace as seen on nl80211 (iw event)
+$ sed -n '1,40p' /tmp/wifi/ev.txt
+1796838642.096937: wdev 0x100000002 (phy #1): new interface type P2P-Device use 4addr 0
+1796838642.181382: wlan1 (phy #1): scan started
+1796838645.910610: wlan1 (phy #1): scan finished: 2412 2417 2422 2427 2432 2437 2442 2447 2452 2457 2462 2467 2472 2484 5180 5200 5220 5240 5260 5280 5300 5320 5500 5520 5540 5560 5580 5600 5620 5640 5660 5680 5700 5745 5765 5785 5805 5825, ""
+1796838645.915153: wlan1: new station 02:00:00:00:00:00
+1796838645.915731: wlan0: new station 02:00:00:00:01:00
+1796838645.916601: wlan0 (phy #0): mgmt TX status (cookie 3): acked
+1796838645.916759: wlan1 (phy #1): auth 02:00:00:00:00:00 -> 02:00:00:00:01:00 status: 0: Successful
+1796838645.921493: wlan0 (phy #0): mgmt TX status (cookie 4): acked
+1796838645.921520: wlan1 (phy #1): assoc 02:00:00:00:00:00 -> 02:00:00:00:01:00 status: 0: Successful
+1796838645.921533: wlan1 (phy #1): connected to 02:00:00:00:00:00
+1796838645.931000: wlan0 (phy #0): ctrl. port TX status (cookie 5): acked
+1796838645.931932: wlan1 (phy #1): ctrl. port TX status (cookie 1): acked
+1796838645.932601: wlan0 (phy #0): ctrl. port TX status (cookie 6): acked
+1796838645.932908: wlan1 (phy #1): ctrl. port TX status (cookie 2): acked
+
+## station link seen through nl80211 (GET_STATION)
+$ iw dev wlan1 link
+Connected to 02:00:00:00:00:00 (on wlan1)
+	SSID: lab-assoc
+	freq: 2437.0
+	RX: 3388 bytes (37 packets)
+	TX: 1027 bytes (10 packets)
+	signal: -30 dBm
+	rx bitrate: 1.0 MBit/s
+	tx bitrate: 6.5 MBit/s MCS 0
+	bss flags: short-slot-time
+	dtim period: 2
+	beacon int: 100
+$ iw dev wlan1 station dump
+Station 02:00:00:00:00:00 (on wlan1)
+	inactive time:	68 ms
+	rx bytes:	3388
+	rx packets:	37
+	tx bytes:	1027
+	tx packets:	10
+	tx retries:	0
+	tx failed:	0
+	beacon loss:	0
+	beacon rx:	12
+	rx drop misc:	5
+	signal:  	-30 dBm
+	signal avg:	-30 dBm
+	beacon signal avg:	-30 dBm
+	tx bitrate:	6.5 MBit/s MCS 0
+	tx duration:	0 us
+	rx bitrate:	1.0 MBit/s
+	rx duration:	0 us
+	expected throughput:	5.742Mbps
+	authorized:	yes
+	authenticated:	yes
+	associated:	yes
+	preamble:	long
+	WMM/WME:	yes
+	MFP:		no
+	TDLS peer:	no
+	DTIM period:	2
+	beacon interval:100
+	short slot time:yes
+	connected time:	1 seconds
+	associated at [boottime]:	20.721s
+	associated at:	1796838645921 ms
+	current time:	1796838647158 ms
+
+## the AP's view of the associated station
+$ iw dev wlan0 station dump | head -40
+Station 02:00:00:00:01:00 (on wlan0)
+	inactive time:	105 ms
+	rx bytes:	1077
+	rx packets:	11
+	tx bytes:	524
+	tx packets:	5
+	tx retries:	0
+	tx failed:	0
+	rx drop misc:	0
+	signal:  	-30 dBm
+	signal avg:	-30 dBm
+	tx bitrate:	1.0 MBit/s
+	tx duration:	0 us
+	rx bitrate:	6.5 MBit/s MCS 0
+	rx duration:	0 us
+	expected throughput:	0.875Mbps
+	authorized:	yes
+	authenticated:	yes
+	associated:	yes
+	preamble:	short
+	WMM/WME:	yes
+	MFP:		no
+	TDLS peer:	no
+	DTIM period:	2
+	beacon interval:100
+	short slot time:yes
+	connected time:	1 seconds
+	associated at [boottime]:	20.721s
+	associated at:	1796838645921 ms
+	current time:	1796838647195 ms
+
+## mac80211 debugfs: the station object on the AP side
+$ for d in /sys/kernel/debug/ieee80211/*/netdev:wlan0/stations/*; do echo "--- $d"; for f in aid flags rx_packets tx_packets last_rx airtime rc_stats_csv; do [ -e "$d/$f" ] && printf '%s: %s\n' "$f" "$(head -2 "$d/$f")"; done; done
+--- /sys/kernel/debug/ieee80211/phy0/netdev:wlan0/stations/02:00:00:00:01:00
+aid: 1
+flags: AUTH
+ASSOC
+airtime: RX: 0 us
+TX: 0 us
+head: '/sys/kernel/debug/ieee80211/phy0/netdev:wlan0/stations/02:00:00:00:01:00/rc_stats_csv': cannot seek to relative offset -1173: Illegal seek
+rc_stats_csv: CCK,LP,1,, 1.0M,256,9834,0.8,0.0,0.0,0,0,0,0,0,4,0,1.0
+CCK,LP,1,, 2.0M,257,5018,1.7,0.0,0.0,0,0,0,0,0,4,0,1.0
+
+## mac80211 debugfs: TXQ / AQL / airtime fairness at the phy
+$ for f in aqm aql_txq_limit airtime_flags aql_threshold; do p=/sys/kernel/debug/ieee80211/phy0/$f; [ -e "$p" ] && { echo "--- $p"; head -6 "$p"; }; done
+--- /sys/kernel/debug/ieee80211/phy0/aqm
+access name value
+R fq_flows_cnt 4096
+R fq_backlog 0
+R fq_overlimit 0
+R fq_overmemory 0
+R fq_collisions 0
+--- /sys/kernel/debug/ieee80211/phy0/aql_txq_limit
+AC	AQL limit low	AQL limit high
+VO	5000		12000
+VI	5000		12000
+BE	5000		12000
+BK	5000		12000
+MC	50000
+--- /sys/kernel/debug/ieee80211/phy0/airtime_flags
+AIRTIME_TX	(1)
+AIRTIME_RX	(2)
+--- /sys/kernel/debug/ieee80211/phy0/aql_threshold
+24000
+
+## the 4-way-handshake result in wpa_supplicant (wpa_cli status)
+$ wpa_cli -i wlan1 status | grep -E 'wpa_state|key_mgmt|pairwise_cipher|group_cipher|mgmt_group_cipher|pmf|ssid|freq'
+bssid=02:00:00:00:00:00
+freq=2437
+ssid=lab-assoc
+pairwise_cipher=CCMP
+group_cipher=CCMP
+key_mgmt=WPA2-PSK
+wpa_state=COMPLETED

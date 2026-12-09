@@ -1,0 +1,20 @@
+$ sh -c ls -l /sys/class/ieee80211/phy0/
+total 0
+-r--r--r-- 1 root root 4096 Dec  9 17:50 address_mask
+-r--r--r-- 1 root root 4096 Dec  9 17:50 addresses
+lrwxrwxrwx 1 root root    0 Dec  9 17:50 device -> ../../../hwsim0
+-r--r--r-- 1 root root 4096 Dec  9 17:50 index
+-r--r--r-- 1 root root 4096 Dec  9 17:50 macaddress
+-r--r--r-- 1 root root 4096 Dec  9 17:50 name
+drwxr-xr-x 2 root root    0 Dec  9 17:50 power
+drwxr-xr-x 3 root root    0 Dec  9 17:50 rfkill0
+lrwxrwxrwx 1 root root    0 Dec  9 17:50 subsystem -> ../../../../../../class/ieee80211
+-rw-r--r-- 1 root root 4096 Dec  9 17:50 uevent
+
+index          0
+macaddress     02:00:00:00:00:00
+address_mask   00:00:00:00:00:00
+name           phy0
+
+$ sh -c readlink -f /sys/class/ieee80211/phy0/device || echo '(virtual)'
+/sys/devices/virtual/mac80211_hwsim/hwsim0

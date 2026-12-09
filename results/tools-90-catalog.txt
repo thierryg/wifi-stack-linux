@@ -1,0 +1,87 @@
+### aircrack-ng suite
+$ aircrack-ng --help 2>&1 | sed -n "1,4p"
+
+  Aircrack-ng 1.7  - (C) 2006-2022 Thomas d'Otreppe
+  https://www.aircrack-ng.org
+
+$ airmon-ng --help 2>&1 | sed -n "1,6p"
+
+usage: airmon-ng <start|stop|check> <interface> [channel or frequency]
+
+$ airodump-ng --help 2>&1 | sed -n "1,6p"
+
+  Airodump-ng 1.7  - (C) 2006-2022 Thomas d'Otreppe
+  https://www.aircrack-ng.org
+
+  usage: airodump-ng <options> <interface>[,<interface>,...]
+
+$ aireplay-ng --help 2>&1 | sed -n "1,8p"
+
+  Aireplay-ng 1.7  - (C) 2006-2022 Thomas d'Otreppe
+  https://www.aircrack-ng.org
+
+  usage: aireplay-ng <options> <replay interface>
+
+  Filter options:
+
+
+### PMKID/handshake capture and conversion
+$ hcxdumptool --version 2>&1 | head -2
+hcxdumptool 6.3.5 (C) 2024 ZeroBeat
+running on Linux kernel 7.3.8
+$ hcxpcapngtool --version 2>&1 | head -2
+hcxpcapngtool 6.3.5 (C) 2024 ZeroBeat
+
+### WIDS / recon / injection frameworks
+$ mdk4 --help 2>&1 | sed -n "1,10p"
+MDK4 4.2 - "Awesome! Supports Proof-of-concept of WiFi protocol implementation vulnerability testing"
+by E7mer, thanks to the author of MDK3 and aircrack-ng community.
+MDK4 is a proof-of-concept tool to exploit common IEEE 802.11 protocol weaknesses.
+IMPORTANT: It is your responsibility to make sure you have permission from the
+network owner before running MDK4 against it.
+
+This code is licenced under the GPLv3 or later
+
+MDK4 USAGE:
+mdk4 <interface> <attack_mode> [attack_options]
+$ reaver 2>&1 | sed -n "1,6p"
+
+Reaver v1.6.6 WiFi Protected Setup Attack Tool
+Copyright (c) 2011, Tactical Network Solutions, Craig Heffner <cheffner@tacnetsol.com>
+
+Required Arguments:
+	-i, --interface=<wlan>          Name of the monitor-mode interface to use
+$ wash 2>&1 | sed -n "1,4p"
+
+Wash v1.6.6 WiFi Protected Setup Scan Tool
+Copyright (c) 2011, Tactical Network Solutions, Craig Heffner
+
+$ dpkg-query -W -f "bettercap \${Version}\n" bettercap
+bettercap 2.33.0-1+deb13u2
+$ bully 2>&1 | sed -n "1,5p"
+
+  bully v1.4
+  the fork that actually works!
+  maintained by kimocoder - https://twitter.com/kimocoder
+
+
+### helpers
+$ macchanger --version 2>&1 | head -1
+GNU MAC changer 1.7.0
+$ nmap --version 2>&1 | head -2
+Nmap version 7.95 ( https://nmap.org )
+Platform: x86_64-pc-linux-gnu
+
+### Scapy 802.11 layer (Python) is importable
+$ python3 -c "from scapy.layers.dot11 import Dot11, Dot11Beacon, RadioTap; print(\"scapy dot11 OK:\", Dot11, Dot11Beacon)"
+scapy dot11 OK: <class 'scapy.layers.dot11.Dot11'> <class 'scapy.layers.dot11.Dot11Beacon'>
+
+### not packaged in Debian trixie (documented, not installed):
+#   kismet (own apt repo), crda/regdbdump (obsolete since 4.15),
+#   hostapd-mana / hostapd-wpe / eaphammer / wifiphisher (build from source)
+kismet         not installed
+crda           not installed
+regdbdump      not installed
+hostapd-mana   not installed
+eaphammer      not installed
+wifiphisher    not installed

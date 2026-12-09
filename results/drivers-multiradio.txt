@@ -1,0 +1,54 @@
+# loaded with radios=4
+$ sh -c ls -1 /sys/class/ieee80211/
+phy0
+phy1
+phy2
+phy3
+
+# phy -> netdev -> MAC
+phy0   wlan0    02:00:00:00:00:00
+phy1   wlan1    02:00:00:00:01:00
+phy2   wlan2    02:00:00:00:02:00
+phy3   wlan3    02:00:00:00:03:00
+
+$ iw dev
+phy#3
+	Interface wlan3
+		ifindex 5
+		wdev 0x300000001
+		addr 02:00:00:00:03:00
+		type managed
+		txpower 20.00 dBm
+		multicast TXQ:
+			qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+			0	0	0	0	0	0	0	0		0
+phy#2
+	Interface wlan2
+		ifindex 4
+		wdev 0x200000001
+		addr 02:00:00:00:02:00
+		type managed
+		txpower 20.00 dBm
+		multicast TXQ:
+			qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+			0	0	0	0	0	0	0	0		0
+phy#1
+	Interface wlan1
+		ifindex 3
+		wdev 0x100000001
+		addr 02:00:00:00:01:00
+		type managed
+		txpower 20.00 dBm
+		multicast TXQ:
+			qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+			0	0	0	0	0	0	0	0		0
+phy#0
+	Interface wlan0
+		ifindex 2
+		wdev 0x1
+		addr 02:00:00:00:00:00
+		type managed
+		txpower 20.00 dBm
+		multicast TXQ:
+			qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+			0	0	0	0	0	0	0	0		0

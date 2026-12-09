@@ -1,0 +1,10 @@
+Successfully initialized wpa_supplicant
+rfkill: Cannot get wiphy information
+wlan1: SME: Trying to authenticate with 02:00:00:00:00:00 (SSID='lab-wpa3' freq=2437 MHz)
+wlan1: SME: Trying to authenticate with 02:00:00:00:00:00 (SSID='lab-wpa3' freq=2437 MHz)
+wlan1: PMKSA-CACHE-ADDED 02:00:00:00:00:00 0
+wlan1: Trying to associate with 02:00:00:00:00:00 (SSID='lab-wpa3' freq=2437 MHz)
+wlan1: Associated with 02:00:00:00:00:00
+wlan1: CTRL-EVENT-SUBNET-STATUS-UPDATE status=0
+wlan1: WPA: Key negotiation completed with 02:00:00:00:00:00 [PTK=CCMP GTK=CCMP]
+wlan1: CTRL-EVENT-CONNECTED - Connection to 02:00:00:00:00:00 completed [id=0 id_str=]

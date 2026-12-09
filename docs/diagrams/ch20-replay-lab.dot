@@ -1,0 +1,26 @@
+// Figure 20.1: the capture-and-replay lab on mac80211_hwsim. Four virtual
+// radios share one software medium; capture on mon0, replay back through it.
+digraph t {
+  rankdir=LR; graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent",
+                     nodesep=0.3, ranksep=0.5];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled",
+        fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.13,0.06"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+
+  ap[label="phy0 / wlan0\nhostapd AP\nWPA2, ch 6", fillcolor="#e6f4e6", color="#4a8a4a"];
+  sta[label="phy1 / wlan1\nwpa_supplicant\nstation", fillcolor="#e6f4e6", color="#4a8a4a"];
+  med[label="mac80211_hwsim\nshared software medium\n(channel 6)",
+      fillcolor="#fff4e0", color="#b5852b", shape=box, style="filled"];
+  mon0[label="phy2 / mon0\ncapture + inject", fillcolor="#fdf0e6", color="#b5652b"];
+  mon1[label="phy3 / mon1\nreplay observer", fillcolor="#fdf0e6", color="#b5652b"];
+
+  pcap[label="lab-wifi.pcap\nradiotap (DLT 127)\nbeacons, handshake,\ndeauth, data"];
+  rep[label="replay\nscapy sendp  OK\naireplay-ng  OK\ntcpreplay  rejects DLT",
+      fillcolor="#f1eafa", color="#7a5aa5"];
+
+  ap->med [dir=both]; sta->med [dir=both]; med->mon0 [dir=both]; med->mon1 [dir=both];
+  mon0->pcap [label="tcpdump / dumpcap"];
+  pcap->rep [label="rdpcap / edit"];
+  rep->mon0 [label="inject", style=dashed];
+  mon1->mon1 [label="observe result", style=dashed];
+}

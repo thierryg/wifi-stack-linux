@@ -1,0 +1,48 @@
+// Figure 13.1: where Wi-Fi authentication actually happens - the 802.11 link
+// layer vs the RSN handshake vs the enterprise AAA backend.
+digraph auth {
+  rankdir=TB; compound=true;
+  graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"];
+  node [fontname="DejaVu Sans", fontsize=9.5, shape=box, style="rounded,filled",
+        fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.14,0.06"];
+  edge [fontname="DejaVu Sans", fontsize=8.5, color="#4a6fa5", arrowsize=0.7];
+
+  subgraph cluster_link {
+    label="802.11 link layer (Chapter 7, Chapter 8) - on the air, in Auth/Assoc frames";
+    labeljust=l; color="#b5852b"; style="rounded"; fontsize=9.5;
+    open[label="Open System auth\n(a formality)", fillcolor="#fff4e0", color="#b5852b"];
+    sae[label="SAE commit/confirm\n(WPA3, in Auth frames)", fillcolor="#fff4e0", color="#b5852b"];
+    fils[label="FILS / FT\n(fast auth in Auth frames)", fillcolor="#fff4e0", color="#b5852b"];
+    assoc[label="Association Req/Resp\n(RSNE: AKM, ciphers, MFP)"];
+  }
+
+  subgraph cluster_rsn {
+    label="RSN key establishment (Chapter 9) - EAPOL-Key";
+    labeljust=l; color="#4a8a4a"; style="rounded"; fontsize=9.5;
+    pmk[label="PMK\nPSK/SAE: from passphrase\n802.1X: first 256 bits of MSK",
+        fillcolor="#e6f4e6", color="#4a8a4a"];
+    hs[label="4-way handshake\n-> PTK + GTK", fillcolor="#e6f4e6", color="#4a8a4a"];
+  }
+
+  subgraph cluster_ent {
+    label="Enterprise only: 802.1X / EAP / AAA (Section 13.5-13.8) - above the link";
+    labeljust=l; color="#8a4a8a"; style="rounded"; fontsize=9.5;
+    eapol[label="EAPOL carries EAP\nsupplicant <-> authenticator",
+          fillcolor="#f3eef9", color="#8a4a8a"];
+    radius[label="RADIUS (UDP/1812 or RadSec)\nauthenticator <-> AAA server",
+           fillcolor="#f3eef9", color="#8a4a8a"];
+    store[label="Identity store\nLDAP / SQL / local / Active Directory",
+          fillcolor="#f3eef9", color="#8a4a8a"];
+    krb[label="Kerberos / NTLM\n(INSIDE AD, behind RADIUS - never in EAPOL)",
+        fillcolor="#f9eeee", color="#a05050"];
+  }
+
+  open -> assoc; sae -> assoc; fils -> assoc;
+  assoc -> pmk [label="personal:\nPSK/SAE"];
+  assoc -> eapol [label="enterprise:\n802.1X", lhead=cluster_ent];
+  eapol -> radius [label="EAP-Message"];
+  radius -> store [label="check credential"];
+  store -> krb [label="AD only", style=dashed];
+  radius -> pmk [label="MSK -> MS-MPPE keys\n-> PMK", color="#8a4a8a"];
+  pmk -> hs;
+}

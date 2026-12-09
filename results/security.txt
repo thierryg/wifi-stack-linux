@@ -1,0 +1,7 @@
+security demos complete; see results/security-*.txt
+results/security-capture-crack.txt
+results/security-deauth-detect.txt
+results/security-injection-wps.txt
+results/security-notrun.txt
+results/security-rogue-ap.txt
+results/security-versions.txt

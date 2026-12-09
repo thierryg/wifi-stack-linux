@@ -1,0 +1,122 @@
+### /sys/kernel/debug/ieee80211/phy0 - the mac80211 per-wiphy tree (CONFIG_MAC80211_DEBUGFS)
+$ ls /sys/kernel/debug/ieee80211/phy0
+airtime_flags
+aql_enable
+aql_pending
+aql_threshold
+aql_txq_limit
+aqm
+force_tx_status
+fragmentation_threshold
+ht40allow_map
+hw_conf
+hwflags
+hwsim
+keys
+long_retry_limit
+misc
+netdev:wlan0
+power
+queues
+rate_ctrl_alg
+rc
+reset
+rts_threshold
+short_retry_limit
+statistics
+total_ps_buffered
+user_power
+wep_iv
+
+### hwflags - the hardware/driver capability flags
+$ cat /sys/kernel/debug/ieee80211/phy0/hwflags
+HOST_BROADCAST_PS_BUFFERING
+SIGNAL_DBM
+AMPDU_AGGREGATION
+SUPPORTS_PS
+PS_NULLFUNC_STACK
+MFP_CAPABLE
+WANT_MONITOR_VIF
+SUPPORT_FAST_XMIT
+REPORTS_TX_ACK_STATUS
+QUEUE_CONTROL
+SUPPORTS_HT_CCK_RATES
+CHANCTX_STA_CSA
+TDLS_WIDER_BW
+BUFF_MMPDU_TXQ
+STA_MMPDU_TXQ
+SUPPORTS_MULTI_BSSID
+STRICT
+
+### a few scalar knobs (mirror the nl80211 thresholds, read here)
+$ for f in rts_threshold fragmentation_threshold long_retry_limit \
+            short_retry_limit aqm aql_enable aql_threshold; do \
+            printf "%-26s %s\n" "$f" \
+              "$(cat /sys/kernel/debug/ieee80211/phy0/$f 2>/dev/null)"; done
+rts_threshold              -1
+fragmentation_threshold    -1
+long_retry_limit           4
+short_retry_limit          7
+aqm                        access name value
+R fq_flows_cnt 4096
+R fq_backlog 0
+R fq_overlimit 0
+R fq_overmemory 0
+R fq_collisions 0
+R fq_memory_usage 0
+RW fq_memory_limit 16777216
+RW fq_limit 8192
+RW fq_quantum 300
+aql_enable                 1
+aql_threshold              24000
+
+### netdev:wlan0 - the per-interface subdir
+$ sh -c ls /sys/kernel/debug/ieee80211/phy0/netdev:wlan0/ 2>/dev/null
+ap_power_level
+aqm
+default_multicast_key
+dtim_count
+flags
+hw_queues
+multicast_to_unicast
+num_buffered_multicast
+num_mcast_sta
+num_sta_ps
+rc_rateidx_mask_2ghz
+rc_rateidx_mask_5ghz
+rc_rateidx_mcs_mask_2ghz
+rc_rateidx_mcs_mask_5ghz
+rc_rateidx_vht_mcs_mask_2ghz
+rc_rateidx_vht_mcs_mask_5ghz
+skip_beacons
+state
+stations
+tkip_mic_test
+txpower
+user_power_level
+
+### per-station dirs appear once a station associates (AP side)
+$ ls -d /sys/kernel/debug/ieee80211/phy0/netdev:wlan0/stations/*/ 2>/dev/null ||           echo '(no station on this netdev)'
+/sys/kernel/debug/ieee80211/phy0/netdev:wlan0/stations/02:00:00:00:01:00/
+
+### the station on wlan0 (counters; keys dir lists SLOTS, not keys)
+$ for s in /sys/kernel/debug/ieee80211/phy0/netdev:wlan0/stations/*; do [ -d "$s" ] || continue;             echo "station ${s##*/}:"; ls $s | tr '\n' ' '; echo;             echo '  --- keys (presence only, NO key material):';             ls $s/keys 2>/dev/null | sed 's/^/    /'; done
+station 02:00:00:00:01:00:
+agg_status aid airtime aqm driver_buffered_tids eht_capa flags he_capa ht_capa last_seq_ctrl num_ps_buf_frames rc_stats rc_stats_csv rx_duplicates rx_fragments tx_filtered vht_capa
+  --- keys (presence only, NO key material):
+
+### mac80211_hwsim driver debugfs
+$ ls /sys/kernel/debug/mac80211_hwsim/ 2>/dev/null || \
+          echo "(no mac80211_hwsim debugfs node)"
+(no mac80211_hwsim debugfs node)
+
+### dynamic_debug/control - toggle pr_debug() in cfg80211/mac80211
+### (cross-ref Ch.20 for using these to debug; here we only show them)
+$ grep -cE "cfg80211|mac80211" /sys/kernel/debug/dynamic_debug/control \
+          2>/dev/null | sed "s/^/matching pr_debug sites: /"
+matching pr_debug sites: 102
+$ grep -E "mac80211" /sys/kernel/debug/dynamic_debug/control 2>/dev/null \
+          | head -3
+net/mac80211/mlme.c:3723 [mac80211]ieee80211_handle_pwr_constr =p "%s: Limiting TX power to %d (%d - %d) dBm as advertised by %pM\n"
+net/mac80211/mlme.c:3733 [mac80211]ieee80211_handle_pwr_constr =p "%s: Limiting TX power to %d dBm as advertised by %pM\n"
+net/mac80211/mlme.c:5098 [mac80211]ieee80211_uhr_omp_req_status =p "%s: UHR OMP frame not ACKed - disconnect\n"

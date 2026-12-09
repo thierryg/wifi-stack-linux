@@ -1,0 +1,136 @@
+## the nl80211 generic-netlink family and its multicast groups
+$ genl ctrl list | awk '/^Name: nl80211/{p=1} p&&/^Name: MAC80211/{exit} p' | awk '/^Name:|ID:/{print} /multicast groups:/{m=1;print;next} m&&/name:/{print} m&&/^Name:/{m=0}'
+Name: nl80211
+	ID: 0x1b  Version: 0x1  header size: 0  max attribs: 367
+	multicast groups:
+		#1:  ID-0x9  name: config
+		#2:  ID-0xa  name: scan
+		#3:  ID-0xb  name: regulatory
+		#4:  ID-0xc  name: mlme
+		#5:  ID-0xd  name: vendor
+		#6:  ID-0xe  name: nan
+
+## nl80211 commands the driver/stack supports (iw phy info)
+$ iw phy0 info | sed -n '/Supported commands/,/support/p' | head -70
+	Supported commands:
+		 * new_interface
+		 * set_interface
+		 * new_key
+		 * start_ap
+		 * new_station
+		 * new_mpath
+		 * set_mesh_config
+		 * set_bss
+		 * authenticate
+		 * associate
+		 * deauthenticate
+		 * disassociate
+		 * join_ibss
+		 * join_mesh
+		 * remain_on_channel
+		 * set_tx_bitrate_mask
+		 * frame
+		 * frame_wait_cancel
+		 * set_wiphy_netns
+		 * set_channel
+		 * tdls_mgmt
+		 * tdls_oper
+		 * probe_client
+		 * set_noack_map
+		 * register_beacons
+		 * start_p2p_device
+		 * set_mcast_rate
+		 * connect
+		 * disconnect
+		 * channel_switch
+		 * set_qos_map
+		 * set_multicast_to_unicast
+		 * Unknown command (156)
+	software interface modes (can always be added):
+		 * AP/VLAN
+		 * monitor
+	valid interface combinations:
+		 * #{ IBSS } <= 1, #{ managed, AP, mesh point, P2P-client, P2P-GO } <= 2048, #{ P2P-device } <= 1,
+		   total <= 2050, #channels <= 1, radar detect widths: { 20 MHz (no HT), 20 MHz, 40 MHz, 80 MHz, 160 MHz, 5 MHz, 10 MHz }
+
+	HT Capability overrides:
+		 * MCS: ff ff ff ff ff ff ff ff ff ff
+		 * maximum A-MSDU length
+		 * supported channel width
+
+## wiphy software/extended features
+$ iw phy0 info | grep -E 'Supported extended feature|^\s+\* ' | grep -iE 'feature|RANDOM|SAE|FILS|SCAN|OWE|FTM|DFS|offload' | head -40
+	Supported extended features:
+		* [ FILS_STA ]: STA FILS (Fast Initial Link Setup)
+		* [ SCAN_RANDOM_SN ]: use random sequence numbers in scans
+		* [ SCAN_MIN_PREQ_CONTENT ]: use probe request with only rate IEs in scans
+		* [ ENABLE_FTM_RESPONDER ]: enable FTM (Fine Time Measurement) responder
+		* [ SCAN_FREQ_KHZ ]: scan on kHz frequency support
+		* [ POWERED_ADDR_CHANGE ]: can change MAC address while up
+		* [ DFS_CONCURRENT ]: DFS channel use under concurrent DFS master
+$ iw list | sed -n '/Supported interface modes/,/Band 1/p'
+	Supported interface modes:
+		 * IBSS
+		 * managed
+		 * AP
+		 * AP/VLAN
+		 * monitor
+		 * mesh point
+		 * P2P-client
+		 * P2P-GO
+		 * P2P-device
+		 * outside context of a BSS
+	Band 1:
+	Supported interface modes:
+		 * IBSS
+		 * managed
+		 * AP
+		 * AP/VLAN
+		 * monitor
+		 * mesh point
+		 * P2P-client
+		 * P2P-GO
+		 * P2P-device
+		 * outside context of a BSS
+	Band 1:
+	Supported interface modes:
+		 * IBSS
+		 * managed
+		 * AP
+		 * AP/VLAN
+		 * monitor
+		 * mesh point
+		 * P2P-client
+		 * P2P-GO
+		 * P2P-device
+		 * outside context of a BSS
+	Band 1:
+
+## events over nl80211 multicast (scan + mlme) during a scan
+$ ( iw event -t & ) ; sleep 1 ; iw dev wlan1 scan >/dev/null 2>&1 ; sleep 2 ; pkill -x iw
+1796838363.768271: wlan1 (phy #1): scan started
+1796838367.485095: wlan1 (phy #1): scan finished: 2412 2417 2422 2427 2432 2437 2442 2447 2452 2457 2462 2467 2472 2484 5180 5200 5220 5240 5260 5280 5300 5320 5500 5520 5540 5560 5580 5600 5620 5640 5660 5680 5700 5745 5765 5785 5805 5825, ""
+
+## WEXT compat shim (present only with CONFIG_CFG80211_WEXT)
+$ cat /proc/net/wireless 2>/dev/null || echo '(no /proc/net/wireless)'
+Inter-| sta-|   Quality        |   Discarded packets               | Missed | WE
+ face | tus | link level noise |  nwid  crypt   frag  retry   misc | beacon | 22
+$ iwconfig 2>/dev/null | head -20 || echo '(no iwconfig)'
+wlan0     IEEE 802.11  ESSID:off/any
+          Mode:Managed  Access Point: Not-Associated   Tx-Power=20 dBm
+          Retry short limit:7   RTS thr:off   Fragment thr:off
+          Encryption key:off
+          Power Management:off
+
+wlan1     IEEE 802.11  ESSID:off/any
+          Mode:Managed  Access Point: Not-Associated   Tx-Power=20 dBm
+          Retry short limit:7   RTS thr:off   Fragment thr:off
+          Encryption key:off
+          Power Management:off
+
+wlan2     IEEE 802.11  ESSID:off/any
+          Mode:Managed  Access Point: Not-Associated   Tx-Power=20 dBm
+          Retry short limit:7   RTS thr:off   Fragment thr:off
+          Encryption key:off
+          Power Management:off
+

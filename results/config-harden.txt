@@ -1,0 +1,58 @@
+### rfkill: block then unblock the radio (soft block)
+$ rfkill list
+0: phy0: Wireless LAN
+	Soft blocked: no
+	Hard blocked: no
+1: phy1: Wireless LAN
+	Soft blocked: no
+	Hard blocked: no
+2: phy2: Wireless LAN
+	Soft blocked: no
+	Hard blocked: no
+$ rfkill block wlan
+$ rfkill list wifi
+0: phy0: Wireless LAN
+	Soft blocked: yes
+	Hard blocked: no
+1: phy1: Wireless LAN
+	Soft blocked: yes
+	Hard blocked: no
+2: phy2: Wireless LAN
+	Soft blocked: yes
+	Hard blocked: no
+$ rfkill unblock wlan
+$ rfkill list wifi
+0: phy0: Wireless LAN
+	Soft blocked: no
+	Hard blocked: no
+1: phy1: Wireless LAN
+	Soft blocked: no
+	Hard blocked: no
+2: phy2: Wireless LAN
+	Soft blocked: no
+	Hard blocked: no
+
+### regulatory domain: request FR and re-read. The lab kernel enforces
+### CONFIG_CFG80211_REQUIRE_SIGNED_REGDB (it loads a compiled-in X.509
+### cert, below). Normally 'iw reg set FR' applies (country FR DFS-ETSI);
+### on some VM boots the regulatory.db firmware load races and is
+### rejected, and the domain stays world (00) - a VM artifact, not a
+### real-host behaviour. (actual TX-power enforcement: not on hwsim.)
+$ iw reg get | grep -m1 country
+country 00: DFS-UNSET
+$ iw reg set FR
+$ iw reg get | grep -m1 country
+country FR: DFS-ETSI
+$ dmesg | grep -iE "regulatory.db|regulatory database" | tail -2
+[    1.977562] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+
+### MAC randomization: change wlan2's address and verify
+$ sh -c cat /sys/class/net/wlan2/address
+02:00:00:00:02:00
+$ ip link set wlan2 down
+$ ip link set wlan2 address 02:00:de:ad:be:ef
+$ sh -c cat /sys/class/net/wlan2/address
+02:00:de:ad:be:ef
+$ ip link set wlan2 up
+### wpa_supplicant mac_addr / NM wifi.cloned-mac-address /
+### iwd AddressRandomization drive this per-connection (Ch.13)

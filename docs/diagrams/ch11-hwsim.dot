@@ -1,0 +1,30 @@
+// Figure 11.2: mac80211_hwsim and wmediumd - virtual radios and a modelled
+// medium, all in software.
+digraph hwsim {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"];
+  node [fontname="DejaVu Sans", fontsize=9, shape=box,
+        style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5",
+        penwidth=1.1, margin="0.14,0.06"];
+  edge [fontname="DejaVu Sans", fontsize=8, color="#4a6fa5", arrowsize=0.7];
+
+  subgraph cluster_us { label="user space"; style="rounded,dashed";
+    color="#4a6fa5";
+    ap[label="hostapd\n(wlan0)", fillcolor="#fff4e0", color="#b5852b"];
+    sta[label="wpa_supplicant / iwd\n(wlan1)", fillcolor="#fff4e0",
+        color="#b5852b"];
+    wm[label="wmediumd (optional)\npath-loss / SNR model",
+       fillcolor="#e6f4e6", color="#4a8a4a", width=3.4];
+  }
+  subgraph cluster_k { label="kernel"; style="rounded,dashed"; color="#4a6fa5";
+    mac[label="mac80211", width=4.6];
+    hw[label="mac80211_hwsim  (radios=N)\nphy0 phy1 ... phyN-1", width=4.6,
+       fillcolor="#e6f4e6", color="#4a8a4a"];
+  }
+
+  ap->mac; sta->mac; mac->hw [dir=both, label="ieee80211_ops"];
+  hw->hw [label="default: every frame to every\nradio on the channel"];
+  hw->wm [dir=both, style=dashed,
+          label="HWSIM_CMD_FRAME over\ngeneric netlink (MAC80211_HWSIM)"];
+  wm->wm [label="apply loss/signal,\nthen inject back"];
+}

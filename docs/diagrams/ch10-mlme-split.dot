@@ -1,0 +1,28 @@
+// Figure: where the 802.11 MLME runs - in mac80211 vs in user space.
+digraph mlme {
+  rankdir=LR;
+  graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled",
+         fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.14,0.06"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+
+  subgraph cluster_us { label="User space (supplicant/hostapd)";
+    style="rounded,dashed"; color="#4a8a4a";
+    sae[label="SAE / OWE / FILS\nauth exchange", fillcolor="#e6f4e6", color="#4a8a4a"];
+    eap[label="802.1X / EAP\n4-way handshake keys", fillcolor="#e6f4e6", color="#4a8a4a"];
+    sme2[label="SME: pick BSS, decide\nauth/assoc (SME-in-userspace)", fillcolor="#e6f4e6", color="#4a8a4a"];
+  }
+
+  subgraph cluster_k { label="Kernel";
+    style="rounded,dashed"; color="#4a6fa5";
+    macmlme[label="mac80211 MLME (mlme.c)\nauth/assoc state machine,\nbeacon loss, CSA, SMPS\n(SoftMAC managed mode)"];
+    cfgsme[label="cfg80211 SME (sme.c)\nfor FullMAC / CMD_CONNECT"];
+    fw[label="FullMAC firmware MLME", fillcolor="#fff4e0", color="#b5852b"];
+  }
+
+  sme2->macmlme[label="CMD_AUTHENTICATE /\nASSOCIATE"];
+  sme2->cfgsme[label="CMD_CONNECT"];
+  sae->macmlme[label="EXTERNAL_AUTH"];
+  eap->macmlme[label="CONTROL_PORT_FRAME\n(EAPOL)"];
+  cfgsme->fw[style=dashed];
+}

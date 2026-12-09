@@ -1,0 +1,41 @@
+// Figure: the mac80211 TX/RX data path and the 802.11<->802.3 conversion.
+digraph dp {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled",
+         fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.14,0.06"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  newrank=true;
+
+  stack[label="IP stack / socket  (skb, 802.3 Ethernet frame)",
+        fillcolor="#e6f4e6", color="#4a8a4a", width=5.6];
+
+  subgraph cluster_tx { label="TX  (ieee80211_subif_start_xmit -> ieee80211_xmit)";
+    style="rounded,dashed"; color="#b5852b";
+    tx1[label="802.3 -> 802.11 encap\n(ieee80211_build_hdr, QoS, A-MSDU)"];
+    txq[label="TXQ / FQ-CoDel + AQL\n(airtime fairness)"];
+    tx2[label="rate control (minstrel_ht)\nseq nums, fragmentation"];
+    tx3[label="crypto: HW offload or sw\n(wpa.c: CCMP/GCMP/TKIP)"];
+    tx4[label="aggregation (A-MPDU / BA)"];
+    tx1->txq->tx2->tx3->tx4;
+  }
+
+  subgraph cluster_rx { label="RX  (ieee80211_rx -> ieee80211_rx_handlers)";
+    style="rounded,dashed"; color="#7a5aa5";
+    rx1[label="decrypt, defrag, dup/seq check"];
+    rx2[label="BA reorder buffer (agg-rx.c)"];
+    rx3[label="802.11 -> 802.3 decap\n(ieee80211_data_to_8023,\namsdu_to_8023s)"];
+    rx1->rx2->rx3;
+  }
+
+  drv[label="driver  (ieee80211_ops .tx / rx callback)",
+      fillcolor="#fff4e0", color="#b5852b", width=5.6];
+  radio[label="radio / hwsim medium", fillcolor="#fff4e0", color="#b5852b"];
+
+  stack->tx1[label="xmit"];
+  tx4->drv[label="PPDU frames"];
+  drv->radio;
+  radio->drv[dir=back];
+  drv->rx1[label="ieee80211_rx_irqsafe"];
+  rx3->stack[label="netif_receive_skb"];
+}

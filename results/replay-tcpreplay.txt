@@ -1,0 +1,21 @@
+## carve just the management frames to replay (beacons+deauth)
+$ editcap -F pcap /tmp/wifi/lab-wifi.pcap /tmp/wifi/mgmt.pcap
+$ tshark -r '/tmp/wifi/lab-wifi.pcap' -Y 'wlan.fc.type==0' -w '/tmp/wifi/mgmt.pcap' 2>/dev/null; capinfos -c '/tmp/wifi/mgmt.pcap' 2>/dev/null | head -3
+File name:           /tmp/wifi/mgmt.pcap
+Number of packets:   244
+
+## observe on mon1 while tcpreplay re-sends the frames out mon0
+## (the live AP is stopped, so mon1 hears only what tcpreplay injects)
+$ tcpreplay -i mon0 --topspeed /tmp/wifi/mgmt.pcap
+Warning in sendpacket.c:sendpacket_open_pf() line 1049:
+Unsupported physical layer type 0x0323 on mon0.  Maybe it works, maybe it won't.  See tickets #123/318
+
+Fatal Error in get.c:get_l2len_protocol() line 442:
+ Unable to process unsupported DLT type: 802.11 plus radiotap header (0x7f)
+[exit status 255]
+
+## frames mon1 heard during the tcpreplay window
+## (0 confirms tcpreplay cannot inject a DLT-127 radiotap capture;
+##  use the scapy path below, or aireplay-ng, for 802.11 replay)
+$ tshark -r '/tmp/wifi/replay-seen.pcapng' -T fields -e wlan.fc.type_subtype -e wlan.sa 2>/dev/null | sort | uniq -c | sort -rn | head; echo '[frames seen: '$(tshark -r '/tmp/wifi/replay-seen.pcapng' 2>/dev/null | wc -l)']'
+[frames seen: 0]

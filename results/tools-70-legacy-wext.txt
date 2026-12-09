@@ -1,0 +1,114 @@
+### iwconfig: the WEXT view of the interfaces
+$ iwconfig
+lo        no wireless extensions.
+
+hwsim0    no wireless extensions.
+
+wlan0     IEEE 802.11  ESSID:off/any
+          Mode:Managed  Access Point: Not-Associated   Tx-Power=20 dBm
+          Retry short limit:7   RTS thr:off   Fragment thr:off
+          Encryption key:off
+          Power Management:off
+
+wlan1     IEEE 802.11  ESSID:off/any
+          Mode:Managed  Access Point: Not-Associated   Tx-Power=20 dBm
+          Retry short limit:7   RTS thr:off   Fragment thr:off
+          Encryption key:off
+          Power Management:off
+
+$ iwconfig wlan0
+wlan0     IEEE 802.11  ESSID:off/any
+          Mode:Managed  Access Point: Not-Associated   Tx-Power=20 dBm
+          Retry short limit:7   RTS thr:off   Fragment thr:off
+          Encryption key:off
+          Power Management:off
+
+
+### legacy -> modern equivalents
+# iwconfig wlan0            ->  iw dev wlan0 link / iw dev wlan0 info
+$ iw dev wlan0 info
+Interface wlan0
+	ifindex 2
+	wdev 0x1
+	addr 02:00:00:00:00:00
+	type managed
+	wiphy 0
+	txpower 20.00 dBm
+	multicast TXQ:
+		qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+		0	0	0	0	0	0	0	0		0
+
+# iwlist wlan0 scan        ->  iw dev wlan0 scan
+$ iwlist wlan1 scanning
+wlan1     Scan completed :
+          Cell 01 - Address: 02:00:00:00:00:00
+                    Channel:6
+                    Frequency:2.437 GHz (Channel 6)
+                    Quality=70/70  Signal level=-30 dBm
+                    Encryption key:on
+                    ESSID:"lab-legacy"
+                    Bit Rates:1 Mb/s; 2 Mb/s; 5.5 Mb/s; 11 Mb/s; 6 Mb/s
+                              9 Mb/s; 12 Mb/s; 18 Mb/s
+                    Bit Rates:24 Mb/s; 36 Mb/s; 48 Mb/s; 54 Mb/s
+                    Mode:Master
+                    Extra:tsf=000000000027eaff
+                    Extra: Last beacon: 39ms ago
+                    IE: Unknown: 000A6C61622D6C6567616379
+                    IE: Unknown: 010882848B960C121824
+                    IE: Unknown: 030106
+                    IE: Unknown: 2A0104
+                    IE: Unknown: 32043048606C
+                    IE: IEEE 802.11i/WPA2 Version 1
+                        Group Cipher : CCMP
+                        Pairwise Ciphers (1) : CCMP
+                        Authentication Suites (1) : PSK
+                    IE: Unknown: 3B025100
+                    IE: Unknown: 2D1A0C001BFFFF000000000000000000000100000000000000000000
+                    IE: Unknown: 3D1606000000000000000000000000000000000000000000
+                    IE: Unknown: 7F080400400200000040
+                    IE: Unknown: DD180050F2020101010003A4000027A4000042435E0062322F00
+
+
+# iwlist wlan0 channel     ->  iw dev wlan0 info ; iw phy phy0 channels
+$ iwlist wlan1 channel | sed -n "1,8p"
+wlan1     32 channels in total; available frequencies :
+          Channel 01 : 2.412 GHz
+          Channel 02 : 2.417 GHz
+          Channel 03 : 2.422 GHz
+          Channel 04 : 2.427 GHz
+          Channel 05 : 2.432 GHz
+          Channel 06 : 2.437 GHz
+          Channel 07 : 2.442 GHz
+
+# iwlist wlan0 frequency/rate/txpower
+$ iwlist wlan1 frequency | sed -n "1,6p"
+wlan1     32 channels in total; available frequencies :
+          Channel 01 : 2.412 GHz
+          Channel 02 : 2.417 GHz
+          Channel 03 : 2.422 GHz
+          Channel 04 : 2.427 GHz
+          Channel 05 : 2.432 GHz
+
+### iwspy and iwpriv are effectively dead on nl80211 drivers
+$ iwspy wlan0
+wlan0     Interface doesn't support wireless statistic collection
+
+[exit status 255]
+$ iwpriv wlan0
+wlan0     no private ioctls.
+
+
+### set channel: WEXT 'iwconfig channel' vs modern 'iw set channel'
+# changing type/channel needs the interface down first
+$ ip link set wlan1 down
+$ iw dev wlan1 set type monitor
+$ ip link set wlan1 up
+$ iw dev wlan1 set channel 1
+$ iwconfig wlan1
+wlan1     IEEE 802.11  Mode:Monitor  Frequency:2.412 GHz  Tx-Power=20 dBm
+          Retry short limit:7   RTS thr:off   Fragment thr:off
+          Power Management:off
+
+$ ip link set wlan1 down
+$ iw dev wlan1 set type managed
+$ ip link set wlan1 up

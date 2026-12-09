@@ -1,0 +1,135 @@
+## FreeRADIUS version and the EAP/MSCHAP modules it loaded
+$ freeradius -v
+radiusd: FreeRADIUS Version 3.2.7, for host x86_64-pc-linux-gnu, built on Dec  1 2026 at 07:38:39
+FreeRADIUS Version 3.2.7
+Copyright (C) 1999-2023 The FreeRADIUS server project and contributors
+There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE
+You may redistribute copies of FreeRADIUS under the terms of the
+GNU General Public License
+For more information about these matters, see the file named COPYRIGHT
+
+## start FreeRADIUS in full debug (radiusd -X) in the background
+[FreeRADIUS: 1 ready]
+
+## PAP sanity check with radtest: an Access-Request -> Access-Accept
+$ radtest bob test 127.0.0.1 0 testing123
+Sent Access-Request Id 55 from 0.0.0.0:47367 to 127.0.0.1:1812 length 73
+	User-Name = "bob"
+	User-Password = "test"
+	NAS-IP-Address = 127.0.0.1
+	NAS-Port = 0
+	Message-Authenticator = 0x00
+	Cleartext-Password = "test"
+Received Access-Accept Id 55 from 127.0.0.1:1812 to 127.0.0.1:47367 length 38
+	Message-Authenticator = 0xf2aa92905990572bfe00fe4379436229
+
+## hostapd configured to use the RADIUS server (not its own EAP server):
+$ grep -E 'auth_server|ieee8021x|key_mgmt|nas_identifier' /tmp/wifi/hostapd-radius.conf
+wpa_key_mgmt=WPA-EAP
+ieee8021x=1
+nas_identifier=lab-ap
+auth_server_addr=127.0.0.1
+auth_server_port=1812
+auth_server_shared_secret=testing123
+[station associated via RADIUS-backed PEAP-MSCHAPv2]
+
+## station: negotiated key_mgmt and EAP result
+$ wpa_cli -i wlan1 status | grep -E 'wpa_state|key_mgmt|EAP|pairwise|Selected'
+pairwise_cipher=CCMP
+key_mgmt=WPA2/IEEE 802.1X/EAP
+wpa_state=COMPLETED
+EAP state=SUCCESS
+selectedMethod=25 (EAP-PEAP)
+EAP TLS cipher=ECDHE-RSA-AES256-GCM-SHA384
+EAP-PEAPv0 Phase2 method=MSCHAPV2
+
+## supplicant TLS/EAP trace (server-cert validation):
+$ grep -aE 'CTRL-EVENT-EAP-PEER-CERT|CTRL-EVENT-EAP|SSL: SSL3 alert|EAP-PEAP|Phase 2|CTRL-EVENT-CONNECTED' /tmp/wifi/wpas-radius.log | head -15
+wlan1: CTRL-EVENT-EAP-STARTED EAP authentication started
+wlan1: CTRL-EVENT-EAP-PROPOSED-METHOD vendor=0 method=25
+wlan1: CTRL-EVENT-EAP-METHOD EAP vendor 0 method 25 (PEAP) selected
+EAP-PEAP: Start (server ver=0, own ver=1)
+EAP-PEAP: Using PEAP version 0
+wlan1: CTRL-EVENT-EAP-PEER-CERT depth=1 subject='/O=Wi-Fi Lab TEST/CN=Wi-Fi Lab Test CA' hash=786067b1e27bdfa59b678f6649dabdd4762d6e835252e52725cba5442a4482c3
+wlan1: CTRL-EVENT-EAP-PEER-CERT depth=0 subject='/O=Wi-Fi Lab TEST/CN=radius.lab.example' hash=9cc7306a9a62c43c8c344d97a5cb34c76a1f08ad605b6ac4f3b8936150f39f5c
+wlan1: CTRL-EVENT-EAP-PEER-ALT depth=0 DNS:radius.lab.example
+EAP-PEAP: TLS done, proceed to Phase 2
+EAP-PEAP: using label 'client EAP encryption' in key derivation
+EAP-PEAP: Derived key - hexdump(len=64): [REMOVED]
+EAP-PEAP: Derived EMSK - hexdump(len=64): [REMOVED]
+EAP-PEAP: Derived Session-Id - hexdump(len=65): 19 c1 89 a2 fc 25 d3 2e 56 44 29 35 b9 b3 d1 ea c5 66 36 bc c0 35 7d 54 5b 55 a1 20 47 0f 55 9f 49 19 6c 90 2f b8 af e6 da 54 55 85 39 5a 9a b8 1f 3f d7 bb c5 ee c2 c9 5e f6 22 10 b5 08 bc 5b ed
+EAP-PEAP: received 34 bytes encrypted data for Phase 2
+EAP-PEAP: Decrypted Phase 2 EAP - hexdump(len=5): 01 02 00 05 01
+
+## the RADIUS exchange as FreeRADIUS saw it (radiusd -X):
+$ grep -aE 'Received Access-Request|Sent Access-(Challenge|Accept|Reject)|Login OK|Auth-Type|^\(.*\) (Login|Sent|Received)' /tmp/wifi/radiusd.log | head -20
+ # Creating Auth-Type = mschap
+ # Creating Auth-Type = eap
+ # Creating Auth-Type = PAP
+ # Creating Auth-Type = CHAP
+ # Creating Auth-Type = MS-CHAP
+ # Creating Auth-Type = digest
+Compiling Auth-Type PAP for attr Auth-Type
+Compiling Auth-Type CHAP for attr Auth-Type
+Compiling Auth-Type MS-CHAP for attr Auth-Type
+Compiling Post-Auth-Type REJECT for attr Post-Auth-Type
+Compiling Auth-Type PAP for attr Auth-Type
+Compiling Auth-Type CHAP for attr Auth-Type
+Compiling Auth-Type MS-CHAP for attr Auth-Type
+Compiling Post-Auth-Type REJECT for attr Post-Auth-Type
+Compiling Post-Auth-Type Challenge for attr Post-Auth-Type
+Compiling Post-Auth-Type Client-Lost for attr Post-Auth-Type
+(0) Received Access-Request Id 55 from 127.0.0.1:47367 to 127.0.0.1:1812 length 73
+(0) Found Auth-Type = PAP
+(0)   Auth-Type PAP {
+(0)   } # Auth-Type PAP = ok
+
+## key attributes in the final Access-Accept (EAP MSK -> MS-MPPE keys):
+$ grep -aE 'User-Name|EAP-Message|Message-Authenticator|MS-MPPE-Recv-Key|MS-MPPE-Send-Key|EAP-Session-Id|Access-Accept' /tmp/wifi/radiusd.log | tail -25
+(12)         if (&User-Name =~ /\.\./ )  -> FALSE
+(12)         if ((&User-Name =~ /@/) && (&User-Name !~ /@(.+)\.(.+)$/))  {
+(12)         if ((&User-Name =~ /@/) && (&User-Name !~ /@(.+)\.(.+)$/))   -> FALSE
+(12)         if (&User-Name =~ /\.$/)  {
+(12)         if (&User-Name =~ /\.$/)   -> FALSE
+(12)         if (&User-Name =~ /@\./)  {
+(12)         if (&User-Name =~ /@\./)   -> FALSE
+(12)       } # if (&User-Name)  = notfound
+(12) suffix: No '@' in User-Name = "anonymous", looking up realm NULL
+(12)     if (session-state:User-Name && reply:User-Name && request:User-Name && (reply:User-Name == request:User-Name)) {
+(12)     if (session-state:User-Name && reply:User-Name && request:User-Name && (reply:User-Name == request:User-Name))  -> FALSE
+(12)       if (&reply:EAP-Message && &reply:Reply-Message) {
+(12)       if (&reply:EAP-Message && &reply:Reply-Message)  -> FALSE
+(12)     if (EAP-Key-Name && &reply:EAP-Session-Id) {
+(12)     if (EAP-Key-Name && &reply:EAP-Session-Id)  -> FALSE
+(12) Sent Access-Accept Id 11 from 127.0.0.1:1812 to 127.0.0.1:53992 length 177
+(12)   MS-MPPE-Recv-Key = 0xddf0ed45da67fb4d1c953e580eb9d6b1875eac197dae3da22e87e525e9e85e8a
+(12)   MS-MPPE-Send-Key = 0x1c681c29140b49303975076adbc92233516ed4caf1dbd40f88f25f52a086bbc1
+(12)   EAP-Message = 0x03060004
+(12)   Message-Authenticator = 0x00000000000000000000000000000000
+(12)   User-Name = "anonymous"
+(13)   User-Name = "anonymous"
+(13)           EXPAND %{md5:%{User-Name},%{Acct-Session-ID},%{%{NAS-IPv6-Address}:-%{NAS-IP-Address}},%{NAS-Identifier},%{NAS-Port-ID},%{NAS-Port}}
+(13) suffix: No '@' in User-Name = "anonymous", looking up realm NULL
+(13) attr_filter.accounting_response: EXPAND %{User-Name}
+
+## hostapd turning the RADIUS MSK into the PMK for the 4-way handshake:
+$ grep -aE 'MPPE|PMK|RADIUS.*Access-Accept|Received RADIUS packet|EAP-Success|authorizing port|WPA: .*PTK entering' /tmp/wifi/hostapd-radius.log | head -18
+wlan0: STA 00:00:00:00:00:00 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.04 sec
+WPA: 02:00:00:00:01:00 WPA_PTK entering state INITIALIZE
+WPA: 02:00:00:00:01:00 WPA_PTK entering state AUTHENTICATION
+WPA: 02:00:00:00:01:00 WPA_PTK entering state AUTHENTICATION2
+wlan0: STA 02:00:00:00:01:00 IEEE 802.1X: unauthorizing port
+wlan0: STA 02:00:00:00:01:00 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+wlan0: STA 02:00:00:00:01:00 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+wlan0: STA 02:00:00:00:01:00 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+wlan0: STA 02:00:00:00:01:00 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+wlan0: STA 02:00:00:00:01:00 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+wlan0: STA 02:00:00:00:01:00 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+wlan0: STA 02:00:00:00:01:00 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+wlan0: STA 02:00:00:00:01:00 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+wlan0: STA 02:00:00:00:01:00 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+wlan0: STA 02:00:00:00:01:00 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+RADIUS message: code=2 (Access-Accept) identifier=11 length=177
+wlan0: STA 02:00:00:00:01:00 RADIUS: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+MS-MPPE-Send-Key - hexdump(len=32): [REMOVED]

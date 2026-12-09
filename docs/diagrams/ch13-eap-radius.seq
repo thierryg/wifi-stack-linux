@@ -1,0 +1,25 @@
+title: Enterprise 802.1X: EAPOL to the AP, EAP over RADIUS to the server, MSK to PMK
+participant STA "Supplicant\n(wpa_supplicant/iwd)" host
+participant AP "Authenticator\n(AP / hostapd)" ctrl
+participant RAD "RADIUS server\n(FreeRADIUS)" peer
+participant DB "Identity store\n(LDAP/SQL/AD)" peer
+STA -> AP : 802.11 Open-System auth + Assoc (RSNE: AKM=802.1X)
+note AP : controlled port BLOCKED - only EAPOL passes
+AP -> STA : EAP-Request/Identity
+STA -> AP : EAP-Response/Identity (anonymous@realm)
+AP -> RAD : RADIUS Access-Request [EAP-Message, Message-Authenticator]
+RAD --> AP : Access-Challenge [EAP-Request: start TLS]
+AP --> STA : EAP-Request (method: PEAP/TTLS/TLS)
+note STA : TLS tunnel; server cert validated against ca_cert
+STA -> RAD : inner auth through the tunnel (MSCHAPv2 / client cert)
+RAD -> DB : verify credential (bind / query / ntlm_auth / Kerberos in AD)
+DB --> RAD : OK
+RAD --> AP : Access-Accept [EAP-Success, MS-MPPE-Recv-Key, MS-MPPE-Send-Key]
+note AP : MSK (>=64 B) from MS-MPPE keys -> PMK = first 256 bits
+AP --> STA : EAP-Success
+phase : 4-way handshake uses the per-session PMK (Chapter 9)
+AP -> STA : EAPOL-Key (ANonce)
+STA -> AP : EAPOL-Key (SNonce, MIC)
+AP -> STA : EAPOL-Key (install PTK/GTK, MIC)
+STA -> AP : EAPOL-Key (ACK)
+note AP : controlled port OPEN - encrypted data flows

@@ -1,0 +1,61 @@
+## two monitor vifs on their own radios, both tuned to channel 6
+[wifi_monitor: mon0 on phy2]
+[wifi_monitor: mon1 on phy3]
+$ ip link set wlan2 down
+$ ip link set wlan3 down
+$ iw dev mon0 set channel 6
+$ iw dev mon1 set channel 6
+$ iw dev mon0 info
+Interface mon0
+	ifindex 7
+	wdev 0x200000002
+	addr 02:00:00:00:02:00
+	type monitor
+	wiphy 2
+	channel 6 (2437 MHz), width: 20 MHz (no HT), center1: 2437 MHz
+	txpower 20.00 dBm
+
+## start a WPA2 AP on wlan0 with a control interface (for hostapd_cli)
+$ hostapd_cli -i wlan0 -p /run/hostapd status | grep -E 'state|channel|ssid'
+state=ENABLED
+channel=6
+edmg_channel=0
+secondary_channel=0
+bssid[0]=02:00:00:00:00:00
+ssid[0]=lab-cap
+
+## start the capture (tcpdump -> pcap, dumpcap -> pcapng) on mon0
+## station associates (Open-System auth, assoc, WPA2 4-way handshake)
+[wifi_sta: wlan1 associated to 'lab-cap' (wpa2)]
+[station MAC: 02:00:00:00:01:00]
+
+## a scan from the station (probe request / probe response)
+## AP-side deauth with hostapd_cli: forces a fresh 4-way handshake
+$ hostapd_cli -i wlan0 -p /run/hostapd deauthenticate 02:00:00:00:01:00
+OK
+
+## capinfos: what tcpdump recorded (DLT, count, duration, link type)
+$ capinfos -c -s -d -u -E /tmp/wifi/lab-wifi.pcap
+File name:           /tmp/wifi/lab-wifi.pcap
+File encapsulation:  IEEE 802.11 plus radiotap radio header
+Number of packets:   338
+File size:           63 kB
+Data size:           58 kB
+Capture duration:    22.937601 seconds
+## dumpcap wrote pcapng (ring buffers add -b files:N -b filesize:K)
+$ capinfos -c -t /tmp/wifi/lab-wifi.pcapng
+File name:           /tmp/wifi/lab-wifi.pcapng
+File type:           Wireshark/... - pcapng
+Number of packets:   343
+
+## injection self-test: aireplay-ng --test on mon0 against the live AP
+$ timeout 15 aireplay-ng --test mon0
+17:55:29  Trying broadcast probe requests...
+17:55:29  Injection is working!
+17:55:31  Found 1 AP
+
+17:55:31  Trying directed probe requests...
+17:55:31  02:00:00:00:00:00 - channel: 6 - 'lab-cap'
+ 0/ 1:   0% 1/ 1: 100% 1/ 2:  50% 2/ 2: 100% 2/ 3:  66% 3/ 3: 100% 3/ 4:  75% 4/ 4: 100% 4/ 5:  80% 5/ 5: 100% 5/ 6:  83% 6/ 6: 100% 6/ 7:  85% 7/ 7: 100% 7/ 8:  87% 8/ 8: 100% 8/ 9:  88% 9/ 9: 100% 9/10:  90%10/10: 100%10/11:  90%11/11: 100%11/12:  91%12/12: 100%12/13:  92%13/13: 100%13/14:  92%14/14: 100%14/15:  93%15/15: 100%15/16:  93%16/16: 100%16/17:  94%17/17: 100%17/18:  94%18/18: 100%18/19:  94%19/19: 100%19/20:  95%20/20: 100%20/21:  95%21/21: 100%21/22:  95%22/22: 100%22/23:  95%23/23: 100%23/24:  95%24/24: 100%24/25:  96%25/25: 100%25/26:  96%26/26: 100%26/27:  96%27/27: 100%27/28:  96%28/28: 100%28/29:  96%29/29: 100%29/30:  96%30/30: 100%17:55:31  Ping (min/avg/max): 0.072ms/0.408ms/0.441ms Power: -29.00
+17:55:31  30/30: 100%
+

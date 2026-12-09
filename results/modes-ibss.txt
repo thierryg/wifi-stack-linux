@@ -1,0 +1,27 @@
+### Ad-hoc / IBSS (NL80211_IFTYPE_ADHOC): no AP, peers join a cell
+$ iw dev wlan0 set type ibss
+$ iw dev wlan0 ibss join lab-ibss 2412 HT20
+$ iw dev wlan1 set type ibss
+$ iw dev wlan1 ibss join lab-ibss 2412 HT20
+
+### wait for the two stations to find each other, then verify
+$ iw dev wlan0 info
+Interface wlan0
+	ifindex 2
+	wdev 0x1
+	addr 02:00:00:00:00:00
+	ssid lab-ibss
+	type IBSS
+	wiphy 0
+	channel 1 (2412 MHz), width: 20 MHz, center1: 2412 MHz
+	txpower 20.00 dBm
+	multicast TXQ:
+		qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+		0	0	6	0	0	0	0	624		6
+$ iw dev wlan0 link
+Joined IBSS 72:3b:aa:5f:3f:7a (on wlan0)
+	SSID: lab-ibss
+	freq: 2412.0
+$ iw dev wlan0 station dump
+$ iw dev wlan0 ibss leave
+$ iw dev wlan1 ibss leave

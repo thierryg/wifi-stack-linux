@@ -1,0 +1,67 @@
+## iwd - service net.connman.iwd (ELL-based, kernel-offload supplicant)
+[wifi_sta_iwd: iwd started (pid 150)]
+$ busctl --system list | grep -i iwd || echo '(net.connman.iwd not on bus)'
+net.connman.iwd                  - -       -    (activatable) -    -       -
+$ busctl --system tree net.connman.iwd 2>&1 | head -40
+Failed to introspect object / of service net.connman.iwd: Launch helper exited with unknown return code 1
+No objects discovered.
+
+## wpa_supplicant - service fi.w1.wpa_supplicant1 (-u D-Bus mode)
+$ busctl --system introspect fi.w1.wpa_supplicant1 /fi/w1/wpa_supplicant1 | grep -E 'interface -|CreateInterface|Get|Scan|property' | head -25
+fi.w1.wpa_supplicant1               interface -         -                                                                                                                                                                -
+.CreateInterface                    method    a{sv}     o                                                                                                                                                                -
+.GetInterface                       method    s         o                                                                                                                                                                -
+.Capabilities                       property  as        10 "ap" "ibss-rsn" "p2p" "interworking" "pmf" "mesh" "ft" "sha384" "owe" "suiteb192"                                                                             emits-change
+.DebugLevel                         property  s         "info"                                                                                                                                                           emits-change writable
+.DebugShowKeys                      property  b         false                                                                                                                                                            emits-change writable
+.DebugTimestamp                     property  b         false                                                                                                                                                            emits-change writable
+.EapMethods                         property  as        22 "MD5" "TLS" "WFA-UNAUTH-TLS" "MSCHAPV2" "PEAP" "TTLS" "GTC" "OTP" "SIM" "LEAP" "PSK" "AKA" "AKA\'" "FAST" "PAX" "SAKE" "GPSK" "WSC" "IKEV2" "TNC" "PWD" "EKE" emits-change
+.Interfaces                         property  ao        0                                                                                                                                                                emits-change
+.WFDIEs                             property  ay        0                                                                                                                                                                emits-change writable
+org.freedesktop.DBus.Introspectable interface -         -                                                                                                                                                                -
+org.freedesktop.DBus.Properties     interface -         -                                                                                                                                                                -
+.Get                                method    ss        v                                                                                                                                                                -
+.GetAll                             method    s         a{sv}                                                                                                                                                            -
+
+## NetworkManager - org.freedesktop.NetworkManager (wifi device)
+[wifi_nm: NetworkManager started (pid 571)]
+$ busctl --system tree org.freedesktop.NetworkManager | head -40
+└─ /org
+  └─ /org/freedesktop
+    └─ /org/freedesktop/NetworkManager
+      ├─ /org/freedesktop/NetworkManager/ActiveConnection
+      │ └─ /org/freedesktop/NetworkManager/ActiveConnection/1
+      ├─ /org/freedesktop/NetworkManager/AgentManager
+      ├─ /org/freedesktop/NetworkManager/Devices
+      │ ├─ /org/freedesktop/NetworkManager/Devices/1
+      │ ├─ /org/freedesktop/NetworkManager/Devices/2
+      │ ├─ /org/freedesktop/NetworkManager/Devices/3
+      │ ├─ /org/freedesktop/NetworkManager/Devices/4
+      │ └─ /org/freedesktop/NetworkManager/Devices/5
+      ├─ /org/freedesktop/NetworkManager/DnsManager
+      ├─ /org/freedesktop/NetworkManager/IP4Config
+      │ ├─ /org/freedesktop/NetworkManager/IP4Config/1
+      │ ├─ /org/freedesktop/NetworkManager/IP4Config/2
+      │ ├─ /org/freedesktop/NetworkManager/IP4Config/3
+      │ ├─ /org/freedesktop/NetworkManager/IP4Config/4
+      │ └─ /org/freedesktop/NetworkManager/IP4Config/5
+      ├─ /org/freedesktop/NetworkManager/IP6Config
+      │ ├─ /org/freedesktop/NetworkManager/IP6Config/1
+      │ ├─ /org/freedesktop/NetworkManager/IP6Config/2
+      │ ├─ /org/freedesktop/NetworkManager/IP6Config/3
+      │ ├─ /org/freedesktop/NetworkManager/IP6Config/4
+      │ └─ /org/freedesktop/NetworkManager/IP6Config/5
+      └─ /org/freedesktop/NetworkManager/Settings
+        └─ /org/freedesktop/NetworkManager/Settings/1
+$ nmcli -t -f RUNNING,STATE,WIFI general status
+running:disconnected:enabled
+$ nmcli device status
+DEVICE         TYPE      STATE                   CONNECTION
+lo             loopback  connected (externally)  lo
+wlan0          wifi      disconnected            --
+wlan1          wifi      disconnected            --
+wlan2          wifi      disconnected            --
+p2p-dev-wlan0  wifi-p2p  disconnected            --
+p2p-dev-wlan1  wifi-p2p  disconnected            --
+p2p-dev-wlan2  wifi-p2p  disconnected            --
+hwsim0         unknown   unmanaged               --

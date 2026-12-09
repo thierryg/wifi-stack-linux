@@ -107,3 +107,127 @@ dt {
 }
 dd { margin: 0.1em 0 0 1.6em; }
 dd p { margin: 0.1em 0; }
+
+/* ------------------------------------------------------------------
+ * Tool reference cards (Annex B). Each card is a fenced div
+ * ::: {.refcard} ... ::: that pandoc renders as <div class="refcard">
+ * (it starts with an h2 title) holding one h2 title, a meta paragraph,
+ * a synopsis and grouped tables. Dense, two columns, one card per
+ * sheet; code blocks span both columns. Mirrors the Bluetooth edition.
+ * ------------------------------------------------------------------ */
+.refcard {
+  font-size: 8.5pt;
+  line-height: 1.28;
+  page-break-before: always;
+  break-before: page;
+  column-count: 2;
+  column-gap: 5mm;
+  column-fill: balance;
+  hyphens: manual;
+}
+.refcard.cont { page-break-before: auto; break-before: auto; margin-top: 5mm; }
+.refcard.wide { column-count: 1; }
+.refcard > h2 {
+  column-span: all;
+  font-size: 11.5pt;
+  color: #fff;
+  background: #2c4a75;
+  margin: 0 0 1.5mm 0;
+  padding: 1.2mm 2.5mm;
+  border-radius: 2px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.refcard > h2 + p {
+  column-span: all;
+  margin: 0 0 1.5mm 0;
+  padding: 1mm 2.5mm;
+  background: #eef3fa;
+  border-left: 3px solid #4a6fa5;
+  font-size: 8pt;
+}
+.refcard h3 {
+  font-size: 8.8pt;
+  color: #2c4a75;
+  margin: 1.2mm 0 0.4mm 0;
+  padding-bottom: 0.3mm;
+  border-bottom: 1px solid #c5d3e8;
+  break-after: avoid;
+  page-break-after: avoid;
+  break-inside: avoid;
+}
+.refcard p { margin: 0.6mm 0; }
+.refcard ul { margin: 0.6mm 0; padding-left: 4mm; }
+.refcard li { margin: 0.2mm 0; }
+.refcard table {
+  font-size: 7pt;
+  line-height: 1.16;
+  margin: 0.4mm 0 1mm 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  table-layout: auto;
+}
+.refcard th, .refcard td { padding: 0.2mm 1mm; }
+.refcard th { font-size: 7pt; }
+.refcard td:first-child { white-space: normal; word-break: normal; }
+.refcard td code, .refcard th code {
+  font-size: 0.96em;
+  background: none;
+  padding: 0;
+  color: #12305a;
+}
+.refcard td:first-child code { font-weight: bold; }
+.refcard pre {
+  column-span: all;
+  font-size: 6.8pt;
+  line-height: 1.2;
+  padding: 1mm 2mm;
+  margin: 0.8mm 0 1.4mm 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.refcard div.sourceCode { column-span: all; margin: 0; }
+/* a table or note that must use the full card width */
+.refcard div.span, .refcard .span { column-span: all; }
+/* status badges: [current]{.ok} [deprecated]{.dep} [removed]{.rm}
+ * [not packaged / testing]{.tst} [authorized testing only]{.warn} */
+span.ok, span.dep, span.rm, span.tst, span.warn {
+  font-size: 0.86em;
+  font-weight: bold;
+  padding: 0 0.6mm;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+span.ok   { color: #1d5e20; background: #e3f2e1; }
+span.dep  { color: #7a4b00; background: #fdf0d5; }
+span.rm   { color: #8a1c1c; background: #f9dede; }
+span.tst  { color: #36417a; background: #e5e8f7; }
+span.warn { color: #fff;    background: #a12a2a; }
+/* recipes and pitfalls span both columns: a heading followed by a code
+ * block or a list, and the list itself */
+.refcard h3:has(+ pre), .refcard h3:has(+ div.sourceCode), .refcard h3:has(+ ul) {
+  column-span: all;
+}
+.refcard > ul { column-span: all; column-count: 2; column-gap: 5mm; }
+.refcard > ul > li { break-inside: avoid; }
+/* cards use the full sheet: narrower margins on their pages */
+@page refcard {
+  margin: 12mm 12mm 14mm 12mm;
+  @bottom-center {
+    content: counter(page) " / " counter(pages);
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 8pt;
+    color: #777;
+  }
+  @bottom-left {
+    content: "Wi-Fi and IEEE 802.11 on GNU/Linux - tool reference cards";
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 8pt;
+    color: #777;
+  }
+}
+.refcard { page: refcard; }
+/* long paths and calls must wrap inside narrow card columns: an element
+ * wider than the page makes Chrome shrink the whole document */
+.refcard td, .refcard th, .refcard td code { overflow-wrap: anywhere; }
+.refcard table { max-width: 100%; }

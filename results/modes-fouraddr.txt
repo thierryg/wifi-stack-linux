@@ -1,0 +1,129 @@
+### 4-address / WDS bridging and TDLS
+# (a) 4addr station: AP with wds_sta=1, STA in 4-address mode
+[wds AP on wlan0]
+$ iw dev wlan1 set 4addr on
+$ iw dev wlan1 info
+Interface wlan1
+	ifindex 3
+	wdev 0x100000001
+	addr 02:00:00:00:01:00
+	type managed
+	wiphy 1
+	txpower 20.00 dBm
+	multicast TXQ:
+		qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+		0	0	0	0	0	0	0	0		0
+	4addr: on
+$ iw dev wlan1 link
+Connected to 02:00:00:00:00:00 (on wlan1)
+	SSID: lab-wds
+	freq: 2437.0
+	RX: 711 bytes (10 packets)
+	TX: 645 bytes (7 packets)
+	signal: -30 dBm
+	rx bitrate: 1.0 MBit/s
+	tx bitrate: 11.0 MBit/s
+	bss flags: short-slot-time
+	dtim period: 2
+	beacon int: 100
+# on the AP, a 4addr client shows as a wds interface it created:
+$ iw dev
+phy#2
+	Interface wlan2
+		ifindex 4
+		wdev 0x200000001
+		addr 02:00:00:00:02:00
+		type managed
+		txpower 20.00 dBm
+		multicast TXQ:
+			qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+			0	0	0	0	0	0	0	0		0
+phy#1
+	Unnamed/non-netdev interface
+		wdev 0x100000002
+		addr 42:00:00:00:01:00
+		type P2P-device
+		txpower 20.00 dBm
+	Interface wlan1
+		ifindex 3
+		wdev 0x100000001
+		addr 02:00:00:00:01:00
+		ssid lab-wds
+		type managed
+		channel 6 (2437 MHz), width: 20 MHz, center1: 2437 MHz
+		txpower 20.00 dBm
+		multicast TXQ:
+			qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+			0	0	0	0	0	0	0	0		0
+		4addr: on
+phy#0
+	Interface wlan0.sta1
+		ifindex 6
+		wdev 0x2
+		addr 02:00:00:00:00:00
+		type AP/VLAN
+		txpower 20.00 dBm
+		4addr: on
+	Interface wlan0
+		ifindex 2
+		wdev 0x1
+		addr 02:00:00:00:00:00
+		ssid lab-wds
+		type AP
+		channel 6 (2437 MHz), width: 20 MHz, center1: 2437 MHz
+		txpower 20.00 dBm
+		multicast TXQ:
+			qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+			0	0	0	0	0	0	0	0		0
+
+# (b) TDLS: a second station on the same AP, then tdls_* between them
+$ wpa_cli -i wlan1 tdls_discover 02:00:00:00:02:00
+OK
+$ wpa_cli -i wlan1 tdls_setup 02:00:00:00:02:00
+OK
+$ wpa_cli -i wlan1 status
+bssid=02:00:00:00:00:00
+freq=2437
+ssid=lab-wds
+id=0
+mode=station
+wifi_generation=4
+pairwise_cipher=CCMP
+group_cipher=CCMP
+key_mgmt=WPA2-PSK
+wpa_state=COMPLETED
+p2p_device_address=42:00:00:00:01:00
+address=02:00:00:00:01:00
+uuid=572cf82f-c957-5653-9b16-b5cfb298abf1
+# TDLS peer info (empty if the link did not come up on hwsim):
+$ iw dev wlan1 station get 02:00:00:00:02:00
+Station 02:00:00:00:02:00 (on wlan1)
+	inactive time:	3070 ms
+	rx bytes:	0
+	rx packets:	0
+	tx bytes:	0
+	tx packets:	0
+	tx retries:	0
+	tx failed:	0
+	beacon loss:	0
+	beacon rx:	98
+	rx drop misc:	0
+	signal:  	0 dBm
+	signal avg:	0 dBm
+	beacon signal avg:	-30 dBm
+	tx duration:	0 us
+	rx duration:	0 us
+	authorized:	no
+	authenticated:	no
+	associated:	no
+	preamble:	long
+	WMM/WME:	no
+	MFP:		no
+	TDLS peer:	yes
+	DTIM period:	2
+	beacon interval:100
+	short slot time:yes
+	connected time:	3 seconds
+	associated at [boottime]:	0.000s
+	associated at:	1796839684319 ms
+	current time:	1796839703175 ms

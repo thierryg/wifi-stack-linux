@@ -1,0 +1,15 @@
+== Deauth of our OWN AP, and a monitor-mode detector catching it ==
+   (mirrors examples/shell/wifi-ids.sh deauth-flood signature)
+
+$ tcpdump -e -i mon0 'type mgt subtype deauth'   (5s window)
+$ aireplay-ng -0 20 -a 02:00:00:00:00:00 mon0   (deauth burst against OUR AP)
+17:55:56  Waiting for beacon frame (BSSID: 02:00:00:00:00:00) on channel -1
+NB: this attack is more effective when targeting
+a connected wireless client (-c <client's mac>).
+17:55:56  Sending DeAuth (code 7) to broadcast -- BSSID: [02:00:00:00:00:00]
+
+detector: observed 2725 deauthentication frames in ~5s
+ALERT  HIGH  deauth-flood  2725 frames/5s from 02:00:00:00:00:00 (threshold 10)
+
+MITIGATION: 802.11w/PMF (ieee80211w=2) makes these frames rejected;
+            WPA3 and 6 GHz require PMF (Chapter 18.10.8, 12).

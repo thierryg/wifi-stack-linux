@@ -1,0 +1,532 @@
+### enumerate radios and interfaces
+$ iw dev
+phy#1
+	Interface wlan1
+		ifindex 3
+		wdev 0x100000001
+		addr 02:00:00:00:01:00
+		type managed
+		txpower 20.00 dBm
+		multicast TXQ:
+			qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+			0	0	0	0	0	0	0	0		0
+phy#0
+	Interface wlan0
+		ifindex 2
+		wdev 0x1
+		addr 02:00:00:00:00:00
+		type managed
+		txpower 20.00 dBm
+		multicast TXQ:
+			qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+			0	0	0	0	0	0	0	0		0
+$ iw phy phy0 info | sed -n "1,40p"
+Wiphy phy0
+	wiphy index: 0
+	max # scan SSIDs: 4
+	max scan IEs length: 2095 bytes
+	max # sched scan SSIDs: 0
+	max # match sets: 0
+	Retry short limit: 7
+	Retry long limit: 4
+	Coverage class: 0 (up to 0m)
+	Device supports RSN-IBSS.
+	Device supports AP-side u-APSD.
+	Device supports T-DLS.
+	Supported Ciphers:
+		* WEP40 (00-0f-ac:1)
+		* WEP104 (00-0f-ac:5)
+		* TKIP (00-0f-ac:2)
+		* CCMP-128 (00-0f-ac:4)
+		* CCMP-256 (00-0f-ac:10)
+		* GCMP-128 (00-0f-ac:8)
+		* GCMP-256 (00-0f-ac:9)
+		* CMAC (00-0f-ac:6)
+		* CMAC-256 (00-0f-ac:13)
+		* GMAC-128 (00-0f-ac:11)
+		* GMAC-256 (00-0f-ac:12)
+	Available Antennas: TX 0 RX 0
+	Supported interface modes:
+		 * IBSS
+		 * managed
+		 * AP
+		 * AP/VLAN
+		 * monitor
+		 * mesh point
+		 * P2P-client
+		 * P2P-GO
+		 * P2P-device
+		 * outside context of a BSS
+	Band 1:
+		Capabilities: 0x13fe
+			HT20/HT40
+			SM Power Save disabled
+
+### regulatory domain
+$ iw reg get
+global
+country 00: DFS-UNSET
+	(755 - 928 @ 2), (N/A, 20), (N/A), PASSIVE-SCAN
+	(2402 - 2472 @ 40), (N/A, 20), (N/A)
+	(2457 - 2482 @ 20), (N/A, 20), (N/A), AUTO-BW, PASSIVE-SCAN
+	(2474 - 2494 @ 20), (N/A, 20), (N/A), NO-OFDM, PASSIVE-SCAN
+	(5170 - 5250 @ 80), (N/A, 20), (N/A), AUTO-BW, PASSIVE-SCAN
+	(5250 - 5330 @ 80), (N/A, 20), (0 ms), DFS, AUTO-BW, PASSIVE-SCAN
+	(5490 - 5730 @ 160), (N/A, 20), (0 ms), DFS, PASSIVE-SCAN
+	(5735 - 5835 @ 80), (N/A, 20), (N/A), PASSIVE-SCAN
+	(57240 - 63720 @ 2160), (N/A, 0), (N/A)
+
+
+### bring up an AP on wlan0, then scan from wlan1
+[wifi_ap: wpa2 AP 'lab-iw' on wlan0, channel 6]
+$ iw dev wlan1 scan | sed -n "1,30p"
+BSS 02:00:00:00:00:00(on wlan1)
+	last seen: 2.810s [boottime]
+	TSF: 2810344 usec (0d, 00:00:02)
+	freq: 2437.0
+	beacon interval: 100 TUs
+	capability: ESS Privacy ShortSlotTime (0x0411)
+	signal: -30.00 dBm
+	last seen: 0 ms ago
+	Information elements from Probe Response frame:
+	SSID: lab-iw
+	Supported rates: 1.0* 2.0* 5.5* 11.0* 6.0 9.0 12.0 18.0
+	DS Parameter set: channel 6
+	ERP: Barker_Preamble_Mode
+	Extended supported rates: 24.0 36.0 48.0 54.0
+	RSN:	 * Version: 1
+		 * Group cipher: CCMP
+		 * Pairwise ciphers: CCMP
+		 * Authentication suites: PSK
+		 * Capabilities: 16-PTKSA-RC 1-GTKSA-RC (0x000c)
+	Supported operating classes:
+		 * current operating class: 81
+	HT capabilities:
+		Capabilities: 0x0c
+			HT20
+			SM Power Save disabled
+			No RX STBC
+			Max AMSDU length: 3839 bytes
+			No DSSS/CCK HT40
+		Maximum RX AMPDU length 65535 bytes (exponent: 0x003)
+		Minimum RX AMPDU time spacing: 8 usec (0x06)
+
+### associate wlan1 and inspect the link
+[wifi_sta: wlan1 associated to 'lab-iw' (wpa2)]
+$ iw dev wlan1 link
+Connected to 02:00:00:00:00:00 (on wlan1)
+	SSID: lab-iw
+	freq: 2437.0
+	RX: 1020 bytes (13 packets)
+	TX: 608 bytes (6 packets)
+	signal: -30 dBm
+	rx bitrate: 1.0 MBit/s
+	tx bitrate: 13.0 MBit/s MCS 8
+	bss flags: short-slot-time
+	dtim period: 2
+	beacon int: 100
+$ iw dev wlan1 station dump
+Station 02:00:00:00:00:00 (on wlan1)
+	inactive time:	139 ms
+	rx bytes:	1020
+	rx packets:	13
+	tx bytes:	608
+	tx packets:	6
+	tx retries:	0
+	tx failed:	0
+	beacon loss:	0
+	beacon rx:	2
+	rx drop misc:	1
+	signal:  	-30 dBm
+	signal avg:	-30 dBm
+	beacon signal avg:	-30 dBm
+	tx bitrate:	13.0 MBit/s MCS 8
+	tx duration:	0 us
+	rx bitrate:	1.0 MBit/s
+	rx duration:	0 us
+	expected throughput:	11.273Mbps
+	authorized:	yes
+	authenticated:	yes
+	associated:	yes
+	preamble:	long
+	WMM/WME:	yes
+	MFP:		no
+	TDLS peer:	no
+	DTIM period:	2
+	beacon interval:100
+	short slot time:yes
+	connected time:	0 seconds
+	associated at [boottime]:	15.459s
+	associated at:	1796839402751 ms
+	current time:	1796839402914 ms
+$ iw dev wlan0 station dump
+Station 02:00:00:00:01:00 (on wlan0)
+	inactive time:	165 ms
+	rx bytes:	594
+	rx packets:	7
+	tx bytes:	524
+	tx packets:	5
+	tx retries:	0
+	tx failed:	0
+	rx drop misc:	0
+	signal:  	-30 dBm
+	signal avg:	-30 dBm
+	tx bitrate:	1.0 MBit/s
+	tx duration:	0 us
+	rx bitrate:	13.0 MBit/s MCS 8
+	rx duration:	0 us
+	expected throughput:	0.875Mbps
+	authorized:	yes
+	authenticated:	yes
+	associated:	yes
+	preamble:	short
+	WMM/WME:	yes
+	MFP:		no
+	TDLS peer:	no
+	DTIM period:	2
+	beacon interval:100
+	short slot time:yes
+	connected time:	0 seconds
+	associated at [boottime]:	15.459s
+	associated at:	1796839402751 ms
+	current time:	1796839402940 ms
+$ iw dev wlan1 survey dump
+Survey data from wlan1
+	frequency:			2412 MHz
+	noise:				-92 dBm
+	channel active time:		62 ms
+	channel busy time:		7 ms
+Survey data from wlan1
+	frequency:			2417 MHz
+	noise:				-92 dBm
+	channel active time:		62 ms
+	channel busy time:		7 ms
+Survey data from wlan1
+	frequency:			2422 MHz
+	noise:				-92 dBm
+	channel active time:		62 ms
+	channel busy time:		7 ms
+Survey data from wlan1
+	frequency:			2427 MHz
+	noise:				-92 dBm
+	channel active time:		62 ms
+	channel busy time:		7 ms
+Survey data from wlan1
+	frequency:			2432 MHz
+	noise:				-92 dBm
+	channel active time:		62 ms
+	channel busy time:		7 ms
+Survey data from wlan1
+	frequency:			2437 MHz
+	noise:				-92 dBm
+	channel active time:		62 ms
+	channel busy time:		7 ms
+Survey data from wlan1
+	frequency:			2442 MHz
+	noise:				-92 dBm
+	channel active time:		62 ms
+	channel busy time:		7 ms
+Survey data from wlan1
+	frequency:			2447 MHz
+	noise:				-92 dBm
+	channel active time:		62 ms
+	channel busy time:		7 ms
+Survey data from wlan1
+	frequency:			2452 MHz
+	noise:				-92 dBm
+	channel active time:		62 ms
+	channel busy time:		7 ms
+Survey data from wlan1
+	frequency:			2457 MHz
+	noise:				-92 dBm
+	channel active time:		62 ms
+	channel busy time:		7 ms
+Survey data from wlan1
+	frequency:			2462 MHz
+	noise:				-92 dBm
+	channel active time:		63 ms
+	channel busy time:		7 ms
+Survey data from wlan1
+	frequency:			2467 MHz
+	noise:				-92 dBm
+	channel active time:		113 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			2472 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			2484 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			5180 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			5200 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			5220 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			5240 MHz
+	noise:				-92 dBm
+	channel active time:		113 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			5260 MHz
+	noise:				-92 dBm
+	channel active time:		119 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			5280 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			5300 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			5320 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			5500 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			5520 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			5540 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			5560 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			5580 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			5600 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			5620 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			5640 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			5660 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			5680 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			5700 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			5745 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			5765 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			5785 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			5805 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			5825 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			903 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			904 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			905 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			906 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			907 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			908 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			909 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			910 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			911 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			912 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			913 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			914 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			915 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			916 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			917 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			918 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			919 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			920 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			921 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			922 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			923 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			924 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			925 MHz
+	noise:				-92 dBm
+	channel active time:		112 ms
+	channel busy time:		14 ms
+Survey data from wlan1
+	frequency:			926 MHz
+	noise:				-92 dBm
+	channel active time:		116 ms
+	channel busy time:		14 ms
+
+### interface type and a dedicated monitor vif
+$ iw dev wlan1 info
+Interface wlan1
+	ifindex 3
+	wdev 0x100000001
+	addr 02:00:00:00:01:00
+	ssid lab-iw
+	type managed
+	wiphy 1
+	channel 6 (2437 MHz), width: 20 MHz, center1: 2437 MHz
+	txpower 20.00 dBm
+	multicast TXQ:
+		qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+		0	0	0	0	0	0	0	0		0
+$ ip link set mon1 up
+$ iw dev mon1 info
+Interface mon1
+	ifindex 5
+	wdev 0x100000003
+	addr 02:00:00:00:01:00
+	type monitor
+	wiphy 1
+	txpower 20.00 dBm
+$ iw dev mon1 del
+
+### low-level: nl80211 events captured during a scan on wlan1
+$ sed -n "1,8p" /tmp/wifi/events.txt
+1796839403.640545: wlan1 (phy #1): scan started

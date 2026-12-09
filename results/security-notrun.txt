@@ -1,0 +1,21 @@
+== Demonstrations NOT run in the lab, and why ==
+
+hashcat (-m 22000/16800)      : not installed in lab image; aircrack-ng
+                                used instead for the offline crack.
+kismet / wavemon / cowpatty   : not installed in lab image.
+hcxdumptool PMKID crack       : capture shown; PMKID solicitation is
+                                AP/driver-dependent on hwsim - treat as
+                                described (18.10.5).
+Full WPS Pixie-Dust (reaver -K,: needs an AP with WPS enabled and a
+  pixiewps)                     vulnerable nonce RNG - not reproducible
+                                on hwsim; described in 18.5/19.7.
+FragAttacks / Dragonblood     : upstream source test suites; need a
+  (dragondrain/time/slayer)     specific build + target. Not run; the
+                                CVEs they test are in 18.7/18.10.
+eaphammer / hostapd-wpe       : need a RADIUS/cert enterprise setup;
+                                described in 18.6/19.6.
+RF jamming / real injection   : need real radios/authorized target -
+                                NOT a lab/hwsim capability.
+
+All of the above target real radios or external targets and are only
+DESCRIBED in the text; nothing here ran against any real network.

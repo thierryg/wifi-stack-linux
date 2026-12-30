@@ -1,0 +1,21 @@
+%% D12. Processing of an nl80211 request
+%% Checked against: Linux 7.3
+%% Sources: net/wireless/nl80211.c (nl80211_pre_doit, nl80211_authenticate, nl80211_post_doit), mlme.c, rdev-ops.h, net/mac80211/cfg.c
+sequenceDiagram
+  participant U as wpa_supplicant
+  participant G as Generic netlink
+  participant N as nl80211
+  participant C as cfg80211 core
+  participant M as Driver or mac80211
+  U->>G: NL80211_CMD_AUTHENTICATE + attributes
+  Note over G: permission check<br/>attribute policy
+  G->>N: nl80211_pre_doit()
+  Note over N: rtnl_lock(), find the netdev, wiphy_lock(),<br/>rtnl_unlock() if not needed
+  G->>N: nl80211_authenticate()
+  N->>C: __cfg80211_get_bss(), cfg80211_mlme_auth()
+  C->>M: rdev_auth() calls ops->auth()
+  M-->>C: 0, or a negative error
+  C-->>N: result
+  G->>N: nl80211_post_doit(): wiphy_unlock(), clear keys
+  G-->>U: ACK, or error with extended ACK text
+  M-->>U: later: NL80211_CMD_AUTHENTICATE event (group mlme)

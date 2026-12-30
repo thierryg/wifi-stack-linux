@@ -1,0 +1,28 @@
+// D41. wpa_supplicant internals
+// Checked against: wpa_supplicant 2.12.2, Linux 7.3
+// Sources: src/utils/eloop.c, wpa_supplicant/{ctrl_iface_unix,events,sme,wpas_glue}.c, wpa_supplicant/dbus/, src/rsn_supp/wpa.c, src/eapol_supp/eapol_supp_sm.c, src/eap_peer/eap.c, src/drivers/driver_nl80211.c
+digraph D41 {
+  graph [rankdir=LR, nodesep=0.3, ranksep=0.6, fontname="DejaVu Sans", fontsize=13];
+  node [shape=box, style=filled, fontname="DejaVu Sans", fontsize=13, margin="0.14,0.08"];
+  edge [color="#66728a", fontname="DejaVu Sans", fontsize=12];
+  ctl [label="ctrl_iface_unix.c\nUNIX datagram", fillcolor="#e6f4e6", color="#4a8a4a"];
+  dbus [label="dbus/\nfi.w1.wpa_supplicant1", fillcolor="#e6f4e6", color="#4a8a4a"];
+  subgraph cluster_core {
+    label="One thread, eloop_run()"; color="#66728a"; style=dashed;
+    ev [label="events.c\nBSS selection", fillcolor="#e6f4e6", color="#4a8a4a"];
+    sme [label="sme.c\nauthenticate, associate", fillcolor="#e6f4e6", color="#4a8a4a"];
+    eapol [label="eapol_sm\n802.1X port", fillcolor="#e6f4e6", color="#4a8a4a"];
+    eap [label="eap_sm\nEAP method, TLS", fillcolor="#e6f4e6", color="#4a8a4a"];
+    wpa [label="wpa_sm\n4-way handshake", fillcolor="#e6f4e6", color="#4a8a4a"];
+    {rank=same; eapol; eap;}
+    eapol -> eap [dir=both];
+  }
+  drv [label="driver_nl80211.c\nstruct wpa_driver_ops", fillcolor="#e6f4e6", color="#4a8a4a"];
+  nl [label="Kernel\nnl80211", fillcolor="#eef3fb", color="#4a6fa5"];
+  ctl -> ev; dbus -> ev;
+  ev -> sme; ev -> eapol;
+  eapol -> wpa [label="PMK"];
+  sme -> drv; wpa -> drv [label="keys,\nEAPOL"];
+  drv -> nl [dir=both];
+  drv -> ev [label="supplicant_event()", constraint=false];
+}

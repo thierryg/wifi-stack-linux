@@ -1,0 +1,19 @@
+%% D61. Protocol recovery workflow, from headers to a validated dissector
+%% Checked against: Linux 7.3
+%% Sources: in-tree driver headers (ath10k/wmi.h, iwlwifi/fw/api/*), usbmon, drgn
+flowchart TB
+  A["Read in-tree driver headers<br/>opcodes, payloads, endianness"]:::kernel --> B{"Question answered?"}:::kernel
+  B -->|"yes"| Z["Protocol model complete"]:::user
+  B -->|"no"| C["Live capture<br/>usbmon / ftrace / drgn"]:::driver
+  C --> D["Correlate message with the action<br/>that caused it"]:::kernel
+  D --> E{"Field unexplained?"}:::kernel
+  E -->|"yes"| F["Differential analysis<br/>vary one input, diff frames"]:::kernel
+  F --> G["Label field in the map"]:::kernel
+  G --> E
+  E -->|"no"| H["Encode as dissector<br/>scapy / Wireshark Lua"]:::user
+  H --> I{"Every field parses?"}:::kernel
+  I -->|"no"| F
+  I -->|"yes"| Z
+  classDef user fill:#e6f4e6,stroke:#4a8a4a
+  classDef kernel fill:#eef3fb,stroke:#4a6fa5
+  classDef driver fill:#fff4e0,stroke:#b5852b

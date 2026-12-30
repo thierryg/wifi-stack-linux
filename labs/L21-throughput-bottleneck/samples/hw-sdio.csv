@@ -1,0 +1,19 @@
+# SYNTHETIC DATA, not a measurement. It has the shape of part B of the lab: a
+# module on a 4-bit SDIO bus, where "bus" halves the SDIO clock and "air" halves
+# the channel width. Replace it with your own results from hardware.
+scenario,knob,round,mbps
+HW,base,1,88.1
+HW,cpu,1,83.0
+HW,air,1,84.9
+HW,bus,1,46.2
+HW,window,1,90.3
+HW,base,2,87.4
+HW,cpu,2,84.2
+HW,air,2,86.0
+HW,bus,2,45.8
+HW,window,2,89.6
+HW,base,3,88.6
+HW,cpu,3,82.7
+HW,air,3,85.1
+HW,bus,3,46.5
+HW,window,3,89.9

@@ -1,0 +1,24 @@
+%% D54. Build and update chain for driver, firmware, and calibration
+%% Checked against: Linux 7.3
+%% Sources: brcmfmac/firmware.c, net/wireless/reg.c, Documentation/devicetree/bindings/net/wireless/
+flowchart TB
+  subgraph build["Build: one signed release"]
+  direction TB
+  K["Kernel, modules,<br/>device tree"]:::kernel --> I["<b>Signed image</b><br/>SBOM, licenses"]:::user
+  F["linux-firmware:<br/>.bin, .clm_blob"]:::fw --> I
+  B["Board data .txt,<br/>regulatory.db"]:::fw --> I
+  U["hostapd,<br/>wpa_supplicant"]:::user --> I
+  end
+  subgraph dev["Device"]
+  direction LR
+  S["Inactive slot"]:::driver -->|"reboot"| T["Radio health check:<br/>probe, scan, associate"]:::user
+  T -->|"pass"| OK["Mark slot good"]:::user
+  T -->|"fail"| RB["Previous slot: all<br/>parts go back together"]:::driver
+  X["Factory partition: MAC,<br/>calibration. Never updated"]:::air -.->|"NVMEM"| T
+  end
+  build -->|"OTA update"| dev
+  classDef user fill:#e6f4e6,stroke:#4a8a4a
+  classDef kernel fill:#eef3fb,stroke:#4a6fa5
+  classDef driver fill:#fff4e0,stroke:#b5852b
+  classDef fw fill:#fdf0e6,stroke:#b5652b
+  classDef air fill:#f1eafa,stroke:#7a5aa5

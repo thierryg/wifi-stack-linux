@@ -1,0 +1,45 @@
+%% D08. cfg80211 objects
+%% Checked against: Linux 7.3
+%% Sources: net/wireless/core.h, include/net/cfg80211.h
+classDiagram
+  direction LR
+  class cfg80211_registered_device {
+    ops : struct cfg80211_ops
+    wiphy_idx : int
+    bss_list, bss_tree : bss_lock
+    wiphy_work_list : wiphy_work_lock
+  }
+  class wiphy {
+    mtx : struct mutex
+    bands, interface_modes
+    wdev_list
+    priv[] : driver area
+  }
+  class wireless_dev {
+    iftype : nl80211_iftype
+    netdev : may be NULL
+    owner_nlportid
+    links[15], valid_links
+  }
+  class net_device {
+    ieee80211_ptr
+  }
+  class cfg80211_internal_bss {
+    refcount, hold
+    ts : last update
+  }
+  class cfg80211_bss {
+    bssid, channel, signal
+    ies : RCU
+  }
+  cfg80211_registered_device *-- "1" wiphy : embeds
+  wiphy o-- "0..n" wireless_dev : wdev_list
+  wireless_dev "1" -- "0..1" net_device
+  cfg80211_registered_device o-- "0..n" cfg80211_internal_bss : bss_list
+  cfg80211_internal_bss *-- "1" cfg80211_bss : pub
+  style cfg80211_registered_device fill:#eef3fb,stroke:#4a6fa5
+  style wiphy fill:#fff4e0,stroke:#b5852b
+  style wireless_dev fill:#fff4e0,stroke:#b5852b
+  style net_device fill:#eef3fb,stroke:#4a6fa5
+  style cfg80211_internal_bss fill:#eef3fb,stroke:#4a6fa5
+  style cfg80211_bss fill:#fff4e0,stroke:#b5852b

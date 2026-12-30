@@ -1,0 +1,17 @@
+%% D67. Emulating one handler under Unicorn, step by step
+%% Checked against: Linux 7.3
+%% Sources: Unicorn Engine (QEMU-based CPU emulator), Python bindings; handler recovered statically
+sequenceDiagram
+  participant S as Harness
+  participant U as Unicorn CPU
+  participant M as Mapped memory
+  S->>U: create emulator for arch and endianness
+  S->>M: map code, stack, input buffer, MMIO stub
+  S->>M: write handler bytes and crafted frame
+  S->>U: set registers, arg pointer, length, SP
+  S->>U: add hooks, mem-access and invalid-access
+  S->>U: start at entry, stop at return
+  U->>M: reads and writes during parse
+  M-->>S: hook logs each access
+  U-->>S: invalid-access hook fires, out-of-bounds is the bug
+  Note over S,U: nothing real runs, radio untouched

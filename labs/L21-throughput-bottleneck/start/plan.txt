@@ -1,0 +1,4 @@
+# Experiment plan: `knob NAME` lines, and `repeat N`. Knobs: see scenario.sh.
+# TODO: a baseline alone says how fast it is, not what limits it.
+repeat 1
+knob base

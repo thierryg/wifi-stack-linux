@@ -1,0 +1,48 @@
+%% D39. Objects of the two toy drivers
+%% Checked against: Linux 7.3
+%% Sources: labs/L15-cfg80211-driver/solution/toyfmac.c, labs/L16-mac80211-driver/solution/toysmac.c
+classDiagram
+  direction LR
+  class wiphy {
+    bands
+    interface_modes
+    priv
+  }
+  class toyfmac {
+    scan_work, scan_request
+    connect_work, connected
+  }
+  class wireless_dev {
+    iftype
+  }
+  class net_device {
+    ieee80211_ptr
+    netdev_ops
+  }
+  class ieee80211_hw {
+    queues, flags
+    conf.chandef
+    priv
+  }
+  class toysmac {
+    band, chan, started
+    beacon_timer
+  }
+  class toysmac_radios {
+    the air: 2 slots
+    toysmac_air_lock
+  }
+  wiphy *-- toyfmac : L15, wiphy_priv()
+  toyfmac *-- wireless_dev : embeds
+  net_device --> wireless_dev : ieee80211_ptr
+  toyfmac --> net_device : owns
+  wiphy <-- ieee80211_hw : hw.wiphy
+  ieee80211_hw *-- toysmac : L16, hw.priv
+  toysmac_radios o-- toysmac : while loaded
+  style wiphy fill:#eef3fb,stroke:#4a6fa5
+  style wireless_dev fill:#eef3fb,stroke:#4a6fa5
+  style net_device fill:#eef3fb,stroke:#4a6fa5
+  style ieee80211_hw fill:#eef3fb,stroke:#4a6fa5
+  style toyfmac fill:#fff4e0,stroke:#b5852b
+  style toysmac fill:#fff4e0,stroke:#b5852b
+  style toysmac_radios fill:#f1eafa,stroke:#7a5aa5

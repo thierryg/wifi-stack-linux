@@ -1,0 +1,20 @@
+%% D50. Diagnostic decision tree
+%% Checked against: Linux 7.3
+%% Sources: net/mac80211/mlme.c, net/mac80211/sta_info.c, net/mac80211/debugfs.c, wpa_supplicant 2.12.2 events.c
+flowchart LR
+  A(["Interface<br/>present?"]):::user -->|yes| B(["BSS in<br/>scan dump?"]):::kernel
+  B -->|yes| C(["auth, assoc<br/>status 0?"]):::kernel
+  C -->|yes| D(["authorized:<br/>yes?"]):::kernel
+  D -->|yes| E(["Link<br/>stays up?"]):::kernel
+  A -->|no| P0["Bus, firmware:<br/>Module 23"]:::driver
+  B -->|no| P1["1. Cannot<br/>see the AP"]:::air
+  C -->|no| P2["2. Cannot<br/>associate"]:::air
+  D -->|no| P3["3. Handshake<br/>timeout"]:::user
+  E -->|"no, same AP"| P4["4. Random<br/>disconnection"]:::air
+  E -->|"no, new AP"| P5["5. Roaming<br/>loop"]:::user
+  E -->|yes| P6["6. No traffic"]:::kernel
+  classDef user fill:#e6f4e6,stroke:#4a8a4a
+  classDef kernel fill:#eef3fb,stroke:#4a6fa5
+  classDef driver fill:#fff4e0,stroke:#b5852b
+  classDef fw fill:#fdf0e6,stroke:#b5652b
+  classDef air fill:#f1eafa,stroke:#7a5aa5

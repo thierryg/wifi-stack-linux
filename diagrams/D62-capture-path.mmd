@@ -1,0 +1,28 @@
+%% D62. Capture path: usbmon, ftrace, and drgn on the rings
+%% Checked against: Linux 7.3
+%% Sources: usbmon (Documentation/usb/usbmon.rst), driver tracepoints (iwlwifi_dev_hcmd), drgn
+flowchart LR
+  subgraph user["User space / tools"]
+  direction TB
+  WS["Wireshark / scapy"]:::user
+  TC["trace-cmd"]:::user
+  DG["drgn"]:::user
+  end
+  subgraph kern["Kernel"]
+  direction TB
+  DRV["Driver command path"]:::driver
+  TP["tracepoints<br/>iwlwifi_dev_hcmd"]:::kernel
+  UM["usbmon"]:::kernel
+  RINGS["DMA command / event rings"]:::kernel
+  DRV --- TP
+  DRV --- RINGS
+  end
+  DEV["Wi-Fi device / firmware"]:::fw
+  TP --> TC
+  RINGS -->|"read live memory"| DG
+  DRV -->|"URBs (USB)"| UM --> WS
+  DRV <-->|"bus / DMA"| DEV
+  classDef user fill:#e6f4e6,stroke:#4a8a4a
+  classDef kernel fill:#eef3fb,stroke:#4a6fa5
+  classDef driver fill:#fff4e0,stroke:#b5852b
+  classDef fw fill:#fdf0e6,stroke:#b5652b

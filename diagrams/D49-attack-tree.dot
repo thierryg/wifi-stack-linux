@@ -1,0 +1,23 @@
+// D49. Attack tree for a connected device
+// Checked against: Linux 7.3, hostapd and wpa_supplicant 2.12.2
+// Sources: the advisories cited in module 20
+digraph D49 {
+  rankdir=LR; nodesep=0.16; ranksep=0.55;
+  node [shape=box, style="filled,rounded", fontname="DejaVu Sans", fontsize=13, margin="0.14,0.07"];
+  edge [color="#66728a", fontname="DejaVu Sans", fontsize=11];
+  root [label="Goal: control the device\nor read its traffic", fillcolor="#ffffff", color="#1f3f6e", penwidth=2];
+  code [label="OR: run code\nbefore authentication", fillcolor="#eef3fb", color="#4a6fa5"];
+  join [label="OR: obtain access\nto the network", fillcolor="#e6f4e6", color="#4a8a4a"];
+  mitm [label="OR: become the network\nfor the client", fillcolor="#f1eafa", color="#7a5aa5"];
+  fw  [label="Firmware parser bug\nCut: updates, IOMMU", fillcolor="#fdf0e6", color="#b5652b"];
+  kern [label="Kernel element parser bug\nCut: stable updates, FORTIFY_SOURCE", fillcolor="#eef3fb", color="#4a6fa5"];
+  daem [label="Daemon parser bug\nCut: small build, sandbox", fillcolor="#e6f4e6", color="#4a8a4a"];
+  dict [label="Guess a WPA2 passphrase offline\nCut: SAE, transition_disable", fillcolor="#e6f4e6", color="#4a8a4a"];
+  steal [label="Extract credentials from flash\nCut: hardware-bound keys", fillcolor="#e6f4e6", color="#4a8a4a"];
+  rogue [label="Fake access point\nCut: domain_match, no open profiles", fillcolor="#f1eafa", color="#7a5aa5"];
+  iso [label="Insider bypasses isolation\nCut: VLAN per trust level", fillcolor="#f1eafa", color="#7a5aa5"];
+  root -> {code join mitm};
+  code -> {fw kern daem};
+  join -> {dict steal};
+  mitm -> {rogue iso};
+}

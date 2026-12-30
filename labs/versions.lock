@@ -1,0 +1,10 @@
+# Versions the course labs are pinned to. labs/common/Dockerfile uses the same
+# values as build-argument defaults; `make course-check` compares the two.
+KERNEL_VERSION=7.3.11
+KERNEL_OLDEST=6.1.196
+KERNEL_NEWEST=7.4
+HOSTAP_VERSION=2.12.2
+HOSTAPD_SHA256=f5288647328d761c618929a5b3f012ab534bbaaff597975f4f53332126e31f44
+WPAS_SHA256=69355cba5418b1beefbb0ab1dee8516ad863b19abab942b22535b6cd113012c5
+WMEDIUMD_COMMIT=717e5d7fcc23eecbc8e32bd897a8fd4b1e3ba640
+DEBIAN_RELEASE=trixie

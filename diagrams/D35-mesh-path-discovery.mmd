@@ -1,0 +1,17 @@
+%% D35. Mesh path discovery with HWMP
+%% Checked against: Linux 7.3
+%% Sources: net/mac80211/mesh_hwmp.c, net/mac80211/mesh.h
+sequenceDiagram
+  participant A as Node A (source)
+  participant B as Node B (relay)
+  participant C as Node C (target)
+  Note over A: mesh_nexthop_resolve():<br/>no path, frame held
+  A->>B: PREQ, group addressed, metric 0
+  Note over B: stores path<br/>to A
+  B->>C: PREQ forwarded, metric of link A-B
+  C->>B: PREP, unicast, metric 0
+  Note over B: stores path<br/>to C
+  B->>A: PREP forwarded, metric of link B-C
+  A->>B: queued frames, next hop B
+  B->>C: forwarded frames
+  B->>A: PERR, if the link B-C breaks later

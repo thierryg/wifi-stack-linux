@@ -1,0 +1,84 @@
+<!-- I03. OFDM and OFDMA resource grid, 20 MHz HE channel
+     Checked against: IEEE Std 802.11-2024 (HE PHY, 26/52/106/242-tone RUs); enum nl80211_he_ru_alloc in Linux 7.3 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1d2433">
+  <text x="40" y="40" font-size="20" text-anchor="start" fill="#1f3f6e" font-weight="bold">OFDM: one user owns the whole width</text>
+  <text x="640" y="40" font-size="20" text-anchor="start" fill="#1f3f6e" font-weight="bold">OFDMA: users share one transmission</text>
+  <rect x="90" y="70" width="72" height="330" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5" />
+  <text x="126" y="240" font-size="17" text-anchor="middle" font-weight="bold">STA A</text>
+  <text x="126" y="264" font-size="16" text-anchor="middle">242</text>
+  <rect x="162" y="70" width="42" height="330" fill="#ffffff" stroke="#9aa5b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="204" y="70" width="72" height="330" fill="#fff4e0" stroke="#b5852b" stroke-width="1.5" />
+  <text x="240" y="240" font-size="17" text-anchor="middle" font-weight="bold">STA B</text>
+  <text x="240" y="264" font-size="16" text-anchor="middle">242</text>
+  <rect x="276" y="70" width="42" height="330" fill="#ffffff" stroke="#9aa5b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="318" y="70" width="72" height="330" fill="#f1eafa" stroke="#7a5aa5" stroke-width="1.5" />
+  <text x="354" y="240" font-size="17" text-anchor="middle" font-weight="bold">STA C</text>
+  <text x="354" y="264" font-size="16" text-anchor="middle">242</text>
+  <rect x="390" y="70" width="42" height="330" fill="#ffffff" stroke="#9aa5b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="432" y="70" width="72" height="330" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.5" />
+  <text x="468" y="240" font-size="17" text-anchor="middle" font-weight="bold">STA D</text>
+  <text x="468" y="264" font-size="16" text-anchor="middle">242</text>
+  <text x="90" y="428" font-size="16" text-anchor="start" fill="#56627a">Dashed: preamble, contention, ACK, paid four times</text>
+  <rect x="690" y="70" width="42" height="330" fill="#ffffff" stroke="#9aa5b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="732" y="70" width="400" height="142" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5" />
+  <line x1="772" y1="70" x2="772" y2="212" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="812" y1="70" x2="812" y2="212" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="852" y1="70" x2="852" y2="212" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="892" y1="70" x2="892" y2="212" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="932" y1="70" x2="932" y2="212" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="972" y1="70" x2="972" y2="212" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="1012" y1="70" x2="1012" y2="212" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="1052" y1="70" x2="1052" y2="212" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="1092" y1="70" x2="1092" y2="212" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <rect x="812" y="126" width="240" height="30" fill="#e6f4e6"/>
+  <text x="932" y="147" font-size="18" text-anchor="middle" font-weight="bold">STA A: 106-tone RU</text>
+  <rect x="732" y="212" width="400" height="46" fill="#fff4e0" stroke="#b5852b" stroke-width="1.5" />
+  <line x1="772" y1="212" x2="772" y2="258" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="812" y1="212" x2="812" y2="258" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="852" y1="212" x2="852" y2="258" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="892" y1="212" x2="892" y2="258" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="932" y1="212" x2="932" y2="258" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="972" y1="212" x2="972" y2="258" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="1012" y1="212" x2="1012" y2="258" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="1052" y1="212" x2="1052" y2="258" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="1092" y1="212" x2="1092" y2="258" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <rect x="812" y="220" width="240" height="30" fill="#fff4e0"/>
+  <text x="932" y="241" font-size="18" text-anchor="middle" font-weight="bold">STA B: 26-tone RU</text>
+  <rect x="732" y="258" width="400" height="71" fill="#f1eafa" stroke="#7a5aa5" stroke-width="1.5" />
+  <line x1="772" y1="258" x2="772" y2="329" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="812" y1="258" x2="812" y2="329" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="852" y1="258" x2="852" y2="329" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="892" y1="258" x2="892" y2="329" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="932" y1="258" x2="932" y2="329" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="972" y1="258" x2="972" y2="329" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="1012" y1="258" x2="1012" y2="329" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="1052" y1="258" x2="1052" y2="329" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="1092" y1="258" x2="1092" y2="329" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <rect x="812" y="278.5" width="240" height="30" fill="#f1eafa"/>
+  <text x="932" y="299.5" font-size="18" text-anchor="middle" font-weight="bold">STA C: 52-tone RU</text>
+  <rect x="732" y="329" width="400" height="71" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.5" />
+  <line x1="772" y1="329" x2="772" y2="400" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="812" y1="329" x2="812" y2="400" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="852" y1="329" x2="852" y2="400" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="892" y1="329" x2="892" y2="400" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="932" y1="329" x2="932" y2="400" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="972" y1="329" x2="972" y2="400" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="1012" y1="329" x2="1012" y2="400" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="1052" y1="329" x2="1052" y2="400" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <line x1="1092" y1="329" x2="1092" y2="400" stroke="#c9d2e0" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <rect x="812" y="349.5" width="240" height="30" fill="#fdf0e6"/>
+  <text x="932" y="370.5" font-size="18" text-anchor="middle" font-weight="bold">STA D: 52-tone RU</text>
+  <text x="690" y="428" font-size="16" text-anchor="start" fill="#56627a">Dashed: one preamble for everyone</text>
+  <line x1="90" y1="448" x2="504" y2="448" stroke="#66728a" stroke-width="1.5" />
+  <line x1="504" y1="448" x2="494" y2="442" stroke="#66728a" stroke-width="1.5" />
+  <line x1="504" y1="448" x2="494" y2="454" stroke="#66728a" stroke-width="1.5" />
+  <text x="297" y="470" font-size="16" text-anchor="middle" fill="#56627a">time (symbols of 12.8 µs + guard interval)</text>
+  <line x1="690" y1="448" x2="1132" y2="448" stroke="#66728a" stroke-width="1.5" />
+  <line x1="1132" y1="448" x2="1122" y2="442" stroke="#66728a" stroke-width="1.5" />
+  <line x1="1132" y1="448" x2="1122" y2="454" stroke="#66728a" stroke-width="1.5" />
+  <text x="911" y="470" font-size="16" text-anchor="middle" fill="#56627a">time (symbols of 12.8 µs + guard interval)</text>
+  <text x="20" y="240" font-size="16" text-anchor="start" fill="#56627a">20</text>
+  <text x="20" y="262" font-size="16" text-anchor="start" fill="#56627a">MHz</text>
+  <text x="40" y="510" font-size="18" text-anchor="start">Subcarrier spacing: 78.125 kHz (HE and EHT), 312.5 kHz (legacy, HT, VHT).</text>
+  <text x="40" y="540" font-size="18" text-anchor="start">A 26-tone RU is about 2 MHz wide and carries 24 data subcarriers. A 20 MHz channel holds at most nine of them.</text>
+</svg>

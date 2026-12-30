@@ -1,0 +1,19 @@
+%% D30. Power-save delivery with the TIM and DTIM
+%% Checked against: Linux 7.3
+%% Sources: net/mac80211/rx.c (sta_ps_start, ieee80211_rx_h_uapsd_and_pspoll), net/mac80211/sta_info.c, net/mac80211/mlme.c
+sequenceDiagram
+  participant N as AP network stack
+  participant M as AP mac80211
+  participant S as Station
+  S->>M: null data, PM=1: sta_ps_start()
+  N->>M: unicast frame: kept, TIM bit set
+  N->>M: group frame: kept for the DTIM
+  M->>S: DTIM beacon: the AID bit and the group bit are set
+  M->>S: group frames, More Data on all but the last
+  alt wake up
+    S->>M: null data, PM=0
+    M->>S: ieee80211_sta_ps_deliver_wakeup(): all frames
+  else poll
+    S->>M: PS-Poll
+    M->>S: one frame, More Data if others wait
+  end

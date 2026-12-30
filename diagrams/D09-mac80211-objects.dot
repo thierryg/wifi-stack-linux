@@ -1,0 +1,24 @@
+// D09. mac80211 objects and their ownership
+// Checked against: Linux 7.3
+// Sources: net/mac80211/ieee80211_i.h, net/mac80211/sta_info.h, net/mac80211/key.h, include/net/mac80211.h
+digraph D09 {
+  graph [rankdir=TB, nodesep=0.35, ranksep=0.55, fontname="DejaVu Sans"];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=13];
+  edge [color="#4a6fa5", fontname="DejaVu Sans", fontsize=12, dir=back, arrowtail=odiamond];
+  local [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#eef3fb" color="#4a6fa5"><tr><td><b>ieee80211_local (device)</b></td></tr><tr><td align="left" balign="left">hw : ieee80211_hw<br align="left"/>interfaces, sta_list, chanctx_list<br align="left"/></td></tr></table>>];
+  sdata [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#eef3fb" color="#4a6fa5"><tr><td><b>ieee80211_sub_if_data (interface)</b></td></tr><tr><td align="left" balign="left">wdev : wireless_dev<br align="left"/>keys[], u.mgd / u.ap / u.mesh<br align="left"/>vif : ieee80211_vif<br align="left"/></td></tr></table>>];
+  sta   [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#eef3fb" color="#4a6fa5"><tr><td><b>sta_info (peer)</b></td></tr><tr><td align="left" balign="left">sta_state, fast_tx, fast_rx, ampdu_mlme<br align="left"/>sta : ieee80211_sta<br align="left"/></td></tr></table>>];
+  link  [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#eef3fb" color="#4a6fa5"><tr><td><b>ieee80211_link_data</b></td></tr><tr><td align="left" balign="left">link_id, gtk[]<br align="left"/>conf : ieee80211_bss_conf<br align="left"/></td></tr></table>>];
+  lsta  [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#eef3fb" color="#4a6fa5"><tr><td><b>link_sta_info</b></td></tr><tr><td align="left" balign="left">link_id, rx_stats<br align="left"/>pub : ieee80211_link_sta<br align="left"/></td></tr></table>>];
+  key   [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#eef3fb" color="#4a6fa5"><tr><td><b>ieee80211_key</b></td></tr><tr><td align="left" balign="left">cipher state, rx_pn<br align="left"/>conf : ieee80211_key_conf<br align="left"/></td></tr></table>>];
+  txq   [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#eef3fb" color="#4a6fa5"><tr><td><b>txq_info</b></td></tr><tr><td align="left" balign="left">tin, frags<br align="left"/>txq : ieee80211_txq<br align="left"/></td></tr></table>>];
+  {rank=same; sdata; sta;}
+  {rank=same; link; lsta; key; txq;}
+  local -> sdata [label=" interfaces 0..n"];
+  local -> sta   [label=" sta_list 0..n (RCU)"];
+  sdata -> sta   [label="sdata", dir=back, arrowtail=vee, constraint=false];
+  sdata -> link  [label=" deflink, link[] 1..15", arrowtail=diamond];
+  sta -> lsta    [label=" deflink, link[] 1..15", arrowtail=diamond];
+  sta -> key     [label=" ptk[] 0..4"];
+  sta -> txq     [label=" sta.txq[] 17", arrowtail=diamond];
+}

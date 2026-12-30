@@ -1,0 +1,20 @@
+%% D52. Bottleneck isolation
+%% Checked against: Linux 7.3
+%% Sources: include/uapi/linux/nl80211.h (NL80211_SURVEY_INFO_*), net/mac80211/debugfs.c, net/mac80211/debugfs_sta.c
+flowchart LR
+  S["Below<br/>target"]:::user --> A(["One CPU<br/>at 100%?"]):::kernel
+  A -->|yes| C["<b>CPU</b>: offload,<br/>NAPI, affinity"]:::kernel
+  A -->|no| B(["Near the<br/>bus ceiling?"]):::driver
+  B -->|yes| D["<b>Bus</b>: clock,<br/>width, link"]:::driver
+  B -->|no| E(["Channel busy<br/>above 80%?"]):::air
+  E -->|yes| F(["Mostly our<br/>own frames?"]):::air
+  F -->|yes| G["<b>Air</b>: rate, retries,<br/>aggregation"]:::air
+  F -->|no| H["<b>Air</b>: neighbors,<br/>channel"]:::air
+  E -->|no| Q(["Backlog in<br/>the queue?"]):::kernel
+  Q -->|yes| I["<b>Queue</b>: AQL,<br/>power save, stop"]:::kernel
+  Q -->|no| J["<b>Source</b>: TCP,<br/>app, server"]:::user
+  classDef user fill:#e6f4e6,stroke:#4a8a4a
+  classDef kernel fill:#eef3fb,stroke:#4a6fa5
+  classDef driver fill:#fff4e0,stroke:#b5852b
+  classDef fw fill:#fdf0e6,stroke:#b5652b
+  classDef air fill:#f1eafa,stroke:#7a5aa5

@@ -1,0 +1,2 @@
+# TODO: Buildroot equivalent of the layer
+BR2_PACKAGE_WPA_SUPPLICANT=y

@@ -1,0 +1,25 @@
+%% D31. System suspend and WoWLAN resume
+%% Checked against: Linux 7.3
+%% Sources: net/wireless/sysfs.c (wiphy_suspend, wiphy_resume), net/mac80211/pm.c, net/wireless/nl80211.c (cfg80211_report_wowlan_wakeup)
+sequenceDiagram
+  participant U as User space
+  participant C as cfg80211
+  participant M as mac80211
+  participant D as Driver
+  participant F as Firmware
+  participant A as Access point
+  U->>C: NL80211_CMD_SET_WOWLAN (triggers)
+  U->>C: echo mem > /sys/power/state: wiphy_suspend()
+  C->>M: .suspend(wiphy, wowlan)
+  M->>D: .suspend(hw, wowlan)
+  D->>F: patterns, keys, ARP and NS addresses
+  Note over U,D: host asleep, association kept
+  A->>F: group key handshake
+  F-->>A: rekey answered by firmware
+  A->>F: frame that matches a trigger
+  F->>D: wake signal (PME, GPIO, or SDIO IRQ)
+  C->>M: wiphy_resume(): .resume(wiphy)
+  M->>D: .resume(hw)
+  D->>F: read wake reason, new keys, counters
+  D->>C: ieee80211_report_wowlan_wakeup()
+  C-->>U: NL80211_CMD_SET_WOWLAN event with reason

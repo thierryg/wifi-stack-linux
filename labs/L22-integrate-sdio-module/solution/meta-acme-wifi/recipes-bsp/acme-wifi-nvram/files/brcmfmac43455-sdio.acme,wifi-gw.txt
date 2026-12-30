@@ -1,0 +1,4 @@
+# PLACEHOLDER, NOT A CALIBRATION FILE. Replace it with the NVRAM file that the
+# module vendor delivers for your module and antenna. Never copy the file of
+# another board: it holds power limits and front-end settings, so the wrong
+# one can break both the radio and its certification.

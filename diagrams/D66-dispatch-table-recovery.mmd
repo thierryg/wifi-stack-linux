@@ -1,0 +1,30 @@
+%% D66. Dispatch table recovery: opcode to handler address
+%% Checked against: Linux 7.3
+%% Sources: static analysis of the command-receive path; opcode map from Module 26 (ath10k/wmi.h, iwlwifi cmdhdr.h)
+classDiagram
+  class CommandReceive {
+    +read opcode at known offset
+    +bounds-check index
+    +dispatch(opcode)
+  }
+  class DispatchTable {
+    +entries[0..N] : handler_addr
+    +lookup(opcode) handler
+  }
+  class DispatchEntry {
+    +opcode : u8
+    +handler : code_ptr
+    +name : from Module 26 opcode map
+  }
+  class Handler {
+    +parse(payload)
+    +touch MMIO / state
+  }
+  CommandReceive --> DispatchTable : indexes
+  DispatchTable "1" o-- "N" DispatchEntry : holds
+  DispatchEntry --> Handler : points to
+  Handler --> PayloadLayout : consumes
+  class PayloadLayout {
+    +fields from field map
+    +length, buffers (air-facing)
+  }

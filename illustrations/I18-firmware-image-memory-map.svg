@@ -1,0 +1,40 @@
+<!-- I18. Firmware image memory map: load address, code, data, vectors, MMIO
+     Checked against: Linux 7.3; ARM Cortex-M vector table layout; iwlwifi alive SRAM pointers (fw/api/alive.h) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1d2433">
+  <text x="30" y="40" font-weight="bold" font-size="22" fill="#8a4a1e">The running firmware: what is in the image, and what is not</text>
+
+  <!-- address axis -->
+  <line x1="300" y1="70" x2="300" y2="500" stroke="#66728a" stroke-width="1.5"/>
+  <text x="150" y="86" font-size="15" fill="#56627a">low address</text>
+  <text x="150" y="500" font-size="15" fill="#56627a">high address</text>
+
+  <!-- stacked regions in the image -->
+  <g stroke="#b5652b" stroke-width="1.5">
+    <rect x="300" y="90" width="500" height="50" fill="#f3e9dc"/>
+    <rect x="300" y="140" width="500" height="120" fill="#fdf0e6"/>
+    <rect x="300" y="260" width="500" height="80" fill="#fce9d6"/>
+  </g>
+  <g stroke="#4a6fa5" stroke-width="1.5" stroke-dasharray="6 4">
+    <rect x="300" y="340" width="500" height="70" fill="#eef3fb"/>
+    <rect x="300" y="410" width="500" height="50" fill="#eef3fb"/>
+  </g>
+  <rect x="300" y="470" width="500" height="50" fill="#f1eafa" stroke="#7a5aa5" stroke-width="1.5"/>
+
+  <g text-anchor="middle">
+    <text x="550" y="120">Vector table (reset vector = entry point)</text>
+    <text x="550" y="195">Code (.text): functions, dispatch table, handlers</text>
+    <text x="550" y="305">Read-only data: strings, tables, constants</text>
+    <text x="550" y="378" fill="#1f3f6e">RW data (.data) — initial values in image</text>
+    <text x="550" y="440" fill="#1f3f6e">BSS + stack — RAM only, not in the file</text>
+    <text x="550" y="500" fill="#5a3f85">MMIO — device registers, NOT memory</text>
+  </g>
+
+  <!-- load address pointer -->
+  <text x="810" y="120" font-size="15" fill="#56627a">← base = load address</text>
+  <text x="810" y="378" font-size="15" fill="#56627a">in image (initial values)</text>
+  <text x="810" y="435" font-size="15" fill="#56627a">allocated at run time</text>
+  <text x="810" y="500" font-size="15" fill="#5a3f85">mark as MMIO in Ghidra</text>
+
+  <!-- notes -->
+  <text x="30" y="540" font-size="16" fill="#56627a">Set the load address so internal pointers resolve; cross-check with alive SRAM pointers (error_event_table_ptr). Tell the disassembler which range is code, data, or MMIO so registers are not decoded as instructions.</text>
+</svg>

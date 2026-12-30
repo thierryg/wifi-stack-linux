@@ -1,0 +1,20 @@
+%% D51. Observation points in the stack
+%% Checked against: Linux 7.3
+%% Sources: net/wireless/trace.h, net/mac80211/trace.h, net/mac80211/debugfs*.c, net/mac80211/drop.h, drivers/base/devcoredump.c
+flowchart TB
+  subgraph soft["Host software"]
+  direction LR
+  U["<b>Daemon</b><br/>log with -dd -t<br/>wpa_cli, hostapd_cli"]:::user -->|"nl80211"| C["<b>cfg80211</b><br/>iw event -t, iwmon, nlmon<br/>cfg80211:* events"]:::kernel
+  C -->|"cfg80211_ops"| M["<b>mac80211</b><br/>mac80211:* events, debugfs<br/>skb:kfree_skb reasons"]:::kernel
+  end
+  subgraph hard["Driver, device, and air"]
+  direction LR
+  V["<b>Driver</b><br/>its own events, debug_mask<br/>/proc/interrupts"]:::driver -->|"bus, DMA"| F["<b>Firmware</b><br/>devcoredump<br/>firmware log"]:::fw
+  F -->|"802.11 frames"| R["<b>Air</b><br/>second radio<br/>in monitor mode"]:::air
+  end
+  soft -->|"ieee80211_ops"| hard
+  classDef user fill:#e6f4e6,stroke:#4a8a4a
+  classDef kernel fill:#eef3fb,stroke:#4a6fa5
+  classDef driver fill:#fff4e0,stroke:#b5852b
+  classDef fw fill:#fdf0e6,stroke:#b5652b
+  classDef air fill:#f1eafa,stroke:#7a5aa5

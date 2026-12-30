@@ -1,0 +1,23 @@
+%% D65. Loading a raw firmware image into Ghidra with a SLEIGH processor
+%% Checked against: Linux 7.3
+%% Sources: Ghidra (NSA) processor modules; community SLEIGH for ARC/Xtensa (ghidra-xtensa, SSTIC 2021 ARCompact)
+flowchart LR
+  subgraph inputs["Recovered facts"]
+  direction TB
+  ARCH["architecture + endianness"]:::user
+  BASE["load address"]:::user
+  MAP["memory map: code / data / MMIO"]:::user
+  end
+  subgraph ghidra["Ghidra"]
+  direction TB
+  IMP["Import raw binary"]:::kernel
+  SLE["SLEIGH processor module<br/>(built-in, or added .sla)"]:::kernel
+  AN["Auto-analysis:<br/>functions, call graph, decompile"]:::kernel
+  IMP --> SLE --> AN
+  end
+  ARCH --> SLE
+  BASE --> IMP
+  MAP --> AN
+  AN --> OUT["Named functions,<br/>decompiled pseudocode"]:::user
+  classDef user fill:#e6f4e6,stroke:#4a8a4a
+  classDef kernel fill:#eef3fb,stroke:#4a6fa5

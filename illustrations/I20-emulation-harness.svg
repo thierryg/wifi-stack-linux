@@ -1,0 +1,56 @@
+<!-- I20. The emulation harness: mapped regions, registers, hooks
+     Checked against: Linux 7.3; Unicorn Engine (QEMU core) Python API; handler recovered statically -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1d2433">
+  <text x="30" y="40" font-weight="bold" font-size="22" fill="#1f3f6e">One handler in a sandbox: map a little, fake the rest, watch every access</text>
+
+  <!-- emulator core -->
+  <rect x="470" y="210" width="260" height="140" fill="#eef3fb" stroke="#4a6fa5" stroke-width="2"/>
+  <text x="600" y="260" text-anchor="middle" font-weight="bold">Unicorn CPU</text>
+  <text x="600" y="288" text-anchor="middle" font-size="15" fill="#56627a">arch + endianness</text>
+  <text x="600" y="314" text-anchor="middle" font-size="15" fill="#56627a">run entry → return</text>
+
+  <!-- mapped regions -->
+  <g stroke="#b5652b" stroke-width="1.5">
+    <rect x="60" y="90" width="300" height="60" fill="#fdf0e6"/>
+    <rect x="60" y="170" width="300" height="60" fill="#fdf0e6"/>
+    <rect x="60" y="250" width="300" height="60" fill="#fce9d6"/>
+    <rect x="60" y="330" width="300" height="60" fill="#f1eafa" stroke="#7a5aa5"/>
+  </g>
+  <g font-size="16">
+    <text x="75" y="126">Code @ load address</text>
+    <text x="75" y="206">Stack</text>
+    <text x="75" y="286">Input buffer — crafted frame</text>
+    <text x="75" y="366" fill="#5a3f85">MMIO stub — returns chosen values</text>
+  </g>
+  <text x="60" y="414" font-size="15" fill="#56627a">Everything else is unmapped on purpose: a stray access faults and is seen at once.</text>
+
+  <!-- registers -->
+  <rect x="840" y="90" width="320" height="140" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5"/>
+  <text x="1000" y="120" text-anchor="middle" font-weight="bold">Registers (per ABI)</text>
+  <g font-size="16" text-anchor="middle">
+    <text x="1000" y="152">arg0 = pointer to frame</text>
+    <text x="1000" y="180">arg1 = length (the dangerous input)</text>
+    <text x="1000" y="208">SP = top of stack region</text>
+  </g>
+
+  <!-- hooks -->
+  <rect x="840" y="270" width="320" height="140" fill="#fff4e0" stroke="#b5852b" stroke-width="1.5"/>
+  <text x="1000" y="300" text-anchor="middle" font-weight="bold">Hooks (observation)</text>
+  <g font-size="16" text-anchor="middle">
+    <text x="1000" y="332">mem-access: log every read/write</text>
+    <text x="1000" y="360">invalid-access: fires on out-of-bounds</text>
+    <text x="1000" y="388" fill="#8a4a1e">= the bug, caught the instant it happens</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#4a6fa5" stroke-width="2" fill="none">
+    <path d="M360,120 C420,140 440,200 470,230"/>
+    <path d="M360,280 C420,270 440,260 470,260"/>
+    <path d="M730,160 C790,180 800,200 820,210" stroke="#4a8a4a"/>
+    <path d="M730,330 C790,330 800,335 820,335" stroke="#b5852b"/>
+  </g>
+
+  <rect x="60" y="470" width="1100" height="70" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.5"/>
+  <text x="75" y="500" font-size="16">Feed a valid frame first (validate the harness), then raise the length past the buffer and watch the invalid-access hook fire.</text>
+  <text x="75" y="526" font-size="16" fill="#8a4a1e">Nothing real runs; the radio is never touched. The crafted input is a test case that proves a bug class — not an exploit.</text>
+</svg>

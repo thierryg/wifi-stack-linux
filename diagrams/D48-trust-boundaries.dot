@@ -1,0 +1,31 @@
+// D48. Trust boundaries and data flow of a Wi-Fi device
+// Checked against: Linux 7.3, hostapd and wpa_supplicant 2.12.2
+// Sources: net/mac80211/parse.c, net/wireless/scan.c, net/wireless/nl80211.c, src/common/ieee802_11_common.c, wpa_supplicant/ctrl_iface_unix.c
+digraph D48 {
+  graph [rankdir=TB, nodesep=0.7, ranksep=0.42, newrank=true, fontname="DejaVu Sans", fontsize=13, labeljust=l];
+  node [shape=box, style=filled, fontname="DejaVu Sans", fontsize=13, margin="0.14,0.08"];
+  edge [color="#66728a", fontname="DejaVu Sans", fontsize=12];
+  subgraph cluster_4 { label="Boundary 4: management plane"; color="#b03a2e"; style=dashed;
+    ui [label="NetworkManager, web UI, scripts", fillcolor="#e6f4e6", color="#4a8a4a"]; }
+  subgraph cluster_3 { label="Boundary 3: daemon"; color="#b03a2e"; style=dashed;
+    cred [label="Credentials", shape=cylinder, fillcolor="#e6f4e6", color="#4a8a4a"];
+    dmn [label="wpa_supplicant or hostapd\nelement parser", fillcolor="#e6f4e6", color="#4a8a4a"]; }
+  subgraph cluster_2 { label="Boundary 2: kernel"; color="#b03a2e"; style=dashed;
+    cfg [label="cfg80211\nBSS table", fillcolor="#eef3fb", color="#4a6fa5"];
+    mac [label="mac80211\nelement parser", fillcolor="#eef3fb", color="#4a6fa5"];
+    drv [label="Driver", fillcolor="#fff4e0", color="#b5852b"]; }
+  subgraph cluster_1 { label="Boundary 1: radio chip"; color="#b03a2e"; style=dashed;
+    fw [label="Firmware, closed parser", fillcolor="#fdf0e6", color="#b5652b"]; }
+  rad [label="RADIUS server", fillcolor="#f1eafa", color="#7a5aa5"];
+  air [label="Any transmitter\nin radio range", fillcolor="#f1eafa", color="#7a5aa5"];
+  {rank=same; cred; dmn; rad;}
+  {rank=same; cfg; mac; drv;}
+  {rank=same; fw; air;}
+  ui -> dmn [label=" control socket, D-Bus"];
+  cred -> dmn; rad -> dmn [label="EAP"];
+  dmn -> cfg [dir=back, label="scan results  "];
+  dmn -> mac [dir=back, label="  NL80211_CMD_FRAME"];
+  cfg -> mac [dir=back]; mac -> drv [dir=back];
+  drv -> fw [dir=back, label="  events, DMA"];
+  fw -> air [dir=back, label="beacons, auth,\nassoc, action"];
+}

@@ -1,0 +1,20 @@
+%% D20. TX status life cycle
+%% Checked against: Linux 7.3
+%% Sources: net/mac80211/status.c, net/mac80211/tx.c (ieee80211_store_ack_skb)
+sequenceDiagram
+  participant S as Socket or daemon
+  participant M as mac80211
+  participant D as Driver
+  participant F as Firmware
+  participant P as Peer
+  S->>M: frame that wants an ACK report
+  Note over M: ieee80211_store_ack_skb()<br/>keeps a clone in ack_status_frames
+  M->>D: skb with info.control
+  D->>F: TX descriptor
+  F->>P: data frame (retries as needed)
+  P-->>F: ACK or Block Ack
+  F-->>D: TX completion: rates tried, ACK, signal
+  D->>M: ieee80211_tx_status_ext(hw, status)
+  Note over M: info.status now overlays info.control
+  M->>M: rate control, station statistics, airtime
+  M-->>S: SCM_TXSTATUS or NL80211_CMD_CONTROL_PORT_FRAME_TX_STATUS

@@ -1,0 +1,33 @@
+%% D01. Layered architecture of the Linux Wi-Fi stack
+%% Checked against: Linux 7.3
+%% Sources: include/net/cfg80211.h, include/net/mac80211.h, include/uapi/linux/nl80211.h, net/mac80211/iface.c
+flowchart TB
+  subgraph US["User space"]
+    direction LR
+    NM["Network manager<br/>NetworkManager, ConnMan"]:::user
+    WS["Supplicant or authenticator<br/>wpa_supplicant, iwd, hostapd"]:::user
+    APP["Application"]:::user
+  end
+  subgraph KS["Kernel"]
+    CFG["cfg80211<br/>policy, scan cache, regulatory"]:::kernel
+    MAC["mac80211<br/>MLME, queues, crypto"]:::kernel
+    NET["TCP/IP stack, net_device"]:::kernel
+  end
+  FD["FullMAC driver"]:::driver
+  SD["SoftMAC driver"]:::driver
+  FW["Firmware and radio, then the air"]:::fw
+  NM -->|D-Bus| WS
+  WS -->|"nl80211 (netlink)"| CFG
+  APP -->|sockets| NET
+  CFG -->|cfg80211_ops| MAC
+  CFG -->|cfg80211_ops| FD
+  NET -->|ndo_start_xmit| MAC
+  NET -->|ndo_start_xmit| FD
+  MAC -->|ieee80211_ops| SD
+  FD -->|"SDIO, USB, PCIe"| FW
+  SD -->|"PCIe, USB, SDIO"| FW
+  classDef user fill:#e6f4e6,stroke:#4a8a4a
+  classDef kernel fill:#eef3fb,stroke:#4a6fa5
+  classDef driver fill:#fff4e0,stroke:#b5852b
+  classDef fw fill:#fdf0e6,stroke:#b5652b
+  classDef air fill:#f1eafa,stroke:#7a5aa5

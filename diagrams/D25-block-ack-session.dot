@@ -1,0 +1,24 @@
+// D25. Transmit Block Ack session, per station and TID
+// Checked against: Linux 7.3
+// Sources: net/mac80211/agg-tx.c, net/mac80211/sta_info.h
+digraph G {
+  graph [rankdir=LR, ranksep=1.9, nodesep=1.5, bgcolor="transparent"]
+  node [shape=box, style="filled,rounded", fontname="DejaVu Sans", fontsize=15, margin="0.18,0.12"]
+  edge [fontname="DejaVu Sans", fontsize=13, color="#56627a", fontcolor="#1d2433"]
+  A [label="", fillcolor="#eef3fb", color="#4a6fa5", shape=point, width=0.2]
+  W [label="WANT_START", fillcolor="#eef3fb", color="#4a6fa5"]
+  S [label="DRV_READY,\nADDBA sent", fillcolor="#eef3fb", color="#4a6fa5"]
+  O [label="OPERATIONAL", fillcolor="#eef3fb", color="#4a6fa5"]
+  T [label="STOPPING", fillcolor="#eef3fb", color="#4a6fa5"]
+  Z [label="No session", fillcolor="#eef3fb", color="#4a6fa5"]
+  { rank=same; A; Z }
+  { rank=same; W; T }
+  { rank=same; S; O }
+  A -> W [label="ieee80211_start_\ntx_ba_session()"]
+  W -> S [label=".ampdu_action\n(TX_START)"]
+  W -> Z [label="driver refuses"]
+  S -> O [label="ADDBA Response,                              \nsuccess                              "]
+  O -> T [label="DELBA, local stop,\nor station removed", constraint=false]
+  S -> T [label="declined, or\n1 s timeout", constraint=false]
+  Z -> T [label="ieee80211_stop_\ntx_ba_cb()", dir=back]
+}

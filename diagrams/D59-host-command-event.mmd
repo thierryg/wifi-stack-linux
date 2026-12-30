@@ -1,0 +1,17 @@
+%% D59. The host command and event protocol over the shared ring
+%% Checked against: Linux 7.3
+%% Sources: intel/iwlwifi/fw/api/cmdhdr.h (iwl_cmd_header, SEQ_RX_FRAME bit 15), iwl-trans.h (iwl_trans_send_cmd)
+sequenceDiagram
+  participant D as Driver
+  participant CR as Command ring
+  participant F as Firmware
+  participant ER as Event ring
+  D->>CR: write cmd {cmd, group_id, sequence}
+  D->>F: ring doorbell
+  F->>F: dispatch by opcode, execute
+  F->>ER: response (same sequence)
+  F-->>D: interrupt
+  D->>ER: read response, match by sequence
+  Note over F,ER: notification: bit 15 of sequence set<br/>(unsolicited, e.g. RX frame, stats)
+  F->>ER: notification {seq | 0x8000}
+  F-->>D: interrupt

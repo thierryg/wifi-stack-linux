@@ -1,0 +1,22 @@
+// D23. Queuing stages and the limit that applies to each
+// Checked against: Linux 7.3
+// Sources: net/mac80211/tx.c, include/net/fq_impl.h, include/net/cfg80211.h
+digraph G {
+  graph [rankdir=LR, ranksep=1.2, nodesep=1.3, bgcolor="transparent"]
+  node [shape=box, style="filled,rounded", fontname="DejaVu Sans", fontsize=15, margin="0.18,0.12"]
+  edge [fontname="DejaVu Sans", fontsize=13, color="#56627a", fontcolor="#1d2433"]
+  S [label="1. Socket buffer\nlimit: TCP small queues,\nSO_SNDBUF", fillcolor="#e6f4e6", color="#4a8a4a"]
+  Q [label="2. mac80211 txq\nper station and TID\nlimit: CoDel 20 ms,\nfq_limit 8192 packets", fillcolor="#eef3fb", color="#4a6fa5"]
+  C [label="Airtime scheduler\nper access category\nlimit: deficit, AQL", fillcolor="#eef3fb", color="#4a6fa5"]
+  R [label="3. Driver ring, DMA\nlimit: ring size,\nAQL 5 to 12 ms", fillcolor="#fff4e0", color="#b5852b"]
+  W [label="4. Firmware queue\nlimit: vendor-defined,\ninvisible to the host", fillcolor="#fdf0e6", color="#b5652b"]
+  M [label="Air\nEDCA contention", fillcolor="#f1eafa", color="#7a5aa5"]
+  { rank=same; S; M }
+  { rank=same; Q; W }
+  { rank=same; C; R }
+  S -> Q [label="ndo_start_xmit"]
+  Q -> C [label="ieee80211_next_txq()"]
+  C -> R [label="ieee80211_tx_dequeue()                                                  \nback: TX status releases AQL,                                                  \ncharges airtime                                                  ", dir=both]
+  W -> R [label="doorbell", dir=back]
+  M -> W [label="transmit", dir=back]
+}

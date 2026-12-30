@@ -1,0 +1,22 @@
+/*
+ * wifi-sdio.dtso - Wi-Fi module of the ACME board: YOUR WORK STARTS HERE.
+ *
+ * This first draft compiles, and the module never answers on the bus.
+ * Fix it with the bindings listed in README.md, step 2.
+ * SPDX-License-Identifier: (GPL-2.0 OR BSD-3-Clause)
+ */
+/dts-v1/;
+/plugin/;
+
+&usdhc1 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "okay";
+
+	/* TODO: power sequence, supplies, a card that cannot be removed */
+
+	wifi@1 {
+		/* TODO: compatible, host-wake interrupt, MAC address */
+		reg = <1>;
+	};
+};

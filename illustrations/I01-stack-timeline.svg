@@ -1,0 +1,88 @@
+<!-- I01. Timeline of the Linux wireless stack
+     Checked against: Linux 7.3 (include/uapi/linux/wireless.h, net/mac80211/main.c) and the first
+     release tag that contains each file or symbol -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1d2433">
+  <text x="40" y="40" font-size="22" text-anchor="start" fill="#1f3f6e" font-weight="bold">Three generations of APIs, two decades of overlap</text>
+  <line x1="40" y1="290" x2="1160" y2="290" stroke="#4a6fa5" stroke-width="1.5" stroke-dasharray="none"/>
+  <line x1="92" y1="290" x2="92" y2="220" stroke="#b5652b" stroke-width="1.5" />
+  <circle cx="92.0" cy="290" r="7" fill="#b5652b"/>
+  <rect x="20" y="130" width="176" height="96" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.5" rx="6"/>
+  <text x="108" y="154" font-size="16" text-anchor="middle" font-weight="bold">1997</text>
+  <text x="108" y="182" font-size="16" text-anchor="middle">Wireless</text>
+  <text x="108" y="206" font-size="16" text-anchor="middle">Extensions</text>
+  <line x1="184.3" y1="290" x2="184.3" y2="340" stroke="#b5852b" stroke-width="1.5" />
+  <circle cx="184.3" cy="290" r="7" fill="#b5852b"/>
+  <rect x="96.3" y="340" width="176" height="96" fill="#fff4e0" stroke="#b5852b" stroke-width="1.5" rx="6"/>
+  <text x="184.3" y="364" font-size="16" text-anchor="middle" font-weight="bold">2005  2.6.14</text>
+  <text x="184.3" y="392" font-size="16" text-anchor="middle">ieee80211</text>
+  <text x="184.3" y="416" font-size="16" text-anchor="middle">library</text>
+  <line x1="276.6" y1="290" x2="276.6" y2="220" stroke="#b5852b" stroke-width="1.5" />
+  <circle cx="276.6" cy="290" r="7" fill="#b5852b"/>
+  <rect x="188.6" y="130" width="176" height="96" fill="#fff4e0" stroke="#b5852b" stroke-width="1.5" rx="6"/>
+  <text x="276.6" y="154" font-size="16" text-anchor="middle" font-weight="bold">2006  2.6.17</text>
+  <text x="276.6" y="182" font-size="16" text-anchor="middle">softmac</text>
+  <text x="276.6" y="206" font-size="16" text-anchor="middle">layer</text>
+  <line x1="368.9" y1="290" x2="368.9" y2="340" stroke="#4a6fa5" stroke-width="1.5" />
+  <circle cx="368.9" cy="290" r="7" fill="#4a6fa5"/>
+  <rect x="280.9" y="340" width="176" height="96" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5" rx="6"/>
+  <text x="368.9" y="364" font-size="16" text-anchor="middle" font-weight="bold">2007  2.6.22</text>
+  <text x="368.9" y="392" font-size="16" text-anchor="middle">mac80211</text>
+  <text x="368.9" y="416" font-size="16" text-anchor="middle">cfg80211</text>
+  <line x1="461.2" y1="290" x2="461.2" y2="220" stroke="#4a6fa5" stroke-width="1.5" />
+  <circle cx="461.2" cy="290" r="7" fill="#4a6fa5"/>
+  <rect x="373.2" y="130" width="176" height="96" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5" rx="6"/>
+  <text x="461.2" y="154" font-size="16" text-anchor="middle" font-weight="bold">2008  2.6.24</text>
+  <text x="461.2" y="182" font-size="16" text-anchor="middle">nl80211</text>
+  <text x="461.2" y="206" font-size="16" text-anchor="middle">netlink API</text>
+  <line x1="553.5" y1="290" x2="553.5" y2="340" stroke="#4a6fa5" stroke-width="1.5" />
+  <circle cx="553.5" cy="290" r="7" fill="#4a6fa5"/>
+  <rect x="465.5" y="340" width="176" height="96" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5" rx="6"/>
+  <text x="553.5" y="364" font-size="16" text-anchor="middle" font-weight="bold">2008  2.6.27</text>
+  <text x="553.5" y="392" font-size="16" text-anchor="middle">mac80211_hwsim</text>
+  <text x="553.5" y="416" font-size="16" text-anchor="middle">simulator</text>
+  <line x1="645.8" y1="290" x2="645.8" y2="220" stroke="#4a6fa5" stroke-width="1.5" />
+  <circle cx="645.8" cy="290" r="7" fill="#4a6fa5"/>
+  <rect x="557.8" y="130" width="176" height="96" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5" rx="6"/>
+  <text x="645.8" y="154" font-size="16" text-anchor="middle" font-weight="bold">2009  2.6.32</text>
+  <text x="645.8" y="182" font-size="16" text-anchor="middle">cfg80211 SME</text>
+  <text x="645.8" y="206" font-size="16" text-anchor="middle">connect API</text>
+  <line x1="738.1" y1="290" x2="738.1" y2="340" stroke="#4a6fa5" stroke-width="1.5" />
+  <circle cx="738.1" cy="290" r="7" fill="#4a6fa5"/>
+  <rect x="650.1" y="340" width="176" height="96" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5" rx="6"/>
+  <text x="738.1" y="364" font-size="16" text-anchor="middle" font-weight="bold">2015  4.1</text>
+  <text x="738.1" y="392" font-size="16" text-anchor="middle">pull-mode</text>
+  <text x="738.1" y="416" font-size="16" text-anchor="middle">TX queues</text>
+  <line x1="830.4" y1="290" x2="830.4" y2="220" stroke="#4a6fa5" stroke-width="1.5" />
+  <circle cx="830.4" cy="290" r="7" fill="#4a6fa5"/>
+  <rect x="742.4" y="130" width="176" height="96" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5" rx="6"/>
+  <text x="830.4" y="154" font-size="16" text-anchor="middle" font-weight="bold">2018  4.15 / 4.19</text>
+  <text x="830.4" y="182" font-size="16" text-anchor="middle">in-kernel regdb</text>
+  <text x="830.4" y="206" font-size="16" text-anchor="middle">Wi-Fi 6 (HE)</text>
+  <line x1="922.7" y1="290" x2="922.7" y2="340" stroke="#4a6fa5" stroke-width="1.5" />
+  <circle cx="922.6999999999999" cy="290" r="7" fill="#4a6fa5"/>
+  <rect x="834.7" y="340" width="176" height="96" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5" rx="6"/>
+  <text x="922.7" y="364" font-size="16" text-anchor="middle" font-weight="bold">2022  6.0</text>
+  <text x="922.7" y="392" font-size="16" text-anchor="middle">per-link state</text>
+  <text x="922.7" y="416" font-size="16" text-anchor="middle">for MLO</text>
+  <line x1="1015" y1="290" x2="1015" y2="220" stroke="#4a6fa5" stroke-width="1.5" />
+  <circle cx="1015.0" cy="290" r="7" fill="#4a6fa5"/>
+  <rect x="927" y="130" width="176" height="96" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5" rx="6"/>
+  <text x="1015" y="154" font-size="16" text-anchor="middle" font-weight="bold">2023  6.3 / 6.7</text>
+  <text x="1015" y="182" font-size="16" text-anchor="middle">WEXT refuses MLO</text>
+  <text x="1015" y="206" font-size="16" text-anchor="middle">one wiphy mutex</text>
+  <line x1="1107.3" y1="290" x2="1107.3" y2="340" stroke="#7a5aa5" stroke-width="1.5" />
+  <circle cx="1107.3" cy="290" r="7" fill="#7a5aa5"/>
+  <rect x="1004" y="340" width="176" height="96" fill="#f1eafa" stroke="#7a5aa5" stroke-width="1.5" rx="6"/>
+  <text x="1092" y="364" font-size="16" text-anchor="middle" font-weight="bold">2026  7.0</text>
+  <text x="1092" y="392" font-size="16" text-anchor="middle">Wi-Fi 8 (UHR)</text>
+  <text x="1092" y="416" font-size="16" text-anchor="middle">first support</text>
+  <rect x="40" y="490" width="24" height="20" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.5" />
+  <text x="74" y="506" font-size="17" text-anchor="start">ioctl era</text>
+  <rect x="210" y="490" width="24" height="20" fill="#fff4e0" stroke="#b5852b" stroke-width="1.5" />
+  <text x="244" y="506" font-size="17" text-anchor="start">softmac forks</text>
+  <rect x="420" y="490" width="24" height="20" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5" />
+  <text x="454" y="506" font-size="17" text-anchor="start">cfg80211 and mac80211</text>
+  <rect x="720" y="490" width="24" height="20" fill="#f1eafa" stroke="#7a5aa5" stroke-width="1.5" />
+  <text x="754" y="506" font-size="17" text-anchor="start">draft standard</text>
+  <text x="40" y="545" font-size="17" text-anchor="start" fill="#56627a">Version = first release tag that contains the code. Wireless Extensions still ship, as a compatibility layer.</text>
+</svg>

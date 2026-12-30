@@ -1,0 +1,29 @@
+// D21. mac80211 receive path
+// Checked against: Linux 7.3
+// Sources: net/mac80211/rx.c (ieee80211_rx_list, ieee80211_rx_monitor, ieee80211_prepare_and_rx_handle, ieee80211_invoke_rx_handlers, ieee80211_rx_handlers)
+digraph D21 {
+  graph [rankdir=TB, nodesep=0.4, ranksep=0.4, fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", fontname="DejaVu Sans", fontsize=13, margin="0.1,0.07"];
+  edge [color="#4a6fa5", fontname="DejaVu Sans", fontsize=12];
+  napi [label="Driver NAPI poll\nfills rx_status", fillcolor="#fff4e0", color="#b5852b"];
+  list [label="ieee80211_rx_list()\nrate and state checks"];
+  mon  [label="ieee80211_rx_monitor()\ncopy with radiotap"];
+  fast [label="fast_rx?", shape=diamond, style=filled];
+  chk  [label="check_dup, check"];
+  reo  [label="reorder buffer\n(Block Ack)"];
+  hnd  [label="rx_path_lock:\nsta_process, decrypt,\ndefragment, amsdu"];
+  data [label="rx_h_data:\nport control, 802.3"];
+  mlme [label="rx_h_mgmt:\nskb_queue, then MLME"];
+  e8023 [label="ieee80211_rx_8023()"];
+  up   [label="GRO, IP stack,\nor bridge", fillcolor="#e6f4e6", color="#4a8a4a"];
+  {rank=same; napi; list; mon; fast;}
+  {rank=same; up; data; hnd; reo; chk;}
+  napi -> list -> mon -> fast;
+  up -> data -> hnd -> reo -> chk [dir=back];
+  fast -> chk [label=" no"];
+  fast -> e8023 [label="yes ", constraint=false];
+  list -> e8023 [label=" already Ethernet\n (RX_FLAG_8023)"];
+  e8023 -> up;
+  hnd -> mlme;
+  napi -> up [style=invis];
+}

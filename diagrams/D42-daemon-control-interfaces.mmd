@@ -1,0 +1,28 @@
+%% D42. Daemon control interfaces
+%% Checked against: hostapd and wpa_supplicant 2.12.2, iwd 3.12; OpenWrt main (2026-12-29) for ubus
+%% Sources: wpa_supplicant/ctrl_iface_unix.c, wpa_supplicant/dbus/dbus_new.h, iwd src/dbus.h, src/iwd-dbus.conf, OpenWrt wpa_supplicant.uc
+flowchart LR
+  CLI["wpa_cli, scripts"]:::user
+  NM["NetworkManager"]:::user
+  IC["iwctl, agents"]:::user
+  HC["hostapd_cli, scripts"]:::user
+  NF["netifd (OpenWrt)"]:::user
+  W["wpa_supplicant"]:::user
+  I["iwd"]:::user
+  H["hostapd"]:::user
+  K["Kernel: nl80211"]:::kernel
+  CLI -->|"UNIX socket<br/>/run/wpa_supplicant/wlan0"| W
+  NM -->|"D-Bus<br/>fi.w1.wpa_supplicant1"| W
+  NM -.->|"D-Bus, experimental backend"| I
+  IC -->|"D-Bus<br/>net.connman.iwd"| I
+  HC -->|"UNIX socket<br/>/var/run/hostapd/wlan0"| H
+  NF -->|"ubus, patched build"| H
+  NF -->|"ubus, patched build"| W
+  W <-->|"generic netlink"| K
+  I <-->|"generic netlink"| K
+  H <-->|"generic netlink"| K
+  classDef user fill:#e6f4e6,stroke:#4a8a4a
+  classDef kernel fill:#eef3fb,stroke:#4a6fa5
+  classDef driver fill:#fff4e0,stroke:#b5852b
+  classDef fw fill:#fdf0e6,stroke:#b5652b
+  classDef air fill:#f1eafa,stroke:#7a5aa5

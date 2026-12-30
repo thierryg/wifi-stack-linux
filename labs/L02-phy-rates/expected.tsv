@@ -1,0 +1,29 @@
+# Published rates in Mbit/s, copied with the precision of their source:
+#   HT   https://en.wikipedia.org/wiki/IEEE_802.11n-2009   (one decimal)
+#   VHT  https://en.wikipedia.org/wiki/IEEE_802.11ac-2013  (one decimal)
+#   HE   https://en.wikipedia.org/wiki/Wi-Fi_6             (one decimal or integer)
+#   EHT  https://en.wikipedia.org/wiki/Wi-Fi_7             (integer)
+# Read on 2026-12-29. "invalid" = the combination is not defined.
+# gen	width_mhz	mcs	nss	gi_us	rate
+HT	20	0	1	0.8	6.5
+HT	20	7	1	0.4	72.2
+HT	20	15	2	0.8	130
+HT	40	15	2	0.4	300
+HT	40	31	4	0.4	600
+VHT	20	8	1	0.4	86.7
+VHT	20	9	1	0.4	invalid
+VHT	40	9	1	0.4	200
+VHT	80	0	1	0.8	29.3
+VHT	80	9	1	0.4	433.3
+VHT	160	9	1	0.4	866.7
+HE	20	0	1	0.8	8.6
+HE	20	11	1	0.8	143.4
+HE	40	11	1	0.8	286.8
+HE	80	11	1	0.8	600.5
+HE	80	7	1	1.6	340
+HE	160	11	1	0.8	1201
+EHT	20	13	1	0.8	172
+EHT	80	12	1	3.2	551
+EHT	160	13	1	0.8	1441
+EHT	320	0	1	1.6	136
+EHT	320	13	1	0.8	2882

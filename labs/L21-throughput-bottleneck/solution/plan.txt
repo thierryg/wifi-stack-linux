@@ -1,0 +1,8 @@
+# One knob per suspected layer, and a baseline. Three rounds give a median and
+# a spread; one round gives an anecdote.
+repeat 3
+knob base
+knob cpu
+knob air
+knob bus
+knob window

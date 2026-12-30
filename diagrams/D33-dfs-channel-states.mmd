@@ -1,0 +1,18 @@
+%% D33. DFS channel states
+%% Checked against: Linux 7.3
+%% Sources: include/uapi/linux/nl80211.h (enum nl80211_dfs_state, enum nl80211_radar_event), net/wireless/mlme.c, include/net/cfg80211.h
+stateDiagram-v2
+  direction LR
+  state "USABLE: a CAC is required" as US
+  state "AVAILABLE: may beacon" as AV
+  state "UNAVAILABLE: non-occupancy" as UN
+  [*] --> US: rule with NL80211_RRF_DFS
+  US --> AV: CAC_FINISHED (60 s by default)
+  US --> UN: RADAR_DETECTED during CAC
+  AV --> UN: RADAR_DETECTED in service
+  UN --> US: NOP_FINISHED (30 min)
+  AV --> US: PRE_CAC_EXPIRED (channel unused, not ETSI)
+  classDef kernel fill:#eef3fb,stroke:#4a6fa5
+  classDef air fill:#f1eafa,stroke:#7a5aa5
+  class US,AV kernel
+  class UN air

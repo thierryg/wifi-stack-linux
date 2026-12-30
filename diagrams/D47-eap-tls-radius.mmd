@@ -1,0 +1,21 @@
+%% D47. EAP-TLS through RADIUS
+%% Checked against: hostapd and wpa_supplicant 2.12.2
+%% Sources: src/ap/ieee802_1x.c, src/eap_peer/eap_tls.c, src/radius/radius_client.c; RFC 5216, RFC 9190, RFC 3579
+sequenceDiagram
+  participant S as Supplicant
+  participant A as Authenticator (hostapd)
+  participant R as RADIUS server
+  S->>A: Association, AKM 802.1X
+  A->>S: EAP-Request / Identity
+  S->>A: EAP-Response / anonymous@example.com
+  A->>R: Access-Request (EAP-Message, Message-Authenticator)
+  R->>S: Access-Challenge: EAP-TLS Start
+  S->>R: ClientHello
+  R->>S: ServerHello, server certificate
+  Note over S: Checks CA and domain_match.<br/>Without them, any server is accepted
+  S->>R: Client certificate, proof of the private key
+  Note over R: Checks the client chain and revocation
+  Note over S,R: Both export the MSK from TLS
+  R->>A: Access-Accept with the MSK (MS-MPPE keys)
+  A->>S: EAP-Success
+  Note over S,A: PMK = start of the MSK, then the 4-way handshake

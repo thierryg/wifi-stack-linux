@@ -1,0 +1,32 @@
+// D26. The minstrel_ht feedback loop
+// Checked against: Linux 7.3
+// Sources: net/mac80211/rc80211_minstrel_ht.c
+digraph G {
+  graph [rankdir=LR, ranksep=0.9, nodesep=0.55, bgcolor="transparent"]
+  node [shape=box, style="filled,rounded", fontname="DejaVu Sans", fontsize=15, margin="0.18,0.12"]
+  edge [fontname="DejaVu Sans", fontsize=13, color="#56627a", fontcolor="#1d2433"]
+  T [label="TX status: rate,\nattempts, ACKs", fillcolor="#fff4e0", color="#b5852b"]
+  C [label="Count attempts and\nsuccesses per rate", fillcolor="#eef3fb", color="#4a6fa5"]
+  I [label="50 ms since\nlast update?", fillcolor="#eef3fb", color="#4a6fa5", shape=diamond, style="filled", margin="0.02,0.02"]
+  F [label="Filter success probability,\nestimate throughput", fillcolor="#eef3fb", color="#4a6fa5"]
+  U [label="Pick max_tp_rate[0..3]\nand max_prob_rate,\npublish the rate table", fillcolor="#eef3fb", color="#4a6fa5"]
+  G [label="20 ms since\nlast sample?", fillcolor="#eef3fb", color="#4a6fa5", shape=diamond, style="filled", margin="0.02,0.02"]
+  S [label="One frame at a\nsample rate, count 1", fillcolor="#eef3fb", color="#4a6fa5"]
+  X [label="Send with the\nrate table", fillcolor="#eef3fb", color="#4a6fa5"]
+  A [label="Driver and air", fillcolor="#f1eafa", color="#7a5aa5"]
+  { rank=same; T; A }
+  { rank=same; C; S; X }
+  { rank=same; I; G }
+  { rank=same; F; U }
+  T -> C [label=""]
+  C -> I [label=""]
+  I -> F [label="yes"]
+  F -> U [label=""]
+  I -> G [label="no"]
+  G -> U [label="", dir=back]
+  S -> G [label="yes", dir=back]
+  X -> G [label="no", dir=back]
+  A -> S [label="", dir=back]
+  A -> X [label="", dir=back]
+  A -> T [label=""]
+}

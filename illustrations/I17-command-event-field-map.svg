@@ -1,0 +1,56 @@
+<!-- I17. A recovered command/event field map with offsets, types, and direction
+     Checked against: Linux 7.3, intel/iwlwifi/fw/api/cmdhdr.h (iwl_cmd_header); synthetic example values -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1d2433">
+  <text x="30" y="40" font-weight="bold" font-size="22" fill="#1f3f6e">A recovered field map: command down, event up (offsets in bytes)</text>
+
+  <!-- byte ruler -->
+  <g font-size="14" fill="#56627a" text-anchor="middle">
+    <text x="90" y="86">0</text><text x="190" y="86">1</text><text x="290" y="86">2-3</text><text x="430" y="86">4-5</text><text x="610" y="86">6-9</text><text x="860" y="86">10..</text>
+  </g>
+
+  <!-- command row -->
+  <text x="30" y="128" font-weight="bold" fill="#4a8a4a">Command (host → firmware)</text>
+  <g stroke="#4a6fa5" stroke-width="1.5">
+    <rect x="40" y="140" width="100" height="70" fill="#eef3fb"/>
+    <rect x="140" y="140" width="100" height="70" fill="#eef3fb"/>
+    <rect x="240" y="140" width="140" height="70" fill="#eef3fb"/>
+    <rect x="380" y="140" width="140" height="70" fill="#eef3fb"/>
+    <rect x="520" y="140" width="200" height="70" fill="#ffffff"/>
+    <rect x="720" y="140" width="430" height="70" fill="#fce9d6" stroke="#b5652b"/>
+  </g>
+  <g text-anchor="middle" font-size="16">
+    <text x="90" y="172">opcode</text><text x="90" y="194" font-size="13" fill="#56627a">u8</text>
+    <text x="190" y="172">group</text><text x="190" y="194" font-size="13" fill="#56627a">u8</text>
+    <text x="310" y="172">sequence</text><text x="310" y="194" font-size="13" fill="#56627a">le16</text>
+    <text x="450" y="172">length</text><text x="450" y="194" font-size="13" fill="#56627a">le16</text>
+    <text x="620" y="172">param</text><text x="620" y="194" font-size="13" fill="#56627a">le32 (enum)</text>
+    <text x="935" y="172">payload bytes</text><text x="935" y="194" font-size="13" fill="#8a4a1e">measured by length (air-facing)</text>
+  </g>
+
+  <!-- event row -->
+  <text x="30" y="268" font-weight="bold" fill="#7a5aa5">Event / response (firmware → host)</text>
+  <g stroke="#7a5aa5" stroke-width="1.5">
+    <rect x="40" y="280" width="100" height="70" fill="#f1eafa"/>
+    <rect x="140" y="280" width="100" height="70" fill="#f1eafa"/>
+    <rect x="240" y="280" width="140" height="70" fill="#f1eafa"/>
+    <rect x="380" y="280" width="140" height="70" fill="#f1eafa"/>
+    <rect x="520" y="280" width="630" height="70" fill="#ffffff"/>
+  </g>
+  <g text-anchor="middle" font-size="16">
+    <text x="90" y="312">opcode</text><text x="90" y="334" font-size="13" fill="#56627a">u8</text>
+    <text x="190" y="312">group</text><text x="190" y="334" font-size="13" fill="#56627a">u8</text>
+    <text x="310" y="312">seq | 0x8000</text><text x="310" y="334" font-size="13" fill="#56627a">bit15 = unsolicited</text>
+    <text x="450" y="312">status</text><text x="450" y="334" font-size="13" fill="#56627a">le16</text>
+    <text x="835" y="312">response payload</text>
+  </g>
+
+  <!-- legend / notes -->
+  <text x="30" y="400" font-weight="bold" font-size="18" fill="#1f3f6e">How each field was classified</text>
+  <g font-size="16">
+    <text x="30" y="432">sequence: varies on its own → counter; the event echoes it, bit 15 set → it is a response.</text>
+    <text x="30" y="462">length: equals the size of what follows → it is a length. This is the security-relevant field.</text>
+    <text x="30" y="492">param: a few discrete values across captures → an enum. opcode/group: constant per command → identity.</text>
+  </g>
+  <rect x="30" y="512" width="1120" height="36" fill="#fff4e0" stroke="#b5852b" stroke-width="1.5"/>
+  <text x="40" y="536" font-size="15">The highlighted length drives the parser audited in Module 27: a handler that trusts it without a bounds check is the classic bug. Values here are synthetic.</text>
+</svg>

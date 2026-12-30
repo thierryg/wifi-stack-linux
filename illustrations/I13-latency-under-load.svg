@@ -1,0 +1,25 @@
+<!-- I13. Latency under load: annotated example with invented values, not a measurement
+     Checked against: Linux 7.3, net/mac80211/tx.c (CoDel target 20 ms, interval 100 ms), include/net/cfg80211.h (AQL limits)
+     Values are synthetic. They show shapes, not results. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1d2433">
+  <rect x="310" y="90" width="350" height="360" fill="#f3f5f9"/>
+  <g stroke="#dfe3ea" stroke-width="1"><line x1="110" y1="330" x2="860" y2="330"/><line x1="110" y1="210" x2="860" y2="210"/><line x1="110" y1="90" x2="860" y2="90"/></g>
+  <line x1="110" y1="450" x2="860" y2="450" stroke="#66728a" stroke-width="1.5"/>
+  <g fill="#56627a" text-anchor="end"><text x="100" y="456">0</text><text x="100" y="336">100</text><text x="100" y="216">200</text><text x="100" y="96">300</text></g>
+  <g fill="#56627a" text-anchor="middle"><text x="110" y="474">0</text><text x="360" y="474">10</text><text x="610" y="474">20</text><text x="860" y="474">30</text><text x="485" y="500">time (s)</text></g>
+  <text x="40" y="36" font-size="22" font-weight="bold" fill="#1f3f6e">Ping round trip during a bulk download</text>
+  <text x="40" y="66" fill="#56627a">Round-trip time (ms)</text>
+  <text x="485" y="116" text-anchor="middle" fill="#56627a">TCP download running, 8 s to 22 s</text>
+  <path d="M110 444 L116 444 L122 442 L129 445 L135 443 L141 443 L148 445 L154 443 L160 445 L166 443 L172 445 L179 445 L185 443 L191 441 L198 445 L204 444 L210 442 L216 441 L222 442 L229 443 L235 441 L241 445 L248 441 L254 444 L260 445 L266 445 L272 444 L279 441 L285 444 L291 442 L298 442 L304 443 L310 434 L316 418 L322 397 L329 373 L335 346 L341 328 L348 308 L354 283 L360 263 L366 243 L372 216 L379 196 L385 179 L391 163 L398 156 L404 144 L410 144 L416 155 L422 147 L429 171 L435 174 L441 176 L448 195 L454 192 L460 200 L466 184 L472 175 L479 170 L485 155 L491 159 L498 146 L504 147 L510 150 L516 158 L522 159 L529 166 L535 184 L541 186 L548 200 L554 187 L560 183 L566 169 L572 163 L579 165 L585 156 L591 146 L598 158 L604 153 L610 165 L616 175 L622 185 L629 179 L635 197 L641 197 L648 192 L654 178 L660 180 L666 207 L672 234 L679 261 L685 288 L691 315 L698 342 L704 369 L710 396 L716 423 L722 445 L729 443 L735 443 L741 441 L748 441 L754 441 L760 444 L766 443 L772 443 L779 441 L785 441 L791 444 L798 444 L804 444 L810 444 L816 443 L822 442 L829 444 L835 445 L841 443 L848 443 L854 442 L860 441" fill="none" stroke="#c05a1c" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M110 442 L116 443 L122 442 L129 442 L135 445 L141 441 L148 441 L154 441 L160 441 L166 443 L172 443 L179 445 L185 442 L191 445 L198 445 L204 444 L210 444 L216 444 L222 445 L229 445 L235 444 L241 445 L248 443 L254 445 L260 441 L266 442 L272 444 L279 444 L285 444 L291 443 L298 445 L304 441 L310 409 L316 412 L322 415 L329 418 L335 420 L341 422 L348 421 L354 423 L360 423 L366 423 L372 426 L379 423 L385 429 L391 431 L398 423 L404 425 L410 426 L416 421 L422 424 L429 420 L435 417 L441 419 L448 422 L454 427 L460 428 L466 430 L472 425 L479 425 L485 421 L491 423 L498 422 L504 418 L510 417 L516 420 L522 422 L529 423 L535 425 L541 429 L548 426 L554 426 L560 427 L566 425 L572 422 L579 422 L585 419 L591 419 L598 424 L604 423 L610 423 L616 424 L622 427 L629 427 L635 425 L641 424 L648 422 L654 419 L660 418 L666 420 L672 443 L679 442 L685 441 L691 445 L698 442 L704 441 L710 441 L716 442 L722 443 L729 444 L735 441 L741 444 L748 441 L754 441 L760 443 L766 443 L772 441 L779 442 L785 444 L791 445 L798 444 L804 441 L810 441 L816 444 L822 441 L829 440 L835 442 L841 444 L848 443 L854 445 L860 445" fill="none" stroke="#2f62a8" stroke-width="2.5" stroke-linejoin="round"/>
+  <g stroke-width="1.5" fill="none" stroke="#66728a"><path d="M650 180 L 880 130"/><path d="M650 422 L 880 330"/><path d="M215 442 L 215 380"/></g>
+  <rect x="886" y="104" width="14" height="14" fill="#c05a1c"/><text x="908" y="118" font-weight="bold">Queue in the device</text>
+  <text x="886" y="144">No airtime limit: the ring</text><text x="886" y="168">fills, ping waits behind it.</text>
+  <text x="886" y="192">Added delay: about 220 ms</text>
+  <rect x="886" y="304" width="14" height="14" fill="#2f62a8"/><text x="908" y="318" font-weight="bold">Queue in mac80211</text>
+  <text x="886" y="344">FQ-CoDel and AQL: ping has</text><text x="886" y="368">its own flow queue.</text>
+  <text x="886" y="392">Added delay: about 20 ms</text>
+  <text x="215" y="370" text-anchor="middle">idle: about 6 ms</text>
+  <rect x="40" y="514" width="1120" height="36" fill="#fff4e0" stroke="#b5852b"/>
+  <text x="600" y="539" text-anchor="middle" font-weight="bold">Annotated example with invented values. Not a measurement: Lab L21 produces yours.</text>
+</svg>

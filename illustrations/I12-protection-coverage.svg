@@ -1,0 +1,54 @@
+<!-- I12. Protection coverage by frame type
+     Checked against: Linux 7.3 (include/linux/ieee80211.h _ieee80211_is_robust_mgmt_frame(), net/mac80211/rx.c ieee80211_drop_unencrypted_mgmt()), hostapd 2.12.2 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1d2433">
+  <text x="436.0" y="30" text-anchor="middle" font-weight="bold" fill="#1f3f6e">WPA2, no PMF</text><text x="436.0" y="54" text-anchor="middle" font-size="16" fill="#56627a">ieee80211w=0</text>
+  <text x="653.0" y="30" text-anchor="middle" font-weight="bold" fill="#1f3f6e">+ PMF required</text><text x="653.0" y="54" text-anchor="middle" font-size="16" fill="#56627a">ieee80211w=2</text>
+  <text x="870.0" y="30" text-anchor="middle" font-weight="bold" fill="#1f3f6e">+ beacon_prot</text><text x="870.0" y="54" text-anchor="middle" font-size="16" fill="#56627a">BIGTK</text>
+  <text x="1087.0" y="30" text-anchor="middle" font-weight="bold" fill="#1f3f6e">+ 802.11bi</text><text x="1087.0" y="54" text-anchor="middle" font-size="16" fill="#56627a">drafts, EPPKE</text>
+  <text x="20" y="97">Unicast data payload</text>
+  <rect x="330" y="68" width="212" height="46" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5"/><text x="436.0" y="97" text-anchor="middle">encrypted</text>
+  <rect x="547" y="68" width="212" height="46" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5"/><text x="653.0" y="97" text-anchor="middle">encrypted</text>
+  <rect x="764" y="68" width="212" height="46" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5"/><text x="870.0" y="97" text-anchor="middle">encrypted</text>
+  <rect x="981" y="68" width="212" height="46" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5"/><text x="1087.0" y="97" text-anchor="middle">encrypted</text>
+  <text x="20" y="146">Group data payload</text>
+  <rect x="330" y="117" width="212" height="46" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5"/><text x="436.0" y="146" text-anchor="middle">encrypted</text>
+  <rect x="547" y="117" width="212" height="46" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5"/><text x="653.0" y="146" text-anchor="middle">encrypted</text>
+  <rect x="764" y="117" width="212" height="46" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5"/><text x="870.0" y="146" text-anchor="middle">encrypted</text>
+  <rect x="981" y="117" width="212" height="46" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5"/><text x="1087.0" y="146" text-anchor="middle">encrypted</text>
+  <text x="20" y="195">MAC header, frame sizes</text>
+  <rect x="330" y="166" width="212" height="46" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.5"/><text x="436.0" y="195" text-anchor="middle">in the clear</text>
+  <rect x="547" y="166" width="212" height="46" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.5"/><text x="653.0" y="195" text-anchor="middle">in the clear</text>
+  <rect x="764" y="166" width="212" height="46" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.5"/><text x="870.0" y="195" text-anchor="middle">in the clear</text>
+  <rect x="981" y="166" width="212" height="46" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.5"/><text x="1087.0" y="195" text-anchor="middle">in the clear</text>
+  <text x="20" y="244">Deauth, Disassoc, SA Query</text>
+  <rect x="330" y="215" width="212" height="46" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.5"/><text x="436.0" y="244" text-anchor="middle">in the clear</text>
+  <rect x="547" y="215" width="212" height="46" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5"/><text x="653.0" y="244" text-anchor="middle">encrypted</text>
+  <rect x="764" y="215" width="212" height="46" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5"/><text x="870.0" y="244" text-anchor="middle">encrypted</text>
+  <rect x="981" y="215" width="212" height="46" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5"/><text x="1087.0" y="244" text-anchor="middle">encrypted</text>
+  <text x="20" y="293">Group Deauth, Disassoc</text>
+  <rect x="330" y="264" width="212" height="46" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.5"/><text x="436.0" y="293" text-anchor="middle">in the clear</text>
+  <rect x="547" y="264" width="212" height="46" fill="#fff4e0" stroke="#b5852b" stroke-width="1.5"/><text x="653.0" y="293" text-anchor="middle">authenticated</text>
+  <rect x="764" y="264" width="212" height="46" fill="#fff4e0" stroke="#b5852b" stroke-width="1.5"/><text x="870.0" y="293" text-anchor="middle">authenticated</text>
+  <rect x="981" y="264" width="212" height="46" fill="#fff4e0" stroke="#b5852b" stroke-width="1.5"/><text x="1087.0" y="293" text-anchor="middle">authenticated</text>
+  <text x="20" y="342">Beacon</text>
+  <rect x="330" y="313" width="212" height="46" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.5"/><text x="436.0" y="342" text-anchor="middle">in the clear</text>
+  <rect x="547" y="313" width="212" height="46" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.5"/><text x="653.0" y="342" text-anchor="middle">in the clear</text>
+  <rect x="764" y="313" width="212" height="46" fill="#fff4e0" stroke="#b5852b" stroke-width="1.5"/><text x="870.0" y="342" text-anchor="middle">authenticated</text>
+  <rect x="981" y="313" width="212" height="46" fill="#fff4e0" stroke="#b5852b" stroke-width="1.5"/><text x="1087.0" y="342" text-anchor="middle">authenticated</text>
+  <text x="20" y="391">Probe, Authentication</text>
+  <rect x="330" y="362" width="212" height="46" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.5"/><text x="436.0" y="391" text-anchor="middle">in the clear</text>
+  <rect x="547" y="362" width="212" height="46" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.5"/><text x="653.0" y="391" text-anchor="middle">in the clear</text>
+  <rect x="764" y="362" width="212" height="46" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.5"/><text x="870.0" y="391" text-anchor="middle">in the clear</text>
+  <rect x="981" y="362" width="212" height="46" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.5"/><text x="1087.0" y="391" text-anchor="middle">in the clear</text>
+  <text x="20" y="440">Association Req. / Resp.</text>
+  <rect x="330" y="411" width="212" height="46" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.5"/><text x="436.0" y="440" text-anchor="middle">in the clear</text>
+  <rect x="547" y="411" width="212" height="46" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.5"/><text x="653.0" y="440" text-anchor="middle">in the clear</text>
+  <rect x="764" y="411" width="212" height="46" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.5"/><text x="870.0" y="440" text-anchor="middle">in the clear</text>
+  <rect x="981" y="411" width="212" height="46" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5"/><text x="1087.0" y="440" text-anchor="middle">encrypted</text>
+  <text x="20" y="489">ACK, RTS, CTS, Block Ack</text>
+  <rect x="330" y="460" width="212" height="46" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.5"/><text x="436.0" y="489" text-anchor="middle">in the clear</text>
+  <rect x="547" y="460" width="212" height="46" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.5"/><text x="653.0" y="489" text-anchor="middle">in the clear</text>
+  <rect x="764" y="460" width="212" height="46" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.5"/><text x="870.0" y="489" text-anchor="middle">in the clear</text>
+  <rect x="981" y="460" width="212" height="46" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.5"/><text x="1087.0" y="489" text-anchor="middle">in the clear</text>
+  <text x="20" y="540" font-size="16" fill="#56627a">Each column adds one mechanism to the previous one. Encrypted also means authenticated. Public action frames stay in the clear.</text>
+</svg>

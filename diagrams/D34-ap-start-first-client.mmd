@@ -1,0 +1,25 @@
+%% D34. AP start and first client
+%% Checked against: Linux 7.3, hostapd 2.12.2
+%% Sources: net/mac80211/cfg.c (ieee80211_start_ap, ieee80211_add_station), include/uapi/linux/nl80211.h
+sequenceDiagram
+  participant H as hostapd
+  participant C as cfg80211
+  participant M as mac80211
+  participant D as Driver
+  participant S as Station
+  H->>C: NL80211_CMD_START_AP (beacon head, tail, chandef)
+  C->>M: .start_ap()
+  M->>D: channel context, .start_ap(), .link_info_changed()
+  D->>M: ieee80211_beacon_get_template()
+  D-->>S: beacons
+  S->>H: Authentication (NL80211_CMD_FRAME event)
+  H->>C: NL80211_CMD_NEW_STATION: ieee80211_add_station()
+  M->>D: .sta_state(): the station exists in the device
+  H->>S: Authentication response (NL80211_CMD_FRAME)
+  S->>H: Association request
+  H->>C: NL80211_CMD_SET_STATION: AID, capabilities, ASSOCIATED
+  H->>S: Association response
+  H->>S: 4-way handshake over the control port
+  H->>C: NL80211_CMD_NEW_KEY (pairwise key)
+  H->>C: NL80211_CMD_SET_STATION: AUTHORIZED
+  Note over M,S: data may flow

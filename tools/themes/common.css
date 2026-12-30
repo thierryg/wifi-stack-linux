@@ -1,0 +1,40 @@
+/* Shared by slides and handbook. Fonts are local; nothing is fetched. */
+html { font-family: "DejaVu Sans", "Liberation Sans", sans-serif; color: #1d2433; }
+h1, h2, h3, h4 { color: #1f3f6e; line-height: 1.2; }
+a { color: #245fa8; text-decoration: none; }
+code, pre { font-family: "DejaVu Sans Mono", "Liberation Mono", monospace; }
+code { background: #eef1f6; padding: 0 .2em; border-radius: 2px; font-size: .88em; overflow-wrap: anywhere; }
+pre { background: #f5f7fa; border-left: 3px solid #4a6fa5; padding: .5em .8em; line-height: 1.35;
+      white-space: pre-wrap; overflow-wrap: anywhere; }
+pre code { background: none; padding: 0; font-size: 1em; }
+pre code a { color: inherit; }
+table { border-collapse: collapse; width: 100%; }
+th { background: #1f3f6e; color: #fff; text-align: left; }
+th code { background: none; color: #fff; }
+th, td { padding: .3em .55em; border: .5pt solid #c8d2e0; vertical-align: top; }
+tr:nth-child(even) td { background: #f5f7fa; }
+figure { margin: 0; text-align: center; }
+figcaption { color: #56627a; font-size: .8em; margin-top: .3em; }
+blockquote { margin: .6em 0; padding: .1em .9em; border-left: 3px solid #a0aec4; color: #3c475c; }
+.columns { display: flex; gap: 2em; }
+.columns > .column { flex: 1 1 0; min-width: 0; }
+
+/* Callouts. The label carries the meaning; the color only repeats it. */
+.older, .security, .embedded, .pitfall { border-left: 4px solid; padding: .35em .8em; margin: .6em 0; }
+.older::before, .security::before, .embedded::before, .pitfall::before { font-weight: bold; }
+.older { border-color: #7a5aa5; background: #f6f2fb; } .older::before { content: "On older kernels. "; color: #5f3f8c; }
+.security { border-color: #b03a3a; background: #fcf1f1; } .security::before { content: "Security. "; color: #8f2a2a; }
+.embedded { border-color: #3a8a5a; background: #f0f8f3; } .embedded::before { content: "Embedded. "; color: #26683f; }
+.pitfall { border-color: #b5852b; background: #fdf7ea; } .pitfall::before { content: "Pitfall. "; color: #85600f; }
+.older > p, .security > p, .embedded > p, .pitfall > p { margin: .15em 0; }
+.older > p:first-child, .security > p:first-child, .embedded > p:first-child, .pitfall > p:first-child { display: inline; }
+
+/* Pandoc highlighting classes */
+.kw, .cf { color: #1f4f96; font-weight: bold; } .dt { color: #7a3f8f; } .co, .do, .an, .in { color: #66728a; font-style: italic; }
+.st, .ch, .vs, .ss { color: #2d7042; } .dv, .bn, .fl { color: #9a5310; } .pp, .im { color: #8a4b14; }
+.fu, .bu { color: #225f86; } .va { color: #5a4a10; } .er, .al { color: #b03a3a; }
+
+#toc ul { list-style: none; padding: 0; }
+#toc a { color: #1d2433; }
+#toc a::after { content: leader('.') target-counter(attr(href), page); }
+#toc .group { font-weight: bold; color: #1f3f6e; margin-top: .6em; }

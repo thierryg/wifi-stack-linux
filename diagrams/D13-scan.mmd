@@ -1,0 +1,22 @@
+%% D13. Scan request and results
+%% Checked against: Linux 7.3
+%% Sources: net/wireless/nl80211.c (nl80211_trigger_scan, nl80211_dump_scan), net/wireless/scan.c, net/mac80211/scan.c
+sequenceDiagram
+  participant U as User space
+  participant C as cfg80211
+  participant M as Driver side
+  participant A as Access points
+  U->>C: NL80211_CMD_TRIGGER_SCAN (SSIDs, channels)
+  C->>M: rdev_scan() calls ops->scan()
+  C-->>U: ACK, then NL80211_CMD_TRIGGER_SCAN event
+  loop each channel
+    M->>A: probe request (active scan only)
+    A-->>M: beacon, probe response
+    M->>C: cfg80211_inform_bss_frame_data()
+    Note over C: BSS table updated under bss_lock
+  end
+  M->>C: cfg80211_scan_done(request, info)
+  Note over C: scan_done_wk, with the wiphy mutex
+  C-->>U: NL80211_CMD_NEW_SCAN_RESULTS or SCAN_ABORTED
+  U->>C: NL80211_CMD_GET_SCAN (dump)
+  C-->>U: one message per BSS, with a generation number

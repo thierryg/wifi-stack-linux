@@ -1,0 +1,34 @@
+// D24. How ieee80211_next_txq() picks the next queue
+// Checked against: Linux 7.3
+// Sources: net/mac80211/tx.c (ieee80211_next_txq, ieee80211_txq_airtime_check)
+digraph G {
+  graph [rankdir=LR, ranksep=0.8, nodesep=0.6, bgcolor="transparent"]
+  node [shape=box, style="filled,rounded", fontname="DejaVu Sans", fontsize=15, margin="0.18,0.12"]
+  edge [fontname="DejaVu Sans", fontsize=13, color="#56627a", fontcolor="#1d2433"]
+  B [label="ieee80211_txq_\nschedule_start(ac)", fillcolor="#fff4e0", color="#b5852b"]
+  H [label="Take the head of\nactive_txqs[ac]", fillcolor="#eef3fb", color="#4a6fa5"]
+  E [label="Empty, or full\npass without an\neligible queue?", fillcolor="#eef3fb", color="#4a6fa5", shape=diamond, style="filled", margin="0.02,0.02"]
+  D [label="Station deficit\nbelow zero?", fillcolor="#eef3fb", color="#4a6fa5", shape=diamond, style="filled", margin="0.02,0.02"]
+  P [label="deficit += weight\nmove to tail", fillcolor="#eef3fb", color="#4a6fa5"]
+  Q [label="AQL budget\nleft?", fillcolor="#eef3fb", color="#4a6fa5", shape=diamond, style="filled", margin="0.02,0.02"]
+  V [label="Move to tail", fillcolor="#eef3fb", color="#4a6fa5"]
+  R [label="Already served\nthis round?", fillcolor="#eef3fb", color="#4a6fa5", shape=diamond, style="filled", margin="0.02,0.02"]
+  N [label="Return NULL", fillcolor="#fff4e0", color="#b5852b"]
+  T [label="Return txq:\ndriver dequeues", fillcolor="#fff4e0", color="#b5852b"]
+  { rank=same; B; H; P }
+  { rank=same; E; D }
+  { rank=same; Q; V }
+  { rank=same; N; R; T }
+  B -> H [label=""]
+  H -> E [label=""]
+  E -> D [label="no"]
+  E -> N [label="yes"]
+  D -> P [label="yes"]
+  P -> H [label=""]
+  D -> Q [label="no"]
+  Q -> V [label="no"]
+  V -> H [label="", constraint=false]
+  Q -> R [label="yes"]
+  R -> N [label="yes"]
+  R -> T [label="no"]
+}

@@ -1,0 +1,32 @@
+%% D07. Lab topology: one namespace per station, one simulated medium
+%% Checked against: Linux 7.3
+%% Sources: drivers/net/wireless/virtual/mac80211_hwsim_main.c, labs/common/env.sh, lab/wifi-env.sh
+flowchart LR
+  subgraph VM["Lab VM: Linux 7.3 under QEMU, no radio hardware"]
+    direction LR
+    subgraph AP["netns ap"]
+      direction TB
+      H["hostapd"]:::user --> W0["wlan0 on phy0"]:::kernel
+    end
+    subgraph ROOT["root namespace"]
+      direction TB
+      WM["wmediumd (optional)<br/>loss, SNR, delay"]:::user
+      MED["mac80211_hwsim<br/>simulated medium"]:::driver
+      H0["hwsim0<br/>every frame, all channels"]:::air
+      MON["mon0 on phy2<br/>one channel"]:::air
+      WM <-->|"HWSIM_CMD_FRAME"| MED
+      MED --> H0
+      MED --> MON
+    end
+    subgraph STA["netns sta"]
+      direction TB
+      S["wpa_supplicant"]:::user --> W1["wlan1 on phy1"]:::kernel
+    end
+    W0 <-->|"802.11 frames"| MED
+    MED <-->|"802.11 frames"| W1
+  end
+  classDef user fill:#e6f4e6,stroke:#4a8a4a
+  classDef kernel fill:#eef3fb,stroke:#4a6fa5
+  classDef driver fill:#fff4e0,stroke:#b5852b
+  classDef fw fill:#fdf0e6,stroke:#b5652b
+  classDef air fill:#f1eafa,stroke:#7a5aa5

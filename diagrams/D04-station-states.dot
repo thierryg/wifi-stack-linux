@@ -1,0 +1,23 @@
+// D04. 802.11 station state machine, with the mac80211 state names
+// Checked against: Linux 7.3
+// Sources: include/net/mac80211.h (enum ieee80211_sta_state), net/mac80211/sta_info.c, IEEE Std 802.11-2024 clause 11.3
+digraph states {
+  graph [bgcolor="transparent", nodesep=3.2, splines=line, forcelabels=true, ranksep=1.0, fontname="DejaVu Sans"];
+  node [fontname="DejaVu Sans", fontsize=14, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", margin="0.2,0.12"];
+  edge [fontname="DejaVu Sans", fontsize=13, color="#4a6fa5"];
+  start [shape=circle, label="", width=0.2, fillcolor="#4a6fa5"];
+  s1 [label="State 1: STA_NONE\nclass 1 frames only"];
+  s2 [label="State 2: STA_AUTH\nclass 1 and 2 frames"];
+  s3 [label="State 3: STA_ASSOC\ndata plane: EAPOL only"];
+  s4 [label="State 4: STA_AUTHORIZED\nall data frames"];
+  start -> s1 [label="  BSS selected"];
+  { rank=same; s1; s2; }
+  { rank=same; s4; s3; }
+  s1 -> s2 [label="Authentication OK"];
+  s2 -> s1 [label="Deauthentication"];
+  s2 -> s3 [label="  Association OK", tailport="s", headport="n"];
+  s3 -> s2 [label="  Disassociation", tailport="ne", headport="se"];
+  s3 -> s4 [label="keys installed,\nport authorized", constraint=false];
+  s4 -> s2 [xlabel="Disassociation", constraint=false, tailport="ne", headport="sw"];
+  s1 -> s4 [dir=back, label="Deauthentication  "];
+}

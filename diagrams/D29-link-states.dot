@@ -1,0 +1,21 @@
+// D29. Link states of a station interface
+// Checked against: Linux 7.3
+// Sources: net/mac80211/link.c, net/mac80211/mlme.c, include/net/mac80211.h
+digraph G {
+  graph [rankdir=LR, ranksep=1.9, nodesep=1.6, bgcolor="transparent"]
+  node [shape=box, style="filled,rounded", fontname="DejaVu Sans", fontsize=15, margin="0.18,0.12"]
+  edge [fontname="DejaVu Sans", fontsize=13, color="#56627a", fontcolor="#1d2433"]
+  N [label="Not a link", fillcolor="#eef3fb", color="#4a6fa5"]
+  V [label="Valid, inactive", fillcolor="#eef3fb", color="#4a6fa5"]
+  A [label="Active\n(channel context)", fillcolor="#eef3fb", color="#4a6fa5"]
+  D [label="Dormant\n(TTLM: no TID)", fillcolor="#eef3fb", color="#4a6fa5"]
+  { rank=same; V; D }
+  N -> V [label="accepted in the\nAssociation Response"]
+  V -> N [label="link removed"]
+  V -> A [label="ieee80211_set_\nactive_links()"]
+  A -> V [label="ieee80211_set_\nactive_links()"]
+  V -> D [label="TTLM disables                            \nthe link                            "]
+  D -> V [label="                              TTLM ends\n                              or changes"]
+  A -> D [label="TTLM disables the link"]
+  A -> N [label="AP removal timer,\nor reconfiguration"]
+}

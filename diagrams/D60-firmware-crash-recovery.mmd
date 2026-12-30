@@ -1,0 +1,16 @@
+%% D60. Firmware crash to devcoredump to recovery
+%% Checked against: Linux 7.3
+%% Sources: intel/iwlwifi/fw/dbg.c (dev_coredumpsg), net/mac80211/util.c (ieee80211_restart_hw)
+stateDiagram-v2
+  [*] --> Running
+  Running --> Crashed: watchdog / assert / error status
+  Crashed --> Dumping: driver gathers SRAM + registers
+  Dumping --> Reported: dev_coredumpsg() -> /sys/class/devcoredump
+  Reported --> Reloading: ieee80211_restart_hw()
+  Reloading --> Replaying: push firmware, wait for alive
+  Replaying --> Running: replay vifs, keys, stations
+  Reported --> [*]: dump read once, then deleted
+  note right of Replaying
+    lost: in-flight frames, exact counters
+    care: CCMP/GCMP packet number must not reset
+  end note

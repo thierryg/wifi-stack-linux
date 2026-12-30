@@ -1,0 +1,22 @@
+%% D46. 4-way handshake with kernel key installation
+%% Checked against: hostapd and wpa_supplicant 2.12.2, Linux 7.3
+%% Sources: src/rsn_supp/wpa.c (wpa_supplicant_process_3_of_4), src/ap/wpa_auth.c (WPA_PTK states), src/drivers/driver_nl80211.c, net/mac80211/key.c; order confirmed with cfg80211 tracepoints on Linux 7.3.11
+sequenceDiagram
+  participant W as wpa_supplicant
+  participant KS as Station kernel
+  participant KA as AP kernel
+  participant H as hostapd
+  Note over W,H: EAPOL-Key frames travel as NL80211_CMD_CONTROL_PORT_FRAME on both hosts
+  H->>W: Message 1: ANonce
+  Note over W: SNonce, then PTK = KDF(PMK, nonces, addresses)
+  W->>H: Message 2: SNonce, RSNE, MIC
+  Note over H: Derives PTK, checks MIC and RSNE
+  H->>W: Message 3: RSNE, encrypted GTK, IGTK, BIGTK, MIC
+  Note over W: Compares RSNE with the beacon (downgrade check)
+  W->>H: Message 4: MIC
+  H->>KA: NL80211_CMD_NEW_KEY: TK
+  H->>KA: NL80211_CMD_SET_STATION: AUTHORIZED
+  W->>KS: NL80211_CMD_NEW_KEY: TK
+  W->>KS: NL80211_CMD_SET_STATION: AUTHORIZED
+  W->>KS: NL80211_CMD_NEW_KEY: GTK, IGTK, BIGTK
+  Note over KS,KA: ieee80211_key_link() refuses a key<br/>that is already installed

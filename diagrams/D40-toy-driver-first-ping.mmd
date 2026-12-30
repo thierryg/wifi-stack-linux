@@ -1,0 +1,23 @@
+%% D40. toysmac from insmod to the first ping
+%% Checked against: Linux 7.3
+%% Sources: labs/L16-mac80211-driver/solution/toysmac.c, scenario.sh; net/mac80211/main.c
+sequenceDiagram
+  participant U as Daemons and ping
+  participant M as mac80211
+  participant A as toysmac0 (AP)
+  participant B as toysmac1 (station)
+  A->>M: ieee80211_alloc_hw_nm(), ieee80211_register_hw()
+  B->>M: the same for the second radio
+  U->>M: hostapd: NL80211_CMD_START_AP
+  M->>A: .start, .config (channel), .bss_info_changed
+  loop every 102.4 ms
+    A->>B: beacon, from the hrtimer
+  end
+  U->>M: wpa_supplicant: scan, connect
+  M->>B: .config (each channel), .tx (Authentication)
+  B->>A: Authentication, Association
+  A-->>M: ieee80211_rx_irqsafe(), ieee80211_tx_status_irqsafe()
+  Note over U,B: EAPOL 4-way handshake, keys stay in mac80211
+  U->>M: ping: echo request, encrypted by mac80211
+  M->>B: .tx (protected data)
+  B->>A: copied across the air, ACK reported

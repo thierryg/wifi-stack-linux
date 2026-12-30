@@ -1,0 +1,21 @@
+%% D19. Pull-mode dequeue
+%% Checked against: Linux 7.3
+%% Sources: net/mac80211/tx.c (ieee80211_queue_skb, ieee80211_tx_dequeue, ieee80211_next_txq), include/net/mac80211.h
+sequenceDiagram
+  participant M as mac80211 enqueue
+  participant Q as txq (FQ + CoDel)
+  participant D as Driver
+  participant H as Hardware ring
+  M->>Q: ieee80211_txq_enqueue()
+  M->>D: .wake_tx_queue(hw, txq)
+  D->>M: ieee80211_txq_schedule_start(hw, ac)
+  loop while ieee80211_next_txq() returns a queue and the ring has room
+    D->>Q: ieee80211_tx_dequeue(hw, txq)
+    Note over Q: AQL check, CoDel drop,<br/>key selection, late handlers
+    Q-->>D: skb ready for DMA, or NULL
+    D->>H: write TX descriptor
+    D->>M: ieee80211_return_txq(hw, txq, false)
+  end
+  D->>M: ieee80211_txq_schedule_end(hw, ac)
+  H-->>D: completion interrupt: room again
+  Note over D: The driver pulls more without a new enqueue

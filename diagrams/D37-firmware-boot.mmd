@@ -1,0 +1,22 @@
+%% D37. Firmware load and boot (iwlwifi, MLD operation mode)
+%% Checked against: Linux 7.3
+%% Sources: drivers/net/wireless/intel/iwlwifi/iwl-drv.c, iwl-trans.c, mld/fw.c, mld/mld.c
+sequenceDiagram
+  participant K as Firmware loader
+  participant D as iwlwifi (transport)
+  participant O as iwlmld (op mode)
+  participant F as Device firmware
+  participant M as mac80211
+  D->>K: request_firmware_nowait("...-c107.ucode")
+  K-->>D: iwl_req_fw_callback(NULL): not found
+  D->>K: next lower version, down to the minimum
+  K-->>D: iwl_req_fw_callback(fw)
+  Note over D: parse TLVs: sections, API and capability flags
+  D->>O: .start of the operation mode
+  O->>D: iwl_trans_start_fw()
+  D->>F: image sections by DMA, release CPU
+  F-->>O: UCODE_ALIVE_NTFY
+  O->>F: PNVM, INIT_EXTENDED_CFG_CMD, PHY configuration
+  F-->>O: INIT_COMPLETE_NOTIF
+  O->>F: read NVM: MAC address, bands
+  O->>M: ieee80211_register_hw()

@@ -1,0 +1,33 @@
+// D36. Components of a generic PCIe SoftMAC driver
+// Checked against: Linux 7.3
+// Sources: drivers/net/wireless/ath/ath12k (pci.c, mhi.c, wmi.c, mac.c, dp_tx.c, dp_rx.c),
+//          drivers/net/wireless/mediatek/mt76 (dma.c, mcu.c)
+digraph D36 {
+  graph [rankdir=LR, nodesep=0.3, ranksep=0.95, fontname="DejaVu Sans", fontsize=13]
+  node [shape=box, style="filled,rounded", fontname="DejaVu Sans", fontsize=13, margin="0.15,0.09"]
+  edge [fontname="DejaVu Sans", fontsize=11, color="#56627a"]
+  M [label="mac80211", height=2.6, fillcolor="#eef3fb", color="#4a6fa5"]
+  subgraph cluster_drv { label="Driver module"; color="#b5852b"; style=dashed
+    node [fillcolor="#fff4e0", color="#b5852b", width=2.7]
+    C [label="Control\nieee80211_ops callbacks"]
+    T [label="TX path\ndescriptors, completions"]
+    R [label="RX path\nNAPI poll, ring refill"]
+    B [label="Bus glue\nprobe, MSI, power, reset"]
+  }
+  subgraph cluster_cmd { label="Driver module: command layer"; color="#b5852b"; style=dashed
+    P [label="Commands and events\nWMI, MCU, host commands", fillcolor="#fff4e0", color="#b5852b"]
+  }
+  subgraph cluster_dev { label="Device"; color="#b5652b"; style=dashed
+    node [fillcolor="#fdf0e6", color="#b5652b", width=2.2]
+    F [label="Firmware on\nembedded CPUs"]
+    H [label="DMA rings, MAC,\ncrypto, PHY"]
+  }
+  M -> C [label=".sta_state, .set_key"]
+  M -> T [label=".tx, .wake_tx_queue\nieee80211_tx_status_ext()", dir=both]
+  M -> R [label="ieee80211_rx_napi()", dir=back]
+  C -> P
+  P -> F [label="ring", dir=both]
+  T -> H [label="doorbell"]
+  R -> H [label="MSI-X", dir=back]
+  B -> F [label="image, reset"]
+}

@@ -1,0 +1,23 @@
+%% D53. SDIO module power-up
+%% Checked against: Linux 7.3
+%% Sources: drivers/mmc/core/core.c (mmc_power_up), drivers/mmc/core/pwrseq_simple.c, drivers/net/wireless/broadcom/brcm80211/brcmfmac/{of.c,sdio.c,firmware.c}
+sequenceDiagram
+  participant C as MMC core
+  participant P as pwrseq_simple
+  participant H as SDIO host
+  participant W as Wi-Fi module
+  participant D as brcmfmac
+  C->>P: pre_power_on()
+  P->>W: ext_clock on (32.768 kHz), reset asserted
+  C->>H: MMC_POWER_UP: vmmc on
+  Note over H: wait power_delay_ms
+  C->>P: post_power_on()
+  P->>W: reset released, wait post-power-on-delay-ms
+  C->>H: MMC_POWER_ON: SD clock
+  C->>W: CMD5: is there an SDIO card?
+  W-->>C: number of functions, voltages
+  C->>D: probe(func 1, func 2)
+  D->>W: firmware (.bin) and NVRAM (.txt)
+  W-->>D: firmware ready
+  D->>W: regulatory (.clm_blob), MAC
+  Note over D: wlan0 appears

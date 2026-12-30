@@ -1,0 +1,25 @@
+%% D57. Chip hardware model: cores, SRAM, DMA, and the shared memory window
+%% Checked against: Linux 7.3
+%% Sources: intel/iwlwifi/fw/api/alive.h (LMAC/UMAC), ath/ath10k/bmi.h, include/net/mac80211.h (TX/RX boundary)
+flowchart LR
+  subgraph host["Host (Linux)"]
+  direction TB
+  DRV["Driver<br/>iwlwifi / ath10k / mt76"]:::driver
+  RING["Command &amp; event rings<br/>in host DRAM"]:::kernel
+  DRV --- RING
+  end
+  subgraph chip["Wi-Fi chip"]
+  direction TB
+  CORE["RISC core(s)<br/>LMAC + UMAC"]:::fw
+  SRAM["On-die SRAM<br/>code, logs, error table"]:::fw
+  MAC["Hardware MAC + PHY<br/>SIFS, ACK, backoff"]:::fw
+  CORE --- SRAM
+  CORE --- MAC
+  end
+  RING <-->|"DMA + doorbell / MSI-X"| DMA["DMA engine"]:::fw
+  DMA --- CORE
+  MAC -->|"frames"| AIR["Air / peer"]:::air
+  classDef kernel fill:#eef3fb,stroke:#4a6fa5
+  classDef driver fill:#fff4e0,stroke:#b5852b
+  classDef fw fill:#fdf0e6,stroke:#b5652b
+  classDef air fill:#f1eafa,stroke:#7a5aa5

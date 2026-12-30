@@ -1,0 +1,21 @@
+%% D17. Hardware restart and reconfiguration
+%% Checked against: Linux 7.3
+%% Sources: net/mac80211/main.c (ieee80211_restart_hw, ieee80211_restart_work), util.c (ieee80211_reconfig)
+sequenceDiagram
+  participant F as Firmware
+  participant D as Driver
+  participant M as mac80211
+  participant W as restart_work
+  F-->>D: crash detected
+  D->>M: ieee80211_restart_hw()
+  Note over M: queues stopped, in_reconfig = true:<br/>received frames are dropped
+  M->>W: queue_work()
+  Note over W: take both locks,<br/>flush works, cancel scan
+  W->>D: start(): firmware reloaded
+  W->>D: add_interface(), add_chanctx()
+  W->>D: assign_vif_chanctx(), sta_state() from NOTEXIST up
+  W->>D: vif_cfg_changed(), link_info_changed(), start_ap()
+  W->>D: set_key() for every key
+  Note over W: stop Block Ack sessions
+  W->>D: reconfig_complete(RESTART)
+  Note over W: wake the queues

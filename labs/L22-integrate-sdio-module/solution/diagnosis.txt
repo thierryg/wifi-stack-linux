@@ -1,0 +1,4 @@
+# case <TAB> first failing stage <TAB> corrective action
+a	card	The module never powers up: add mmc-pwrseq, and make WL_REG_ON active low as a reset GPIO
+b	firmware	The NVRAM file is missing: install brcmfmac43455-sdio.acme,wifi-gw.txt from the vendor
+c	regdb	regulatory.db is absent and so is the CLM blob: add wireless-regdb-static and the .clm_blob file

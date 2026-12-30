@@ -1,0 +1,19 @@
+// D14. BSS table objects
+// Checked against: Linux 7.3
+// Sources: net/wireless/core.h, net/wireless/scan.c, include/net/cfg80211.h
+digraph D14 {
+  graph [rankdir=TB, nodesep=0.9, ranksep=0.6, fontname="DejaVu Sans"];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=13];
+  edge [color="#4a6fa5", fontname="DejaVu Sans", fontsize=12];
+  rdev [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#eef3fb" color="#4a6fa5"><tr><td><b>cfg80211_registered_device</b></td></tr><tr><td align="left" balign="left">bss_list : in order of insertion<br align="left"/>bss_tree : red-black tree<br align="left"/>bss_entries, bss_generation<br align="left"/>bss_lock : protects all of this<br align="left"/></td></tr></table>>];
+  ibss [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#eef3fb" color="#4a6fa5"><tr><td><b>cfg80211_internal_bss</b></td></tr><tr><td align="left" balign="left">refcount : pointers held<br align="left"/>hold : atomic, in use by an interface<br align="left"/>ts : last frame received<br align="left"/>hidden_list<br align="left"/></td></tr></table>>];
+  pub  [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#fff4e0" color="#b5852b"><tr><td><b>cfg80211_bss (public)</b></td></tr><tr><td align="left" balign="left">channel, bssid, signal, use_for<br align="left"/>ies, beacon_ies, proberesp_ies<br align="left"/>hidden_beacon_bss, transmitted_bss<br align="left"/>priv[] : data of mac80211<br align="left"/></td></tr></table>>];
+  ies  [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6" bgcolor="#fff4e0" color="#b5852b"><tr><td><b>cfg80211_bss_ies</b></td></tr><tr><td align="left" balign="left">tsf, len, from_beacon<br align="left"/>data[] : raw elements<br align="left"/></td></tr></table>>];
+  {rank=same; rdev; ibss;}
+  {rank=same; ies; pub;}
+  rdev -> ibss [label="0..1000", dir=back, arrowtail=odiamond];
+  ibss -> pub  [label=" pub (embedded)", dir=back, arrowtail=diamond];
+  ies -> pub   [label="RCU, 1..2", dir=back, arrowtail=vee];
+  rdev -> ies  [style=invis];
+  pub -> pub   [label=" hidden_beacon_bss,\n transmitted_bss"];
+}

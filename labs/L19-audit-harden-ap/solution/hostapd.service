@@ -1,0 +1,58 @@
+# hostapd.service - sandboxed unit for hostapd 2.12, systemd 257 or later.
+[Unit]
+Description=ACME access point (sandboxed)
+After=network.target
+
+[Service]
+ExecStart=/usr/local/sbin/hostapd ${CREDENTIALS_DIRECTORY}/hostapd.conf
+Restart=on-failure
+
+# Identity: a transient user, which reads the configuration (and its secret)
+# only through the credential store. /etc/hostapd stays root-only.
+DynamicUser=yes
+LoadCredential=hostapd.conf:/etc/hostapd/hostapd.conf
+RuntimeDirectory=hostapd
+RuntimeDirectoryMode=0700
+UMask=0077
+
+# Privileges: nl80211 needs CAP_NET_ADMIN, packet sockets need CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW
+NoNewPrivileges=yes
+
+# File system and devices
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+DevicePolicy=closed
+ProtectProc=invisible
+ProcSubset=pid
+
+# Kernel interfaces
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RemoveIPC=yes
+
+# Network: control socket, nl80211 and rtnetlink, EAPOL frames, ioctl socket.
+# The daemon has no business with IP peers (add RADIUS servers if you use one).
+RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_PACKET AF_INET
+IPAddressDeny=any
+
+# System calls
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,21 @@
+%% D28. Multi-link association, SAE, two links
+%% Checked against: Linux 7.3, wpa_supplicant 2.12.2
+%% Sources: net/mac80211/mlme.c, net/mac80211/link.c, src/rsn_supp/wpa.c
+sequenceDiagram
+  participant W as wpa_supplicant
+  participant M as mac80211
+  participant A as AP MLD, link 0
+  participant B as AP MLD, link 1
+  A->>M: Beacon: RNR and Basic Multi-Link element
+  W->>M: NL80211_CMD_AUTHENTICATE (link 0)
+  M->>A: SAE Commit and Confirm, both ways
+  W->>M: NL80211_CMD_ASSOCIATE (MLO_LINKS 0 and 1)
+  M->>A: Association Request + ML element
+  A->>M: Association Response: status per link
+  Note over W,M: valid_links 0x3, active_links 0x1
+  A->>M: EAPOL 1/4 and 2/4: MLD addresses, link KDEs
+  A->>M: EAPOL 3/4: MLO GTK KDE per link
+  M->>A: EAPOL 4/4
+  W->>M: NL80211_CMD_NEW_KEY: PTK, then GTK per link
+  Note over W,M: driver: ieee80211_set_active_links(0x3)
+  M->>B: Data on link 1, same PTK

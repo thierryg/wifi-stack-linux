@@ -1,0 +1,23 @@
+%% D18. The transmit path, from sendto() to the driver
+%% Checked against: Linux 7.3
+%% Sources: net/mac80211/tx.c, net/mac80211/iface.c, net/mac80211/util.c
+flowchart TB
+  subgraph enqueue["Enqueue: caller's context"]
+  direction LR
+  S["sendto()<br/>IP stack"]:::user --> N["ndo_start_xmit<br/>(IFF_NO_QUEUE)"]:::kernel
+  N --> R{"Which route?"}:::kernel
+  R -->|"802.3 offload"| E["ieee80211_8023_xmit()<br/>no 802.11 header"]:::kernel
+  R -->|"cached header"| F["__ieee80211_xmit_fast()"]:::kernel
+  R -->|"everything else"| B["ieee80211_build_hdr()<br/>early TX handlers"]:::kernel
+  end
+  subgraph dequeue["Dequeue: driver's context"]
+  direction LR
+  Q["Per-station, per-TID txq<br/>FQ + CoDel"]:::kernel --> D["ieee80211_tx_dequeue()<br/>late handlers, key, PN"]:::kernel
+  D --> V["Driver: DMA descriptor"]:::driver
+  V --> A["Firmware, air"]:::air
+  end
+  enqueue --> dequeue
+  classDef user fill:#e6f4e6,stroke:#4a8a4a
+  classDef kernel fill:#eef3fb,stroke:#4a6fa5
+  classDef driver fill:#fff4e0,stroke:#b5852b
+  classDef air fill:#f1eafa,stroke:#7a5aa5

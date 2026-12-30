@@ -1,0 +1,23 @@
+%% D05. From scan to first data frame, WPA2-Personal on a SoftMAC device
+%% Checked against: Linux 7.3, hostap 2.12.2
+%% Sources: Documentation/networking/mac80211-auth-assoc-deauth.txt, net/mac80211/mlme.c, net/mac80211/scan.c, results/stack-assoc.txt
+sequenceDiagram
+  participant W as wpa_supplicant
+  participant K as cfg80211 + mac80211
+  participant A as Access point
+  W->>K: NL80211_CMD_TRIGGER_SCAN
+  K->>A: Probe Request, on each channel
+  A-->>K: Probe Response, Beacon
+  K-->>W: NL80211_CMD_NEW_SCAN_RESULTS
+  W->>K: NL80211_CMD_AUTHENTICATE
+  K->>A: Authentication (open system)
+  A-->>K: Authentication, status 0
+  W->>K: NL80211_CMD_ASSOCIATE (RSN element)
+  K->>A: Association Request
+  A-->>K: Association Response, AID
+  A->>W: EAPOL-Key 1 (ANonce)
+  W->>A: EAPOL-Key 2 (SNonce, MIC)
+  A->>W: EAPOL-Key 3 (GTK, MIC)
+  W->>A: EAPOL-Key 4 (MIC)
+  W->>K: NL80211_CMD_NEW_KEY, SET_STATION (AUTHORIZED)
+  K->>A: first encrypted data frame (DHCP, IPv6 ND)

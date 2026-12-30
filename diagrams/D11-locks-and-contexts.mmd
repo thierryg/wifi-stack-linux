@@ -1,0 +1,21 @@
+%% D11. Lock hierarchy and contexts
+%% Checked against: Linux 7.3
+%% Sources: include/net/cfg80211.h, net/wireless/nl80211.c, net/wireless/core.c, net/mac80211/ieee80211_i.h, sta_info.h, rx.c
+flowchart TB
+  subgraph sleep["Process context: may sleep"]
+  direction LR
+  N["nl80211 request"]:::user --> R["1. RTNL<br/>interface list"]:::kernel
+  R --> W["2. wiphy mutex<br/>all control state"]:::kernel
+  K["wiphy_work"]:::kernel --> W
+  W --> C["cfg80211_ops, most<br/>ieee80211_ops"]:::driver
+  end
+  subgraph atomic["Softirq and NAPI: must not sleep"]
+  direction LR
+  P["TX and RX data path"]:::kernel --> U["RCU read section<br/>find vif, sta, key"]:::kernel
+  U --> S["3. Spinlocks<br/>sta-&gt;lock, ps_lock,<br/>active_txq_lock"]:::kernel
+  P --> T[".tx, .wake_tx_queue"]:::driver
+  end
+  sleep <-->|"down: publish with RCU, take spinlocks inside; up: wiphy_work_queue()"| atomic
+  classDef user fill:#e6f4e6,stroke:#4a8a4a
+  classDef kernel fill:#eef3fb,stroke:#4a6fa5
+  classDef driver fill:#fff4e0,stroke:#b5852b

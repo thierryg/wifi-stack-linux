@@ -1,0 +1,17 @@
+%% D58. Boot and the alive handshake, from power-on to the ready event
+%% Checked against: Linux 7.3
+%% Sources: intel/iwlwifi/fw/api/alive.h (IWL_ALIVE_STATUS_OK 0xCAFE), ath/ath10k/bmi.h, ath/ath10k/wmi.h (WMI_READY_EVENTID)
+sequenceDiagram
+  participant H as Host driver
+  participant B as Bus / mailbox
+  participant R as Chip ROM / bootloader
+  participant F as Firmware (cores)
+  H->>B: power, reset released
+  R->>R: run mask-ROM boot code
+  H->>B: push init image (BMI_WRITE_MEMORY)
+  B->>R: image bytes
+  H->>B: BMI_EXECUTE / BMI_DONE
+  R->>F: verify signature, start firmware
+  F-->>H: ALIVE notify (status 0xCAFE) / WMI_READY_EVENTID
+  Note over H,F: alive carries SRAM pointers:<br/>error_event_table_ptr, log_event_table_ptr
+  H->>F: configuration commands (now valid)

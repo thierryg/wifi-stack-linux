@@ -1,0 +1,48 @@
+%% D03. Channel definition objects
+%% Checked against: Linux 7.3
+%% Sources: include/net/cfg80211.h (struct wiphy, ieee80211_supported_band, ieee80211_channel, cfg80211_chan_def, rate_info)
+classDiagram
+  direction LR
+  class wiphy {
+    bands[NUM_NL80211_BANDS]
+  }
+  class ieee80211_supported_band {
+    nl80211_band band
+    int n_channels
+    int n_bitrates
+    ht_cap, vht_cap, s1g_cap
+  }
+  class ieee80211_sband_iftype_data {
+    u16 types_mask
+    he_cap, eht_cap, uhr_cap
+    he_6ghz_capa
+  }
+  class ieee80211_channel {
+    u32 center_freq
+    u32 flags
+    int max_power
+    s8 psd
+    dfs_state
+  }
+  class ieee80211_rate {
+    u16 bitrate
+    u16 hw_value
+  }
+  class cfg80211_chan_def {
+    nl80211_chan_width width
+    u32 center_freq1
+    u32 center_freq2
+    u16 punctured
+  }
+  class rate_info {
+    u16 flags
+    u8 mcs, nss, bw
+  }
+  wiphy "1" o-- "0..6" ieee80211_supported_band : bands
+  ieee80211_supported_band "1" o-- "1..*" ieee80211_channel : channels
+  ieee80211_supported_band "1" o-- "0..*" ieee80211_rate : bitrates
+  ieee80211_supported_band "1" o-- "0..*" ieee80211_sband_iftype_data : iftype_data
+  cfg80211_chan_def "*" --> "1" ieee80211_channel : chan (primary)
+  cfg80211_chan_def .. rate_info
+  classDef kernel fill:#eef3fb,stroke:#4a6fa5
+  class wiphy:::kernel

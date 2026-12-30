@@ -1,0 +1,19 @@
+%% D32. Regulatory hint processing
+%% Checked against: Linux 7.3
+%% Sources: net/wireless/reg.c
+sequenceDiagram
+  participant S as Source of the hint
+  participant Q as reg_requests_list
+  participant P as reg_process_hint()
+  participant B as regulatory.db
+  participant W as Each wiphy
+  participant U as User space
+  S->>Q: core, user, driver, or country element
+  Q->>P: reg_work, one request at a time
+  Note over Q,B: treatment: OK, INTERSECT, ALREADY_SET, or IGNORE
+  P->>B: reg_query_database(alpha2)
+  B-->>P: set_regdom(): country rules
+  P->>W: wiphy_update_regulatory(): channel flags and power
+  P-->>U: NL80211_CMD_REG_CHANGE
+  P->>W: after 60 s: reg_check_channels()
+  W-->>U: interfaces on a forbidden channel are stopped

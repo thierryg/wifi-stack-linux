@@ -1,0 +1,23 @@
+// D38. Firmware crash and recovery
+// Checked against: Linux 7.3
+// Sources: drivers/net/wireless/intel/iwlwifi/iwl-trans.c, mld/mld.c;
+//          net/mac80211/main.c (ieee80211_restart_hw), util.c (ieee80211_reconfig)
+digraph D38 {
+  graph [rankdir=LR, nodesep=0.7, ranksep=0.75, fontname="DejaVu Sans"]
+  node [shape=box, style="filled,rounded", fontname="DejaVu Sans", fontsize=16, margin="0.2,0.12",
+        fillcolor="#fff4e0", color="#b5852b"]
+  edge [fontname="DejaVu Sans", fontsize=14, color="#56627a"]
+  Run [label="Running\n(firmware alive)", fillcolor="#fdf0e6", color="#b5652b"]
+  Crash [label="Crashed\n(driver stops using it)"]
+  Dump [label="Dumping\n(devcoredump)"]
+  Start [label="Restarting\n(driver .start)"]
+  Replay [label="Replaying\n(mac80211 reconfig)", fillcolor="#eef3fb", color="#4a6fa5"]
+  Esc [label="Escalating\n(reprobe, PCI reset,\nback-off)"]
+  Run -> Crash [label="error interrupt or\ncommand timeout"]
+  Crash -> Dump [label="scan aborted"]
+  Dump -> Start [label="ieee80211_restart_hw()", constraint=false]
+  Run -> Replay [label="interfaces, contexts,\nstations, keys", dir=back]
+  Replay -> Start [label="image loaded,\nalive", dir=back]
+  Start -> Esc [label="fails again"]
+  Esc -> Start [label="stronger reset", constraint=false]
+}

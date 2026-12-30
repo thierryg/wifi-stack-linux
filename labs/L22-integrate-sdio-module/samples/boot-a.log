@@ -1,0 +1,9 @@
+# SYNTHETIC SAMPLE LOG, written for lab L22. It was not recorded on hardware.
+# Message formats come from the sources of Linux 7.3 and wpa_supplicant 2.12;
+# times, addresses, and the firmware version string are invented.
+# Lines without a [timestamp] are ignored by the parser.
+# Case A.
+[    1.204518] acme kernel: mmc1: SDHCI controller on 30b40000.mmc [30b40000.mmc] using ADMA
+[    1.902337] acme kernel: mmc1: Failed to initialize a non-removable card
+[    3.018733] acme kernel: cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    3.041290] acme kernel: cfg80211: Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'

@@ -1,0 +1,26 @@
+%% D55. CI pipeline
+%% Checked against: Linux 7.3
+%% Sources: net/wireless/Kconfig, net/mac80211/Kconfig (KUnit), hostap tests/hwsim/README, tests/fuzzing/README
+flowchart TB
+  subgraph mr["Each merge request"]
+  direction LR
+  A["Merge<br/>request"]:::user --> B["<b>build</b><br/>old, new kernel<br/>W=1, sparse"]:::kernel
+  B --> C["<b>unit</b><br/>KUnit suites"]:::kernel
+  C --> D["<b>vm</b><br/>hwsim tests<br/>KASAN, lockdep"]:::kernel
+  D --> G(["Pass and<br/>dmesg clean?"]):::user
+  G -->|no| R["<b>Artifacts</b><br/>pcapng, trace,<br/>dmesg, logs"]:::user
+  G -->|yes| M["Merge"]:::user
+  end
+  subgraph night["Each night"]
+  direction LR
+  N["<b>vm, full</b><br/>complete<br/>hostap suite"]:::kernel --> Z["<b>fuzz</b><br/>saved corpus"]:::kernel
+  Z --> Q["<b>scan</b><br/>SBOM, CVE,<br/>licenses"]:::kernel
+  Q --> H["<b>hardware</b><br/>shielded boxes,<br/>attenuators"]:::air
+  H --> L["Release<br/>candidate"]:::user
+  end
+  mr --> night
+  classDef user fill:#e6f4e6,stroke:#4a8a4a
+  classDef kernel fill:#eef3fb,stroke:#4a6fa5
+  classDef driver fill:#fff4e0,stroke:#b5852b
+  classDef fw fill:#fdf0e6,stroke:#b5652b
+  classDef air fill:#f1eafa,stroke:#7a5aa5

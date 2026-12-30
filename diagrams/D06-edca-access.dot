@@ -1,0 +1,30 @@
+// D06. EDCA channel access for one access category
+// Checked against: IEEE Std 802.11-2024 clause 10.23 (paraphrased); default values from Linux 7.3
+// Sources: net/mac80211/util.c (ieee80211_set_wmm_default)
+digraph edca {
+  graph [bgcolor="transparent", nodesep=0.75, ranksep=0.6, fontname="DejaVu Sans"];
+  node [fontname="DejaVu Sans", fontsize=14, shape=box, style=filled, fillcolor="#fdf0e6", color="#b5652b", margin="0.15,0.1"];
+  edge [fontname="DejaVu Sans", fontsize=13, color="#4a6fa5"];
+  a [label="Frame ready\nin AC queue", style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5"];
+  b [label="Medium idle\nfor AIFS?", shape=diamond, margin="0,0", fillcolor="#f1eafa", color="#7a5aa5"];
+  c [label="Count down backoff,\none step per idle slot"];
+  d [label="Medium\nbusy?", shape=diamond, margin="0,0", fillcolor="#f1eafa", color="#7a5aa5"];
+  e [label="Transmit,\nwithin TXOP limit"];
+  f [label="ACK or Block\nAck received?", shape=diamond, margin="0,0", fillcolor="#f1eafa", color="#7a5aa5"];
+  g [label="CW = CWmin\nnew random backoff", style="rounded,filled"];
+  h [label="CW = min(2 CW + 1, CWmax)\nnew random backoff"];
+  i [label="Retry limit\nreached?", shape=diamond, margin="0,0"];
+  j [label="Drop, report\nTX status", style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5"];
+  { rank=same; a -> b; b -> c [label="yes"]; c -> d; }
+  { rank=same; i; h; f; e; }
+  { rank=same; j; g; }
+  b -> b [label="no"];
+  d -> b [label="yes: freeze the counter", constraint=false, tailport=n, headport=n];
+  d -> e [label="  no, counter = 0"];
+  f -> e [dir=back];
+  h -> f [dir=back, label="no"];
+  i -> h [dir=back];
+  b -> i [dir=back, label="no  "];
+  f -> g [label="  yes"];
+  i -> j [label="  yes"];
+}

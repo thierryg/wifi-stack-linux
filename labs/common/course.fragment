@@ -1,0 +1,40 @@
+# Options added on top of lab/wifi.fragment for the course kernel.
+# The handbook lab (lab/) wants a small, fast kernel; the course wants a kernel
+# that explains itself: BTF, DWARF, tracing, lockdep, KASAN and KUnit.
+# This is a teaching and debug configuration. Never ship it.
+
+# --- Symbols and types: bpftrace, drgn, trace-cmd ------------------------------
+CONFIG_DEBUG_INFO_DWARF5=y
+CONFIG_DEBUG_INFO_BTF=y
+CONFIG_DEBUG_INFO_BTF_MODULES=y
+CONFIG_KALLSYMS_ALL=y
+CONFIG_PROC_KCORE=y
+
+# --- Tracing -------------------------------------------------------------------
+CONFIG_FTRACE_SYSCALLS=y
+CONFIG_FUNCTION_GRAPH_TRACER=y
+CONFIG_KPROBES=y
+CONFIG_KPROBE_EVENTS=y
+CONFIG_BPF_SYSCALL=y
+CONFIG_BPF_JIT=y
+CONFIG_BPF_EVENTS=y
+CONFIG_PERF_EVENTS=y
+
+# --- Correctness checkers --------------------------------------------------------
+CONFIG_PROVE_LOCKING=y
+CONFIG_DEBUG_ATOMIC_SLEEP=y
+CONFIG_KASAN=y
+CONFIG_KASAN_GENERIC=y
+CONFIG_FAULT_INJECTION=y
+
+# --- KUnit suites of the wireless stack ------------------------------------------
+CONFIG_KUNIT=m
+CONFIG_CFG80211_KUNIT_TEST=m
+CONFIG_MAC80211_KUNIT_TEST=m
+
+# --- Wireless extras ---------------------------------------------------------------
+CONFIG_NL80211_TESTMODE=y
+CONFIG_MAC80211_MESSAGE_TRACING=y
+CONFIG_NLMON=m
+CONFIG_NET_SCH_NETEM=m
+CONFIG_NET_SCH_FQ_CODEL=m

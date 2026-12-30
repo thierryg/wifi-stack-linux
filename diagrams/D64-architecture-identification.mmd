@@ -1,0 +1,16 @@
+%% D64. Architecture identification: from unknown bytes to a named core
+%% Checked against: Linux 7.3
+%% Sources: readelf (e_machine), Ghidra decode fit, ISA manuals (ARC, Xtensa, Cortex-M)
+flowchart TB
+  A["Carved code region<br/>(from the container)"]:::fw --> B{"ELF?"}:::kernel
+  B -->|"yes"| C["readelf -h: e_machine<br/>names the architecture"]:::kernel
+  B -->|"no (raw)"| D["Byte / instruction histogram<br/>narrow candidates"]:::kernel
+  D --> E["Try candidate in Ghidra<br/>(ARC / Xtensa / Cortex-M)"]:::kernel
+  E --> F{"Clean functions?<br/>reset vector in code?"}:::kernel
+  F -->|"no"| E
+  F -->|"yes"| G["Cross-check reset vector<br/>and calling convention"]:::kernel
+  C --> H["Commit: architecture +<br/>endianness + load address"]:::user
+  G --> H
+  classDef user fill:#e6f4e6,stroke:#4a8a4a
+  classDef kernel fill:#eef3fb,stroke:#4a6fa5
+  classDef fw fill:#fdf0e6,stroke:#b5652b

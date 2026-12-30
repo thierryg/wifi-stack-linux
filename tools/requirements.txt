@@ -1,0 +1,3 @@
+# Runtime: only WeasyPrint is needed besides the standard library.
+# Pandoc, Graphviz and mermaid-cli are external programs (see tools/Dockerfile).
+weasyprint>=62

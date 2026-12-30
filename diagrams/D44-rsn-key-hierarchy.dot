@@ -1,0 +1,23 @@
+// D44. RSN key hierarchy, as objects of a running station
+// Checked against: wpa_supplicant 2.12.2, Linux 7.3
+// Sources: src/rsn_supp/wpa_i.h, src/rsn_supp/pmksa_cache.h, src/common/wpa_common.h, net/mac80211/{key.h,key.c,sta_info.h,ieee80211_i.h}
+digraph D44 {
+  graph [rankdir=LR, nodesep=0.22, ranksep=0.75, fontname="DejaVu Sans"];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=13];
+  edge [color="#4a6fa5", fontname="DejaVu Sans", fontsize=12];
+  cache [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" bgcolor="#e6f4e6" color="#4a8a4a"><tr><td><b>rsn_pmksa_cache_entry</b></td></tr><tr><td align="left" balign="left">pmk, pmkid<br align="left"/>akmp, expiration<br align="left"/></td></tr></table>>];
+  sm [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" bgcolor="#e6f4e6" color="#4a8a4a"><tr><td><b>wpa_sm</b></td></tr><tr><td align="left" balign="left">pmk<br align="left"/>snonce, anonce<br align="left"/>rx_replay_counter<br align="left"/></td></tr></table>>];
+  ptk [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" bgcolor="#e6f4e6" color="#4a8a4a"><tr><td><b>wpa_ptk</b></td></tr><tr><td align="left" balign="left">kck: signs EAPOL-Key<br align="left"/>kek: wraps group keys<br align="left"/>tk: protects frames<br align="left"/></td></tr></table>>];
+  grp [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" bgcolor="#e6f4e6" color="#4a8a4a"><tr><td><b>wpa_gtk, wpa_igtk, wpa_bigtk</b></td></tr><tr><td align="left" balign="left">shared by all stations<br align="left"/></td></tr></table>>];
+  sta [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" bgcolor="#eef3fb" color="#4a6fa5"><tr><td><b>sta_info</b></td></tr><tr><td align="left" balign="left">ptk[4]<br align="left"/></td></tr></table>>];
+  link [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" bgcolor="#eef3fb" color="#4a6fa5"><tr><td><b>ieee80211_link_data</b></td></tr><tr><td align="left" balign="left">gtk[8]: 0-3 GTK<br align="left"/>4-5 IGTK, 6-7 BIGTK<br align="left"/></td></tr></table>>];
+  key [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" bgcolor="#eef3fb" color="#4a6fa5"><tr><td><b>ieee80211_key</b></td></tr><tr><td align="left" balign="left">conf.key<br align="left"/>rx_pn<br align="left"/>color, flags<br align="left"/></td></tr></table>>];
+  sm -> cache [label="cache 0..n", dir=back, arrowtail=odiamond, constraint=false];
+  {rank=same; cache; sm;}
+  sm -> ptk [label="ptk, tptk", dir=back, arrowtail=diamond];
+  sm -> grp [label="1 each", dir=back, arrowtail=diamond];
+  ptk -> sta [label="NEW_KEY\n(tk only)", style=dashed];
+  grp -> link [label="NEW_KEY", style=dashed];
+  sta -> key [label="0..4", dir=back, arrowtail=odiamond];
+  link -> key [label="0..8", dir=back, arrowtail=odiamond];
+}

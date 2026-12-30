@@ -1,0 +1,59 @@
+<!-- I15. An annotated firmware TLV container: header, typed records, alignment, signature
+     Checked against: Linux 7.3, intel/iwlwifi/fw/file.h (iwl_tlv_ucode_header, iwl_ucode_tlv) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1d2433">
+  <text x="30" y="40" font-weight="bold" font-size="22" fill="#8a4a1e">A firmware file is a container of typed records (iwlwifi .ucode, TLV style)</text>
+
+  <!-- fixed header -->
+  <g stroke="#b5652b" stroke-width="1.5">
+    <rect x="30" y="70" width="150" height="70" fill="#fdf0e6"/>
+    <rect x="180" y="70" width="150" height="70" fill="#fdf0e6"/>
+    <rect x="330" y="70" width="320" height="70" fill="#fdf0e6"/>
+    <rect x="650" y="70" width="230" height="70" fill="#fdf0e6"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="105" y="100">zero = 0</text><text x="105" y="124" font-size="15" fill="#56627a">(marks TLV)</text>
+    <text x="255" y="100">magic</text><text x="255" y="124" font-size="15" fill="#56627a">0x0a4c5749 "IWL\n"</text>
+    <text x="490" y="100">human_readable[64]</text><text x="490" y="124" font-size="15" fill="#56627a">version string (strings -n 8)</text>
+    <text x="765" y="100">ver, build, ignore</text><text x="765" y="124" font-size="15" fill="#56627a">fixed header</text>
+  </g>
+  <text x="30" y="162" font-size="15" fill="#56627a">Fixed header, then a flat stream of struct iwl_ucode_tlv records (type, length, value).</text>
+
+  <!-- record stream -->
+  <g stroke="#4a6fa5" stroke-width="1.5">
+    <rect x="30" y="210" width="110" height="60" fill="#eef3fb"/>
+    <rect x="140" y="210" width="110" height="60" fill="#eef3fb"/>
+    <rect x="250" y="210" width="250" height="60" fill="#ffffff"/>
+    <rect x="500" y="210" width="40" height="60" fill="#f3e9dc"/>
+    <rect x="540" y="210" width="110" height="60" fill="#eef3fb"/>
+    <rect x="650" y="210" width="110" height="60" fill="#eef3fb"/>
+    <rect x="760" y="210" width="330" height="60" fill="#ffffff"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="85" y="245">type</text>
+    <text x="195" y="245">length</text>
+    <text x="375" y="245">value (code / data)</text>
+    <text x="520" y="245" font-size="13">pad</text>
+    <text x="595" y="245">type</text>
+    <text x="705" y="245">length</text>
+    <text x="925" y="245">value (calibration / tables)</text>
+  </g>
+  <text x="30" y="300" font-size="15" fill="#56627a">Each record is padded up to a 4-byte boundary: ALIGN(length, 4). Unknown types are skipped, so new images load on old drivers.</text>
+
+  <!-- example types -->
+  <text x="30" y="350" font-weight="bold" font-size="18" fill="#1f3f6e">Example record types (enum iwl_ucode_tlv_type)</text>
+  <g font-size="16">
+    <text x="30" y="382">IWL_UCODE_TLV_SEC_RT = 19 — runtime firmware code</text>
+    <text x="30" y="410">IWL_UCODE_TLV_SECURE_SEC_RT = 24 — signed runtime code</text>
+    <text x="30" y="438">IWL_UCODE_TLV_FW_VERSION = 36 — version</text>
+    <text x="620" y="382">IWL_UCODE_TLV_API_CHANGES_SET = 29</text>
+    <text x="620" y="410">IWL_UCODE_TLV_CMD_VERSIONS = 48 — per-opcode versions</text>
+    <text x="620" y="438">IWL_UCODE_TLV_FW_MEM_SEG = 51 — debug SRAM pointers</text>
+  </g>
+
+  <!-- signature boundary -->
+  <g stroke="#7a5aa5" stroke-width="1.5">
+    <rect x="30" y="470" width="1060" height="60" fill="#f1eafa"/>
+  </g>
+  <text x="560" y="500" text-anchor="middle" font-weight="bold">Signature records gate execution: you may READ the image you own, never forge a signed one.</text>
+  <text x="560" y="522" text-anchor="middle" font-size="15" fill="#56627a">Analysis reads; it does not produce an image a device will accept. (Legal frame, Modules 25-27)</text>
+</svg>

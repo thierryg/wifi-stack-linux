@@ -1,0 +1,11 @@
+# YOUR sandboxed unit. It starts as a copy of the vendor unit.
+[Unit]
+Description=ACME access point
+After=network.target
+
+[Service]
+ExecStart=/usr/local/sbin/hostapd /etc/hostapd/hostapd.conf
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

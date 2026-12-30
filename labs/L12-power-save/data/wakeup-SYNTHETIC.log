@@ -1,0 +1,14 @@
+# SYNTHETIC DATA. Written by hand for lab L12, not recorded on any device.
+# Layout of `iw event -t`. The message texts are those of the iw program.
+# Scenario: triggers magic-packet, disconnect, gtk-rekey-failure and one
+# pattern (TCP SYN to port 22), five suspend cycles.
+1798500000.000000: phy #0: WoWLAN wakeup
+	* pattern index: 0
+1798500312.482113: phy #0: WoWLAN wakeup
+	* magic packet received
+1798500918.057204: phy #0: WoWLAN wakeup
+	* was disconnected
+1798501520.660871: phy #0: WoWLAN wakeup
+	wakeup not due to WoWLAN
+1798505140.318466: phy #0: WoWLAN wakeup
+	* GTK rekey failure

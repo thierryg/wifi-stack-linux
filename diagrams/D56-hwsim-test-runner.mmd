@@ -1,0 +1,24 @@
+%% D56. The hostap hwsim test runner
+%% Checked against: hostap main branch, December 2026
+%% Sources: hostap tests/hwsim/README, tests/hwsim/vm/README, vm-run.sh, parallel-vm.py, inside.sh, run-tests.py
+flowchart TB
+  subgraph host["CI host"]
+  direction LR
+  PV["parallel-vm.py N"]:::user -->|"starts N"| VR["vm-run.sh<br/>KVM or UML"]:::user
+  LG["Shared directory:<br/>logs, captures, dmesg"]:::user
+  end
+  subgraph vm["Virtual machine: kernel under test"]
+  direction LR
+  RA["inside.sh<br/>run-tests.py"]:::user -->|"control<br/>interface"| WS["3 x wpa_supplicant"]:::user
+  RA -->|"control<br/>interface"| HA["hostapd"]:::user
+  WS -->|nl80211| HW["mac80211_hwsim<br/>5 radios"]:::kernel
+  HA -->|nl80211| HW
+  HW -->|"hwsim0"| WT["wlantest"]:::user
+  end
+  host -->|"boots"| vm
+  vm -->|"writes logs"| host
+  classDef user fill:#e6f4e6,stroke:#4a8a4a
+  classDef kernel fill:#eef3fb,stroke:#4a6fa5
+  classDef driver fill:#fff4e0,stroke:#b5852b
+  classDef fw fill:#fdf0e6,stroke:#b5652b
+  classDef air fill:#f1eafa,stroke:#7a5aa5

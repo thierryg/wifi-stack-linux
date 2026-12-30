@@ -1,0 +1,68 @@
+/*
+ * wifi-sdio.dtso - CYW43455 SDIO module on usdhc1 of the ACME board.
+ *
+ * Bindings (Linux 7.3): mmc/mmc-pwrseq-simple.yaml,
+ * mmc/mmc-controller-common.yaml, net/wireless/brcm,bcm4329-fmac.yaml.
+ * Pins, delays and rails are examples: take yours from the schematic and from
+ * the power-up timing diagram of the module data sheet.
+ * SPDX-License-Identifier: (GPL-2.0 OR BSD-3-Clause)
+ */
+/dts-v1/;
+/plugin/;
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/interrupt-controller/irq.h>
+
+&{/} {
+	reg_wifi_vbat: regulator-wifi-vbat {
+		compatible = "regulator-fixed";
+		regulator-name = "wifi-vbat";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		gpio = <&gpio2 6 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+	};
+
+	reg_wifi_vio: regulator-wifi-vio {
+		compatible = "regulator-fixed";
+		regulator-name = "wifi-vio";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+	};
+
+	/* WL_REG_ON is an enable pin, active high. Seen as a reset, it is
+	 * asserted when low: hence GPIO_ACTIVE_LOW. */
+	wifi_pwrseq: pwrseq-wifi {
+		compatible = "mmc-pwrseq-simple";
+		reset-gpios = <&gpio2 10 GPIO_ACTIVE_LOW>;
+		clocks = <&osc_32k>;
+		clock-names = "ext_clock";
+		post-power-on-delay-ms = <200>;
+		power-off-delay-us = <20000>;
+	};
+};
+
+&usdhc1 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	bus-width = <4>;
+	mmc-pwrseq = <&wifi_pwrseq>;
+	vmmc-supply = <&reg_wifi_vbat>;
+	vqmmc-supply = <&reg_wifi_vio>;
+	non-removable;			/* soldered: probe once, no polling */
+	cap-power-off-card;		/* cut the power when the interface is down */
+	keep-power-in-suspend;		/* needed for wake on WLAN */
+	no-sd;
+	no-mmc;
+	status = "okay";
+
+	wifi@1 {
+		compatible = "brcm,bcm43455-fmac", "brcm,bcm4329-fmac";
+		reg = <1>;		/* SDIO function 1 */
+		interrupt-parent = <&gpio2>;
+		interrupts = <9 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-names = "host-wake";
+		/* Filled by the bootloader from the factory data. All zeros is
+		 * invalid, so the driver then keeps the address of the module. */
+		local-mac-address = [00 00 00 00 00 00];
+	};
+};

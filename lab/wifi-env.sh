@@ -88,7 +88,7 @@ dbus-uuidgen --ensure=/var/lib/dbus/machine-id 2>/dev/null
 
 # --- virtual radios ----------------------------------------------------------
 modprobe mac80211_hwsim radios="$WIFI_RADIOS" 2>/dev/null
-_wifi_wait "hwsim radios" 50 sh -c '[ -d /sys/class/ieee80211/phy0 ]'
+_wifi_wait "hwsim radios" 150 sh -c '[ -d /sys/class/ieee80211/phy0 ]'
 
 PHYS=$(for p in /sys/class/ieee80211/phy*; do echo "${p##*/}"; done | sort -V | tr '\n' ' ')
 IFACES=$(for i in /sys/class/ieee80211/*/device/net/*; do echo "${i##*/}"; done \

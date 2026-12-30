@@ -1,0 +1,49 @@
+%% D27. MLD object model in mac80211
+%% Checked against: Linux 7.3
+%% Sources: include/net/mac80211.h, net/mac80211/ieee80211_i.h, net/mac80211/sta_info.h
+classDiagram
+  direction LR
+  class ieee80211_sub_if_data {
+    vif
+    deflink
+    link[15]
+  }
+  class ieee80211_vif {
+    addr = MLD address
+    valid_links
+    active_links
+    dormant_links
+  }
+  class ieee80211_link_data {
+    link_id
+    gtk[]
+    conf
+  }
+  class ieee80211_bss_conf {
+    addr = link address
+    bssid
+    chanctx_conf
+  }
+  class sta_info {
+    sta.addr = peer MLD address
+    ptk[]
+    tid_seq[]
+    ampdu_mlme
+  }
+  class link_sta_info {
+    addr = peer link address
+    gtk[]
+    rx_stats
+  }
+  class ieee80211_link_sta {
+    ht, vht, he, eht caps
+    rx_nss
+    bandwidth
+  }
+  ieee80211_sub_if_data *-- ieee80211_vif
+  ieee80211_sub_if_data "1" *-- "0..15" ieee80211_link_data
+  ieee80211_vif "1" o-- "0..15" ieee80211_bss_conf
+  ieee80211_link_data --> ieee80211_bss_conf : conf
+  ieee80211_sub_if_data "1" o-- "*" sta_info
+  sta_info "1" *-- "0..15" link_sta_info
+  link_sta_info --> ieee80211_link_sta : pub

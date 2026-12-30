@@ -1,0 +1,124 @@
+<!-- I06. Address field usage in the four DS cases
+     Checked against: Linux 7.3, net/wireless/util.c (comment in ieee80211_data_to_8023_exthdr), include/linux/ieee80211.h (ieee80211_get_DA) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1d2433">
+  <rect x="30" y="20" width="555" height="250" fill="#ffffff" stroke="#9aa5b8" stroke-width="1.5" rx="8"/>
+  <text x="48" y="50" font-size="19" text-anchor="start" fill="#1f3f6e" font-weight="bold">To DS 0, From DS 0</text>
+  <text x="567" y="50" font-size="16" text-anchor="end" fill="#56627a">direct: IBSS, TDLS, management</text>
+  <line x1="150" y1="100" x2="462" y2="100" stroke="#7a5aa5" stroke-width="1.5" />
+  <line x1="462" y1="100" x2="452" y2="94" stroke="#7a5aa5" stroke-width="1.5" />
+  <line x1="462" y1="100" x2="452" y2="106" stroke="#7a5aa5" stroke-width="1.5" />
+  <text x="307.5" y="90" font-size="16" text-anchor="middle" fill="#7a5aa5">air</text>
+  <rect x="60" y="78" width="90" height="44" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5" rx="6"/>
+  <text x="105" y="106" font-size="18" text-anchor="middle" font-weight="bold">STA</text>
+  <rect x="465" y="78" width="90" height="44" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5" rx="6"/>
+  <text x="510" y="106" font-size="18" text-anchor="middle" font-weight="bold">STA</text>
+  <rect x="48" y="160" width="125" height="62" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5" />
+  <text x="110" y="182" font-size="16" text-anchor="middle" fill="#56627a">Address 1</text>
+  <text x="110" y="210" font-size="18" text-anchor="middle" font-weight="bold">DA</text>
+  <rect x="179" y="160" width="125" height="62" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5" />
+  <text x="241" y="182" font-size="16" text-anchor="middle" fill="#56627a">Address 2</text>
+  <text x="241" y="210" font-size="18" text-anchor="middle" font-weight="bold">SA</text>
+  <rect x="310" y="160" width="125" height="62" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5" />
+  <text x="372" y="182" font-size="16" text-anchor="middle" fill="#56627a">Address 3</text>
+  <text x="372" y="210" font-size="18" text-anchor="middle" font-weight="bold">BSSID</text>
+  <rect x="441" y="160" width="125" height="62" fill="#f4f5f7" stroke="#c2c9d6" stroke-width="1.5" />
+  <text x="503" y="182" font-size="16" text-anchor="middle" fill="#56627a">Address 4</text>
+  <text x="503" y="210" font-size="18" text-anchor="middle">absent</text>
+  <text x="48" y="250" font-size="16" text-anchor="start">Address 1 is always the receiver, address 2 the transmitter.</text>
+  <rect x="615" y="20" width="555" height="250" fill="#ffffff" stroke="#9aa5b8" stroke-width="1.5" rx="8"/>
+  <text x="633" y="50" font-size="19" text-anchor="start" fill="#1f3f6e" font-weight="bold">To DS 1, From DS 0</text>
+  <text x="1152" y="50" font-size="16" text-anchor="end" fill="#56627a">uplink: station to AP</text>
+  <line x1="735" y1="100" x2="844.5" y2="100" stroke="#7a5aa5" stroke-width="1.5" />
+  <line x1="844.5" y1="100" x2="834.5" y2="94" stroke="#7a5aa5" stroke-width="1.5" />
+  <line x1="844.5" y1="100" x2="834.5" y2="106" stroke="#7a5aa5" stroke-width="1.5" />
+  <text x="791.25" y="90" font-size="16" text-anchor="middle" fill="#7a5aa5">air</text>
+  <rect x="645" y="78" width="90" height="44" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5" rx="6"/>
+  <text x="690" y="106" font-size="18" text-anchor="middle" font-weight="bold">STA</text>
+  <line x1="937.5" y1="100" x2="1047" y2="100" stroke="#9aa5b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="1047" y1="100" x2="1037" y2="94" stroke="#9aa5b8" stroke-width="1.5" />
+  <line x1="1047" y1="100" x2="1037" y2="106" stroke="#9aa5b8" stroke-width="1.5" />
+  <text x="993.75" y="90" font-size="16" text-anchor="middle" fill="#56627a">DS</text>
+  <rect x="847.5" y="78" width="90" height="44" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5" rx="6"/>
+  <text x="892.5" y="106" font-size="18" text-anchor="middle" font-weight="bold">AP</text>
+  <rect x="1050" y="78" width="90" height="44" fill="#fff" stroke="#66728a" stroke-width="1.5" rx="6"/>
+  <text x="1095" y="106" font-size="18" text-anchor="middle" font-weight="bold">host</text>
+  <rect x="633" y="160" width="125" height="62" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5" />
+  <text x="695" y="182" font-size="16" text-anchor="middle" fill="#56627a">Address 1</text>
+  <text x="695" y="210" font-size="18" text-anchor="middle" font-weight="bold">BSSID</text>
+  <rect x="764" y="160" width="125" height="62" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5" />
+  <text x="826" y="182" font-size="16" text-anchor="middle" fill="#56627a">Address 2</text>
+  <text x="826" y="210" font-size="18" text-anchor="middle" font-weight="bold">SA</text>
+  <rect x="895" y="160" width="125" height="62" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5" />
+  <text x="957" y="182" font-size="16" text-anchor="middle" fill="#56627a">Address 3</text>
+  <text x="957" y="210" font-size="18" text-anchor="middle" font-weight="bold">DA</text>
+  <rect x="1026" y="160" width="125" height="62" fill="#f4f5f7" stroke="#c2c9d6" stroke-width="1.5" />
+  <text x="1088" y="182" font-size="16" text-anchor="middle" fill="#56627a">Address 4</text>
+  <text x="1088" y="210" font-size="18" text-anchor="middle">absent</text>
+  <text x="633" y="250" font-size="16" text-anchor="start">The AP receives; address 3 names the final destination.</text>
+  <rect x="30" y="290" width="555" height="250" fill="#ffffff" stroke="#9aa5b8" stroke-width="1.5" rx="8"/>
+  <text x="48" y="320" font-size="19" text-anchor="start" fill="#1f3f6e" font-weight="bold">To DS 0, From DS 1</text>
+  <text x="567" y="320" font-size="16" text-anchor="end" fill="#56627a">downlink: AP to station</text>
+  <line x1="150" y1="370" x2="259.5" y2="370" stroke="#9aa5b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="259.5" y1="370" x2="249.5" y2="364" stroke="#9aa5b8" stroke-width="1.5" />
+  <line x1="259.5" y1="370" x2="249.5" y2="376" stroke="#9aa5b8" stroke-width="1.5" />
+  <text x="206.25" y="360" font-size="16" text-anchor="middle" fill="#56627a">DS</text>
+  <rect x="60" y="348" width="90" height="44" fill="#fff" stroke="#66728a" stroke-width="1.5" rx="6"/>
+  <text x="105" y="376" font-size="18" text-anchor="middle" font-weight="bold">host</text>
+  <line x1="352.5" y1="370" x2="462" y2="370" stroke="#7a5aa5" stroke-width="1.5" />
+  <line x1="462" y1="370" x2="452" y2="364" stroke="#7a5aa5" stroke-width="1.5" />
+  <line x1="462" y1="370" x2="452" y2="376" stroke="#7a5aa5" stroke-width="1.5" />
+  <text x="408.75" y="360" font-size="16" text-anchor="middle" fill="#7a5aa5">air</text>
+  <rect x="262.5" y="348" width="90" height="44" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5" rx="6"/>
+  <text x="307.5" y="376" font-size="18" text-anchor="middle" font-weight="bold">AP</text>
+  <rect x="465" y="348" width="90" height="44" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5" rx="6"/>
+  <text x="510" y="376" font-size="18" text-anchor="middle" font-weight="bold">STA</text>
+  <rect x="48" y="430" width="125" height="62" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5" />
+  <text x="110" y="452" font-size="16" text-anchor="middle" fill="#56627a">Address 1</text>
+  <text x="110" y="480" font-size="18" text-anchor="middle" font-weight="bold">DA</text>
+  <rect x="179" y="430" width="125" height="62" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5" />
+  <text x="241" y="452" font-size="16" text-anchor="middle" fill="#56627a">Address 2</text>
+  <text x="241" y="480" font-size="18" text-anchor="middle" font-weight="bold">BSSID</text>
+  <rect x="310" y="430" width="125" height="62" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5" />
+  <text x="372" y="452" font-size="16" text-anchor="middle" fill="#56627a">Address 3</text>
+  <text x="372" y="480" font-size="18" text-anchor="middle" font-weight="bold">SA</text>
+  <rect x="441" y="430" width="125" height="62" fill="#f4f5f7" stroke="#c2c9d6" stroke-width="1.5" />
+  <text x="503" y="452" font-size="16" text-anchor="middle" fill="#56627a">Address 4</text>
+  <text x="503" y="480" font-size="18" text-anchor="middle">absent</text>
+  <text x="48" y="520" font-size="16" text-anchor="start">The AP transmits; address 3 names the original source.</text>
+  <rect x="615" y="290" width="555" height="250" fill="#ffffff" stroke="#9aa5b8" stroke-width="1.5" rx="8"/>
+  <text x="633" y="320" font-size="19" text-anchor="start" fill="#1f3f6e" font-weight="bold">To DS 1, From DS 1</text>
+  <text x="1152" y="320" font-size="16" text-anchor="end" fill="#56627a">4-address: repeater, mesh</text>
+  <line x1="735" y1="370" x2="777" y2="370" stroke="#9aa5b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="777" y1="370" x2="767" y2="364" stroke="#9aa5b8" stroke-width="1.5" />
+  <line x1="777" y1="370" x2="767" y2="376" stroke="#9aa5b8" stroke-width="1.5" />
+  <text x="757.5" y="360" font-size="16" text-anchor="middle" fill="#56627a">DS</text>
+  <rect x="645" y="348" width="90" height="44" fill="#fff" stroke="#66728a" stroke-width="1.5" rx="6"/>
+  <text x="690" y="376" font-size="18" text-anchor="middle" font-weight="bold">host</text>
+  <line x1="870" y1="370" x2="912" y2="370" stroke="#7a5aa5" stroke-width="1.5" />
+  <line x1="912" y1="370" x2="902" y2="364" stroke="#7a5aa5" stroke-width="1.5" />
+  <line x1="912" y1="370" x2="902" y2="376" stroke="#7a5aa5" stroke-width="1.5" />
+  <text x="892.5" y="360" font-size="16" text-anchor="middle" fill="#7a5aa5">air</text>
+  <rect x="780" y="348" width="90" height="44" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5" rx="6"/>
+  <text x="825" y="376" font-size="18" text-anchor="middle" font-weight="bold">AP</text>
+  <line x1="1005" y1="370" x2="1047" y2="370" stroke="#9aa5b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="1047" y1="370" x2="1037" y2="364" stroke="#9aa5b8" stroke-width="1.5" />
+  <line x1="1047" y1="370" x2="1037" y2="376" stroke="#9aa5b8" stroke-width="1.5" />
+  <text x="1027.5" y="360" font-size="16" text-anchor="middle" fill="#56627a">DS</text>
+  <rect x="915" y="348" width="90" height="44" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.5" rx="6"/>
+  <text x="960" y="376" font-size="18" text-anchor="middle" font-weight="bold">AP</text>
+  <rect x="1050" y="348" width="90" height="44" fill="#fff" stroke="#66728a" stroke-width="1.5" rx="6"/>
+  <text x="1095" y="376" font-size="18" text-anchor="middle" font-weight="bold">host</text>
+  <rect x="633" y="430" width="125" height="62" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5" />
+  <text x="695" y="452" font-size="16" text-anchor="middle" fill="#56627a">Address 1</text>
+  <text x="695" y="480" font-size="18" text-anchor="middle" font-weight="bold">RA</text>
+  <rect x="764" y="430" width="125" height="62" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5" />
+  <text x="826" y="452" font-size="16" text-anchor="middle" fill="#56627a">Address 2</text>
+  <text x="826" y="480" font-size="18" text-anchor="middle" font-weight="bold">TA</text>
+  <rect x="895" y="430" width="125" height="62" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5" />
+  <text x="957" y="452" font-size="16" text-anchor="middle" fill="#56627a">Address 3</text>
+  <text x="957" y="480" font-size="18" text-anchor="middle" font-weight="bold">DA</text>
+  <rect x="1026" y="430" width="125" height="62" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.5" />
+  <text x="1088" y="452" font-size="16" text-anchor="middle" fill="#56627a">Address 4</text>
+  <text x="1088" y="480" font-size="18" text-anchor="middle" font-weight="bold">SA</text>
+  <text x="633" y="520" font-size="16" text-anchor="start">Two radio addresses, and the two end hosts behind them.</text>
+</svg>

@@ -1,0 +1,7 @@
+# SYNTHETIC usbmon-style capture (NOT real device traffic). Lab L27 fallback.
+# Columns: tag  timestamp  S|C  type:bus:dev:ep  status  len  =  hex bytes
+# The "= hex" bytes are the host/firmware message, byte-for-byte, little-endian.
+ffff8800 3216.100 S Bo:2:007:2 -115 10 = 04010100 04002400 0000
+ffff8800 3216.250 C Bi:2:007:1 0 6 = 04010180 0000
+ffff8800 3217.000 S Bo:2:007:2 -115 6 = 0a010300 0000
+ffff8800 3217.500 C Bi:2:007:1 0 10 = 12010080 0000 deadbeef

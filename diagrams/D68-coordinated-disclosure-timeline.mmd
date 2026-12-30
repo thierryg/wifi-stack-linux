@@ -1,0 +1,13 @@
+%% D68. Coordinated disclosure timeline, from finding to public detail
+%% Checked against: Linux 7.3
+%% Sources: coordinated vulnerability disclosure practice; kernel/vendor PSIRT, security.txt, CVE/CNA
+flowchart LR
+  A["Day 0: confirm bug class<br/>in sandbox, write report"]:::user --> B["Contact vendor PSIRT<br/>via security.txt / channel"]:::kernel
+  B --> C["Request CVE (vendor / CNA)"]:::kernel
+  C --> D["Disclosure window (~90 days)<br/>vendor confirms + fixes"]:::driver
+  D --> E["Verify the signed fix<br/>(re-run emulation harness)"]:::kernel
+  E --> F["Fix ships to users<br/>firmware update / stable backport"]:::driver
+  F --> G["Publish: bug class + fix<br/>(not a weaponized exploit)"]:::user
+  classDef user fill:#e6f4e6,stroke:#4a8a4a
+  classDef kernel fill:#eef3fb,stroke:#4a6fa5
+  classDef driver fill:#fff4e0,stroke:#b5852b

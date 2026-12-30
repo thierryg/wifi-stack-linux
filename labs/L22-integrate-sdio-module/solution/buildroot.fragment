@@ -1,0 +1,13 @@
+# Buildroot equivalent of meta-acme-wifi, checked against Buildroot 2026.11.
+# Merge: support/kconfig/merge_config.sh -m .config buildroot.fragment
+BR2_PACKAGE_LINUX_FIRMWARE=y
+BR2_PACKAGE_LINUX_FIRMWARE_BRCM_BCM43XXX=y
+BR2_PACKAGE_WIRELESS_REGDB=y
+BR2_PACKAGE_WPA_SUPPLICANT=y
+BR2_PACKAGE_WPA_SUPPLICANT_NL80211=y
+BR2_PACKAGE_WPA_SUPPLICANT_WPA3=y
+BR2_PACKAGE_WPA_SUPPLICANT_CLI=y
+BR2_PACKAGE_IW=y
+# Holds /lib/firmware/brcm/brcmfmac43455-sdio.acme,wifi-gw.txt
+BR2_ROOTFS_OVERLAY="board/acme/wifi-gw/rootfs-overlay"
+BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="board/acme/wifi-gw/acme-wifi.cfg"

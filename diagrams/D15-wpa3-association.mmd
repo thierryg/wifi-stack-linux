@@ -1,0 +1,26 @@
+%% D15. WPA3-Personal association across processes
+%% Checked against: Linux 7.3, wpa_supplicant 2.12
+%% Sources: net/mac80211/mlme.c (ieee80211_mgd_auth, ieee80211_rx_mgmt_auth, ieee80211_mgd_assoc, ieee80211_assoc_success), sta_info.c, key.c, cfg.c
+sequenceDiagram
+  participant W as wpa_supplicant
+  participant C as cfg80211
+  participant M as mac80211
+  participant D as Driver
+  participant A as Access point
+  W->>C: AUTHENTICATE (SAE commit)
+  C->>M: ieee80211_mgd_auth()
+  M->>D: channel context, sta_state NOTEXIST to NONE
+  M->>A: Authentication, SAE commit
+  A-->>W: SAE commit, forwarded as an event
+  W->>A: AUTHENTICATE again: SAE confirm
+  A-->>M: SAE confirm
+  M->>D: sta_state NONE to AUTH
+  W->>M: ASSOCIATE
+  M->>A: Association Request, answered by the AP
+  M->>D: sta_state AUTH to ASSOC, vif_cfg_changed(ASSOC)
+  M-->>W: ASSOCIATE, then CONNECT events
+  A->>W: 4-way handshake: EAPOL frames in both directions
+  W->>D: NEW_KEY (PTK), then set_key()
+  W->>M: SET_STATION (AUTHORIZED)
+  M->>D: sta_state ASSOC to AUTHORIZED
+  W->>D: NEW_KEY (GTK, IGTK), then set_key()

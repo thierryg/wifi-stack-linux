@@ -1,0 +1,11 @@
+# SYNTHETIC SAMPLE LOG, written for lab L22. It was not recorded on hardware.
+# Message formats come from the sources of Linux 7.3 and wpa_supplicant 2.12;
+# times, addresses, and the firmware version string are invented.
+# Lines without a [timestamp] are ignored by the parser.
+# Case B.
+[    1.204518] acme kernel: mmc1: SDHCI controller on 30b40000.mmc [30b40000.mmc] using ADMA
+[    1.655102] acme kernel: mmc1: new high speed SDIO card at address 0001
+[    3.018733] acme kernel: cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    3.041290] acme kernel: cfg80211: Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    3.402817] acme kernel: brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac43455-sdio for chip BCM4345/6
+[    3.418206] acme kernel: brcmfmac mmc1:0001:1: Direct firmware load for brcm/brcmfmac43455-sdio.txt failed with error -2

@@ -1,0 +1,20 @@
+%% D43. Roaming decision and execution, daemon SME, no FT
+%% Checked against: wpa_supplicant 2.12.2, Linux 7.3
+%% Sources: wpa_supplicant/{events,bgscan_simple,sme}.c, src/drivers/driver_nl80211_event.c, net/mac80211/mlme.c (ieee80211_mgd_auth)
+sequenceDiagram
+  participant W as wpa_supplicant
+  participant K as kernel
+  participant A as Current AP
+  participant B as Target AP
+  K->>W: NL80211_CMD_NOTIFY_CQM (RSSI low)
+  Note over W,K: bgscan switches to its short interval
+  W->>K: NL80211_CMD_TRIGGER_SCAN
+  Note over W: Decision: a better BSS
+  W->>K: NL80211_CMD_AUTHENTICATE (target)
+  K->>A: Deauthentication: data stops here
+  K->>B: Authentication exchange
+  W->>K: NL80211_CMD_ASSOCIATE (PREV_BSSID)
+  K->>B: Reassociation Request / Response
+  W->>B: 4-way handshake
+  W->>K: NL80211_CMD_NEW_KEY, port authorized
+  Note over W: CTRL-EVENT-CONNECTED: data resumes

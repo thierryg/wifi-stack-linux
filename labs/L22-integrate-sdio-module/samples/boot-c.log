@@ -1,0 +1,14 @@
+# SYNTHETIC SAMPLE LOG, written for lab L22. It was not recorded on hardware.
+# Message formats come from the sources of Linux 7.3 and wpa_supplicant 2.12;
+# times, addresses, and the firmware version string are invented.
+# Lines without a [timestamp] are ignored by the parser.
+# Case C.
+[    1.204518] acme kernel: mmc1: SDHCI controller on 30b40000.mmc [30b40000.mmc] using ADMA
+[    1.655102] acme kernel: mmc1: new high speed SDIO card at address 0001
+[    3.018733] acme kernel: cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    3.041290] acme kernel: cfg80211: Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    3.057114] acme kernel: cfg80211: failed to load regulatory.db
+[    3.402817] acme kernel: brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac43455-sdio for chip BCM4345/6
+[    3.907720] acme kernel: brcmfmac: brcmf_c_process_clm_blob: no clm_blob available (err=-2), device may have limited channels available
+[    3.911654] acme kernel: brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM4345/6 wl0: Jan  1 2026 00:00:00 version 7.45.0 (synthetic) FWID 01-00000000
+[    6.274401] acme wpa_supplicant[412]: wlan0: CTRL-EVENT-CONNECTED - Connection to 02:00:00:00:00:00 completed [id=0 id_str=]

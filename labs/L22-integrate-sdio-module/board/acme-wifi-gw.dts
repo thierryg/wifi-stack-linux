@@ -1,0 +1,77 @@
+/*
+ * acme-wifi-gw.dts - minimal base board for lab L22.
+ *
+ * A fictitious i.MX 8M Mini board, reduced to the nodes the Wi-Fi fragment
+ * refers to. It compiles and validates; it does not boot. The unit addresses
+ * are those of the i.MX 8M Mini memory map; clocks are fixed-clock stubs.
+ * SPDX-License-Identifier: (GPL-2.0 OR BSD-3-Clause)
+ */
+/dts-v1/;
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+
+/ {
+	compatible = "acme,wifi-gw", "fsl,imx8mm";
+	model = "ACME Wi-Fi gateway (course board, fictitious)";
+	interrupt-parent = <&gic>;
+	#address-cells = <2>;
+	#size-cells = <2>;
+
+	osc_32k: clock-32k {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <32768>;
+		clock-output-names = "osc_32k";
+	};
+
+	clk_usdhc: clock-usdhc {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <200000000>;
+	};
+
+	gic: interrupt-controller@38800000 {
+		compatible = "arm,gic-v3";
+		reg = <0x0 0x38800000 0x0 0x10000>, <0x0 0x38880000 0x0 0xc0000>;
+		#interrupt-cells = <3>;
+		interrupt-controller;
+	};
+
+	soc: bus@30000000 {
+		compatible = "simple-bus";
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges = <0x30000000 0x0 0x30000000 0x10000000>;
+
+		gpio1: gpio@30200000 {
+			compatible = "fsl,imx8mm-gpio", "fsl,imx35-gpio";
+			reg = <0x30200000 0x10000>;
+			interrupts = <GIC_SPI 64 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SPI 65 IRQ_TYPE_LEVEL_HIGH>;
+			gpio-controller;
+			#gpio-cells = <2>;
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
+
+		gpio2: gpio@30210000 {
+			compatible = "fsl,imx8mm-gpio", "fsl,imx35-gpio";
+			reg = <0x30210000 0x10000>;
+			interrupts = <GIC_SPI 66 IRQ_TYPE_LEVEL_HIGH>,
+				     <GIC_SPI 67 IRQ_TYPE_LEVEL_HIGH>;
+			gpio-controller;
+			#gpio-cells = <2>;
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
+
+		usdhc1: mmc@30b40000 {
+			compatible = "fsl,imx8mm-usdhc", "fsl,imx7d-usdhc";
+			reg = <0x30b40000 0x10000>;
+			interrupts = <GIC_SPI 22 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&clk_usdhc>, <&clk_usdhc>, <&clk_usdhc>;
+			clock-names = "ipg", "ahb", "per";
+			bus-width = <4>;
+			status = "disabled";
+		};
+	};
+};

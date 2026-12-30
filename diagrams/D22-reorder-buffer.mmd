@@ -1,0 +1,21 @@
+%% D22. Receive reorder buffer: a gap that is filled, then a gap that times out
+%% Checked against: Linux 7.3
+%% Sources: net/mac80211/rx.c (ieee80211_sta_manage_reorder_buf, ieee80211_sta_reorder_release), agg-rx.c
+sequenceDiagram
+  participant D as Driver
+  participant B as Reorder buffer
+  participant T as reorder_timer
+  participant H as RX handlers
+  D->>B: SN 100
+  B->>H: 100, in order: head becomes 101
+  D->>B: SN 102, 103
+  Note over B: 101 is missing: both wait
+  B->>T: arm, about 100 ms
+  D->>B: SN 101 (retransmission)
+  B->>H: 101, 102, 103: head becomes 104
+  D->>B: SN 105
+  B->>T: arm
+  T-->>B: expired: 104 is considered lost
+  B->>H: 105: head becomes 106
+  D->>B: SN 104, too late
+  Note over B: older than head: freed

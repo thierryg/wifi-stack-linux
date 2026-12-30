@@ -1,0 +1,16 @@
+%% D63. Differential field analysis: vary one input, diff the frames, label the field
+%% Checked against: Linux 7.3
+%% Sources: method (controlled experiment); captures via usbmon / tracepoints
+flowchart TB
+  A["Capture same command twice,<br/>no change"]:::kernel --> B["Mark self-varying bytes<br/>seq, timestamp, nonce"]:::kernel
+  B --> C["Choose one input<br/>(channel, power, ...)"]:::kernel
+  C --> D["Capture baseline"]:::kernel
+  D --> E["Change only that input"]:::kernel
+  E --> F["Capture again"]:::kernel
+  F --> G["Diff: which bytes moved?"]:::kernel
+  G --> H["Attribute delta to the input<br/>classify: enum / length / addr"]:::kernel
+  H --> I{"All fields attributed?"}:::kernel
+  I -->|"no"| C
+  I -->|"yes"| J["Field map complete"]:::user
+  classDef user fill:#e6f4e6,stroke:#4a8a4a
+  classDef kernel fill:#eef3fb,stroke:#4a6fa5

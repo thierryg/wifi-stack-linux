@@ -1,0 +1,41 @@
+# Wi-Fi pipeline: the cheap checks first, then real daemons on simulated radios.
+#
+# LAB_IMAGE is the course image (labs/common/Dockerfile) in your registry. The
+# hwsim job boots its own kernel, so the runner needs a Docker executor with
+# `devices = ["/dev/kvm"]` in config.toml, and the tag "kvm". It needs neither
+# privileged mode nor any Wi-Fi hardware.
+default:
+  image: $LAB_IMAGE
+  interruptible: true
+
+stages: [static, unit, hwsim]
+
+lint:
+  stage: static
+  script:
+    - python3 -m py_compile wifi_profile.py tests/*.py
+    - shellcheck ci/*.sh
+
+unit:
+  stage: unit
+  script:
+    - python3 -m pytest -q -p no:cacheprovider --noconftest tests/test_profile.py --junitxml=unit.xml
+  variables:
+    PYTHONPATH: .
+  artifacts:
+    when: always
+    reports:
+      junit: unit.xml
+
+hwsim:
+  stage: hwsim
+  tags: [kvm]
+  timeout: 15 minutes
+  script:
+    - ci/hwsim.sh
+  artifacts:
+    when: always
+    expire_in: 1 week
+    paths: [ci-logs/]
+    reports:
+      junit: hwsim.xml

@@ -1,0 +1,22 @@
+// D16. mac80211 station states, for a client interface
+// Checked against: Linux 7.3
+// Sources: net/mac80211/sta_info.c (_sta_info_move_state, sta_info_insert_finish), mlme.c, cfg.c
+digraph D16 {
+  graph [rankdir=LR, nodesep=0.3, ranksep=0.45, fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", fontname="DejaVu Sans", fontsize=14, margin="0.12,0.12"];
+  edge [color="#4a6fa5", fontname="DejaVu Sans", fontsize=12];
+  s0 [label="NOTEXIST\n\nunknown\nto the driver"];
+  s1 [label="NONE\n\nknown,\nnot authenticated"];
+  s2 [label="AUTH\n\nauthenticated"];
+  s3 [label="ASSOC\n\nassociated,\nEAPOL only"];
+  s4 [label="AUTHORIZED\n\nport open,\nall data"];
+  node [shape=plaintext, style="", fontsize=12, margin="0.02,0.02"];
+  s0 -> s1 [label="station\ninserted"];
+  s1 -> s2 [label="auth.\nresponse"];
+  s2 -> s3 [label="assoc.\nresponse"];
+  s3 -> s4 [label="SET_STATION\nfrom daemon"];
+  s1 -> s0 [color="#7a5aa5"];
+  s2 -> s1 [color="#7a5aa5"];
+  s3 -> s2 [color="#7a5aa5"];
+  s4 -> s3 [color="#7a5aa5"];
+}

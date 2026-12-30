@@ -9,6 +9,14 @@
 #   make shell        interactive shell in the lab image (then: lab/vm.sh bash)
 #   make clean        remove build outputs
 #
+# Course (presentation/, labs/, appendices/):
+#   make course              one deliverable, dist/wifi-course-complete.pdf (Docker)
+#   make course-check        sources, plan consistency, converter unit tests
+#   make course-pdf-image    PDF tool image (tools/Dockerfile)
+#   make course-image        lab image: debug kernel, hostap 2.12 (labs/common/Dockerfile)
+#   make course-labs         run every VM lab and its check (LABS="L04 L08" for some)
+#   make course-clean-docker remove the two course images
+#
 # Variables: CC, CXX (C++23 compiler, e.g. CXX=g++-14), CARGO, GO, NODE, PYTHON,
 # DOCKER, IMAGE, KERNEL_VERSION, EX.
 
@@ -31,6 +39,12 @@ EX ?=
 # /dev/kvm makes the VM fast; without it QEMU emulates the CPU (slow but works)
 KVM := $(shell test -w /dev/kvm && echo --device /dev/kvm)
 
+# --- Course -------------------------------------------------------------------
+PDF_IMAGE ?= wifi-course/pdf
+LAB_IMAGE ?= wifi-course/lab:7.3
+LABS ?= $(sort $(patsubst labs/%,%,$(wildcard labs/L[0-9][0-9]-*)))
+
+.PHONY: course course-combined course-check course-pdf-image course-image course-labs course-clean-docker
 .PHONY: all pdf examples examples-c examples-cpp examples-rust examples-go lint clean \
         lab-image lab shell
 
@@ -92,7 +106,46 @@ shell:
 	  sleep 2; $(DOCKER) exec -it wifi-shell-$$$$ bash; $(DOCKER) rm -f wifi-shell-$$$$ >/dev/null
 
 clean:
-	rm -rf docs/build examples/go/bin examples/rust/target examples/nodejs/node_modules
-	find examples docs -name __pycache__ -type d -prune -exec rm -rf {} +
+	rm -rf build docs/build examples/go/bin examples/rust/target examples/nodejs/node_modules
+	find examples docs tools labs -name __pycache__ -type d -prune -exec rm -rf {} +
 	$(MAKE) -C examples/c clean
 	$(MAKE) -C examples/cpp clean
+
+# Build the course and leave exactly one deliverable in dist/. The slides deck
+# and the one-hour talk are still rendered (into build/) for anyone who wants
+# them, but the single hand-out is assembled by course-combined.
+course: course-check
+	mkdir -p dist
+	PDF_IMAGE=$(PDF_IMAGE) tools/docker-pdf.sh --format slides --output build/wifi-course-slides.pdf
+	PDF_IMAGE=$(PDF_IMAGE) tools/docker-pdf.sh --format handbook --output build/wifi-course-handbook-a4.pdf
+	PDF_IMAGE=$(PDF_IMAGE) tools/docker-pdf.sh --track talk --output build/wifi-course-talk.pdf
+	$(MAKE) course-combined
+
+# One deliverable: the full course handbook (every slide with its speaker notes,
+# all 29 labs, and the appendices) followed by the reference handbook, merged
+# into a single PDF. $(DOC_PDF) is used as-is (it is committed); it is not a
+# prerequisite here, so the merge never triggers a host-side rebuild of it.
+course-combined: build/wifi-course-handbook-a4.pdf
+	mkdir -p dist
+	pdfunite build/wifi-course-handbook-a4.pdf $(DOC_PDF) dist/wifi-course-complete.pdf
+	@echo "  single deliverable: dist/wifi-course-complete.pdf"
+
+course-check:
+	$(PYTHON) tools/md2pdf.py --check
+	$(PYTHON) tools/check_plan.py
+	$(PYTHON) -m unittest discover -s tools/tests
+
+course-pdf-image:
+	$(DOCKER) build -t $(PDF_IMAGE) - < tools/Dockerfile
+
+# The context is streamed, for the same reason as in the lab target above.
+course-image:
+	tar cf - lab/wifi.fragment lab/config-check.sh labs/common \
+	  | $(DOCKER) build -f labs/common/Dockerfile -t $(LAB_IMAGE) -
+
+course-labs:
+	@s=0; for l in $(LABS); do \
+	  LAB_IMAGE=$(LAB_IMAGE) labs/common/lab-run.sh $$(echo $$l | cut -c1-3) || s=1; done; exit $$s
+
+course-clean-docker:
+	-$(DOCKER) image rm $(PDF_IMAGE) $(LAB_IMAGE)

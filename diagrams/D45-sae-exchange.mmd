@@ -1,0 +1,18 @@
+%% D45. SAE exchange with hash-to-element and an anti-clogging token
+%% Checked against: hostapd and wpa_supplicant 2.12.2, Linux 7.3
+%% Sources: wpa_supplicant/sme.c, src/common/sae.c, src/ap/ieee802_11.c (handle_auth_sae, use_anti_clogging)
+sequenceDiagram
+  participant S as wpa_supplicant
+  participant H as hostapd
+  Note over S,H: Both derive the password element (PWE), and never send it
+  S->>H: Authentication seq 1, status 126 (H2E): Commit
+  Note over S,H: Too many open exchanges: use_anti_clogging()
+  H-->>S: Authentication seq 1, status 76: token
+  S->>H: Commit with the token
+  Note over S,H: hostapd now does the costly elliptic curve work
+  H-->>S: Commit: scalar, element
+  Note over S,H: Shared secret K, then KCK and PMK
+  S->>H: Authentication seq 2: Confirm
+  H-->>S: Authentication seq 2: Confirm
+  S->>H: Association Request, AKM 8 or 24
+  Note over S,H: The 4-way handshake uses the fresh PMK
